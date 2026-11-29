@@ -116,7 +116,7 @@ ${s.refList}`,
     searchEmpty: (q) => `По запросу «${q}» ничего не найдено.`,
     searchTitle: (q) => `<b>Результаты по запросу «${q}»:</b>`,
     topTitle: "<b>Топ проектов по звёздам:</b>",
-    about: (projects) => `<b>Обо мне</b>\n\nРазрабатываю ботов, AI-инструменты, Web3 и QA-платформы.\nВсе проекты — открытый код на GitHub.\n\nСтек: Python, TypeScript, Go, Rust, C++, Solidity\nПроектов: ${projects} — сайты, боты и инженерные инструменты\nКанал: @b2wmain\n\nКнопки ниже — мои ссылки.`,
+    about: (projects) => `<b>Обо мне</b>\n\nБоты, AI-инструменты, Web3 и QA. Открытый код на GitHub.\n\nСтек: Python, TypeScript, Go, Rust, C++, Solidity\nПроектов: ${projects}\nКанал: @b2wmain`,
     broadcastPrompt: "Формат: /broadcast <текст>",
     broadcastDone: (ok, fail) => `Отправлено: <b>${ok}</b>, не доставлено: <b>${fail}</b>.`,
     broadcastEmpty: "В рассылке нет ни одного пользователя."
@@ -210,7 +210,7 @@ ${s.refList}`,
     searchEmpty: (q) => `Nothing found for «${q}».`,
     searchTitle: (q) => `<b>Results for «${q}»:</b>`,
     topTitle: "<b>Top projects by stars:</b>",
-    about: (projects) => `<b>About me</b>\n\nI build bots, AI tools, Web3 and QA platforms.\nAll projects are open source on GitHub.\n\nStack: Python, TypeScript, Go, Rust, C++, Solidity\nProjects: ${projects} — sites, bots and engineering tools\nChannel: @b2wmain\n\nButtons below are my links.`,
+    about: (projects) => `<b>About me</b>\n\nBots, AI tools, Web3 and QA. Open source on GitHub.\n\nStack: Python, TypeScript, Go, Rust, C++, Solidity\nProjects: ${projects}\nChannel: @b2wmain`,
     broadcastPrompt: "Format: /broadcast <text>",
     broadcastDone: (ok, fail) => `Sent: <b>${ok}</b>, failed: <b>${fail}</b>.`,
     broadcastEmpty: "No users to broadcast to."
@@ -729,9 +729,9 @@ async function startText(env, ctx, lang) {
   const sites = PROJECTS.filter((project) => project.site).length;
   const bots = PROJECTS.filter((project) => project.bot).length;
   if (lang === "ru") {
-    return `Привет! Я бот ssrjkk.\n\nПроектов: ${PROJECTS.length} · Сайтов: ${sites} · Ботов: ${bots} · Звёзд: ${sum}★\n\nКоманды и кнопки ниже — проекты, сайты, боты, топ, поиск и ссылки.`;
+    return `Привет! Я бот ssrjkk.\n\nПроектов: ${PROJECTS.length} · Сайтов: ${sites} · Ботов: ${bots} · Звёзд: ${sum}★\n\n/projects — каталог, /sites — сайты, /bots — боты, /search — поиск, /help — команды.`;
   }
-  return `Hi! I'm ssrjkk bot.\n\nProjects: ${PROJECTS.length} · Sites: ${sites} · Bots: ${bots} · Stars: ${sum}★\n\nUse commands or the buttons below — projects, sites, bots, top, search and links.`;
+  return `Hi! I'm ssrjkk bot.\n\nProjects: ${PROJECTS.length} · Sites: ${sites} · Bots: ${bots} · Stars: ${sum}★\n\n/projects — catalogue, /sites — sites, /bots — bots, /search — search, /help — commands.`;
 }
 
 async function topText(env, ctx, lang) {
