@@ -6,7 +6,7 @@ var projects_default = {
   projects: [
     {
       name: "bothive",
-      title: "Bothive",
+      title: "BotHive",
       lang: "TypeScript",
       stars: 0,
       desc: "Self-hosted оркестрация ботов для восьми платформ: очереди BullMQ, скрипты в песочнице, webhooks и метрики Prometheus.\nСтек: TypeScript, Fastify, React, Redis, PostgreSQL",

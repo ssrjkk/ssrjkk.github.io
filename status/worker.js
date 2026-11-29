@@ -20,7 +20,7 @@ const MAX_BODY_BYTES = 2_000_000;
 // (id, имя на витрине, URL, ожидаемое поле readiness) — ровно то, что показано на хабе.
 export const TARGETS = [
   { id: "hub", name: "Хаб", url: "https://ssrjkk.github.io/" },
-  { id: "bothive", name: "Bothive", url: "https://ssrjkk.github.io/bothive/" },
+  { id: "bothive", name: "BotHive", url: "https://ssrjkk.github.io/bothive/" },
   { id: "fruktovy", name: "Фруктовая лавка", url: "https://ssrjkk.github.io/fruktovy/" },
   { id: "our-jamon", name: "Наш Хамон", url: "https://ssrjkk.github.io/our-jamon/" },
   { id: "raven", name: "Raven", url: "https://ssrjkk.github.io/raven/" },
