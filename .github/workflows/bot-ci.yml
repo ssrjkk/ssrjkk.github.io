@@ -1,12 +1,14 @@
 name: Bot CI
 
 on:
+  # check-bundle читает не только bot/**: сверка витрины с каталогом идёт по
+  # корневому index.html, поэтому правка только карточек обязана запускать гейт.
   push:
     branches: [main]
-    paths: ['bot/**', '.github/workflows/bot-ci.yml']
+    paths: ['bot/**', 'index.html', '.github/workflows/bot-ci.yml']
   pull_request:
     branches: [main]
-    paths: ['bot/**', '.github/workflows/bot-ci.yml']
+    paths: ['bot/**', 'index.html', '.github/workflows/bot-ci.yml']
   workflow_dispatch:
 
 permissions:
