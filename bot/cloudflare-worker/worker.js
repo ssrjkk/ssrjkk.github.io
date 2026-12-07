@@ -336,10 +336,6 @@ var projects_default = {
       site: "https://ssrjkk.github.io/noema/",
       links: [
         {
-          name: "Atlas",
-          url: "https://ssrjkk.github.io/noema/atlas.html"
-        },
-        {
           name: "Usage guide",
           url: "https://github.com/ssrjkk/noema/blob/main/docs/usage-guide.md"
         },
