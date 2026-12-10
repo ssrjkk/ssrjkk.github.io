@@ -18,9 +18,10 @@
       card.querySelector('h3')?.textContent,
       card.querySelector('.card-body > p')?.textContent,
       card.querySelector('.card-top .mono')?.textContent,
-      card.querySelector('.tags')?.textContent,
+      [...card.querySelectorAll('.tags li')].map(tag => tag.textContent).join(' '),
+      card.querySelector('.shot')?.getAttribute('aria-label'),
       card.querySelector('img')?.alt,
-      card.querySelector('a[href*="?start=p_"]')?.getAttribute('href')?.split('p_').at(-1),
+      card.querySelector('a[href*="?start=p_"]')?.search.match(/^\?start=p_(.+)$/)?.[1],
     ].filter(Boolean).join(' ')),
   }));
 
