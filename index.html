@@ -107,6 +107,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 .card--featured{grid-column:1/-1;display:grid;grid-template-columns:1.42fr 1fr}
 .card--featured .shot{height:100%;aspect-ratio:auto;min-height:380px}
 .shot{position:relative;display:block;aspect-ratio:16/10;background:#E9E8E1;overflow:hidden;flex:none}
+.shot picture{display:block;width:100%;height:100%}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s ease}
 .card:hover .shot img{transform:scale(1.025)}
 .badge{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:6px;background:#141412;color:#F5F4EF;border-radius:6px;padding:6px 10px;font:600 10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}
@@ -350,7 +351,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
       <div class="projects">
         <article class="card card--featured">
           <a class="shot" href="/bothive/" aria-label="Открыть лендинг BotHive">
-            <img src="assets/bothive.jpg" alt="Лендинг BotHive в стиле серверной стойки с панелью состояния платформ" loading="eager">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 900px) calc(100vw - 42px), (max-width: 1220px) calc((100vw - 42px) * 0.587), 691px" srcset="assets/bothive-480.webp 480w, assets/bothive-720.webp 720w, assets/bothive-1440.webp 1440w">
+              <img src="assets/bothive.jpg" alt="Лендинг BotHive в стиле серверной стойки с панелью состояния платформ" loading="eager" width="1440" height="900" decoding="async" fetchpriority="high">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -368,7 +372,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/fruktovy/" target="_blank" rel="noopener" aria-label="Открыть сайт магазина «Фруктовая лавка»">
-            <img src="assets/fruktovy.jpg" alt="Главная страница Фруктовой лавки: свежие фрукты и переход к прилавку" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/fruktovy-480.webp 480w, assets/fruktovy-720.webp 720w, assets/fruktovy-1440.webp 1440w">
+              <img src="assets/fruktovy.jpg" alt="Главная страница Фруктовой лавки: свежие фрукты и переход к прилавку" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -384,7 +391,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/our-jamon/" target="_blank" rel="noopener" aria-label="Открыть витрину лавки «Наш Хамон»">
-            <img src="assets/our-jamon.jpg" alt="Витрина «Наш Хамон»: полоса о демо-режиме, заголовок лавки и фото хамона нарезки" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/our-jamon-480.webp 480w, assets/our-jamon-720.webp 720w, assets/our-jamon-1440.webp 1440w">
+              <img src="assets/our-jamon.jpg" alt="Витрина «Наш Хамон»: полоса о демо-режиме, заголовок лавки и фото хамона нарезки" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge">демо-витрина</span>
           </a>
           <div class="card-body">
@@ -401,7 +411,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/dn-s-Deli/" target="_blank" rel="noopener" aria-label="Открыть сайт Дикман’s Deli">
-            <img src="assets/dn-s-Deli.jpg" alt="Сайт Дикман’s Deli: кухня на Сытном рынке" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/dn-s-Deli-480.webp 480w, assets/dn-s-Deli-720.webp 720w, assets/dn-s-Deli-1440.webp 1440w">
+              <img src="assets/dn-s-Deli.jpg" alt="Сайт Дикман’s Deli: кухня на Сытном рынке" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">сайт</span>
           </a>
           <div class="card-body">
@@ -418,7 +431,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/raven/" target="_blank" rel="noopener" aria-label="Открыть сайт Raven">
-            <img src="assets/raven.jpg" alt="Сайт Raven: self-hosted MCP-сервер с 66 инструментами" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/raven-480.webp 480w, assets/raven-720.webp 720w, assets/raven-1440.webp 1440w">
+              <img src="assets/raven.jpg" alt="Сайт Raven: self-hosted MCP-сервер с 66 инструментами" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge">open source</span>
           </a>
           <div class="card-body">
@@ -435,7 +451,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
         </article>
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/twinby-swipe-bot/" target="_blank" rel="noopener" aria-label="Открыть лендинг &lt;3">
-            <img src="assets/heart3.jpg" alt="Лендинг проекта &lt;3 с описанием контуров UI-Vision, Web-Vision и API" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/heart3-480.webp 480w, assets/heart3-720.webp 720w, assets/heart3-1440.webp 1440w">
+              <img src="assets/heart3.jpg" alt="Лендинг проекта &lt;3 с описанием контуров UI-Vision, Web-Vision и API" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge">open source</span>
           </a>
           <div class="card-body">
@@ -452,7 +471,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://wake-7k6.pages.dev" target="_blank" rel="noopener" aria-label="Открыть веб-терминал Wake">
-            <img src="assets/wake.jpg" alt="Веб-терминал Wake: рынки, funding и данные Lighter" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/wake-480.webp 480w, assets/wake-720.webp 720w, assets/wake-1440.webp 1440w">
+              <img src="assets/wake.jpg" alt="Веб-терминал Wake: рынки, funding и данные Lighter" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge">веб-версия</span>
           </a>
           <div class="card-body">
@@ -471,7 +493,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://tippy-egi.pages.dev/" target="_blank" rel="noopener" aria-label="Открыть сайт Tippy">
-            <img src="assets/tippy.jpg" alt="Веб-страница Tippy: чаевые в USDC и ссылка на Mini App" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/tippy-480.webp 480w, assets/tippy-720.webp 720w, assets/tippy-1440.webp 1440w">
+              <img src="assets/tippy.jpg" alt="Веб-страница Tippy: чаевые в USDC и ссылка на Mini App" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge">веб-версия</span>
           </a>
           <div class="card-body">
@@ -490,7 +515,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/drafter/" target="_blank" rel="noopener" aria-label="Открыть сайт Drafter">
-            <img src="assets/drafter.jpg" alt="Drafter: рабочее пространство QA-ассистента с модулями тест-планов, кейсов и баг-репортов" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/drafter-480.webp 480w, assets/drafter-720.webp 720w, assets/drafter-1440.webp 1440w">
+              <img src="assets/drafter.jpg" alt="Drafter: рабочее пространство QA-ассистента с модулями тест-планов, кейсов и баг-репортов" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -508,7 +536,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/ezzoffer/" target="_blank" rel="noopener" aria-label="Открыть сайт EZOffer">
-            <img src="assets/ezzoffer.jpg" alt="EZOffer: поиск работы без рутины — каталог вакансий и отклики с сопроводительными" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/ezzoffer-480.webp 480w, assets/ezzoffer-720.webp 720w, assets/ezzoffer-1440.webp 1440w">
+              <img src="assets/ezzoffer.jpg" alt="EZOffer: поиск работы без рутины — каталог вакансий и отклики с сопроводительными" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -527,7 +558,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/harvest/" target="_blank" rel="noopener" aria-label="Открыть сайт Harvest">
-            <img src="assets/harvest.jpg" alt="Главная страница Harvest v2.4.1 со ссылками на демо и документацию" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/harvest-480.webp 480w, assets/harvest-720.webp 720w, assets/harvest-1440.webp 1440w">
+              <img src="assets/harvest.jpg" alt="Главная страница Harvest v2.4.1 со ссылками на демо и документацию" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -546,7 +580,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/shroud/" target="_blank" rel="noopener" aria-label="Открыть сайт Shroud">
-            <img src="assets/shroud.jpg" alt="Лендинг Shroud: обучение моделей на зашифрованных данных" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/shroud-480.webp 480w, assets/shroud-720.webp 720w, assets/shroud-1440.webp 1440w">
+              <img src="assets/shroud.jpg" alt="Лендинг Shroud: обучение моделей на зашифрованных данных" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge">research</span>
           </a>
           <div class="card-body">
@@ -564,7 +601,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/agent-skills/" target="_blank" rel="noopener" aria-label="Открыть каталог Agent Skills">
-            <img src="assets/skills.jpg" alt="Agent Skills Library: каталог навыков для AI-агентов" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/skills-480.webp 480w, assets/skills-720.webp 720w, assets/skills-1440.webp 1440w">
+              <img src="assets/skills.jpg" alt="Agent Skills Library: каталог навыков для AI-агентов" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -583,7 +623,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/qualix/" target="_blank" rel="noopener" aria-label="Открыть сайт qualix">
-            <img src="assets/qualix.jpg" alt="Экран Qualix: шесть уровней автотестов, покрытие и отчётность прогонов" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/qualix-480.webp 480w, assets/qualix-720.webp 720w, assets/qualix-1440.webp 1440w">
+              <img src="assets/qualix.jpg" alt="Экран Qualix: шесть уровней автотестов, покрытие и отчётность прогонов" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -600,7 +643,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/qa-arsenal/" target="_blank" rel="noopener" aria-label="Открыть сайт qa-arsenal">
-            <img src="assets/qa-arsenal.jpg" alt="Экран QA Arsenal: наборы API, UI, нагрузки, БД и Kafka в одном пайплайне" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/qa-arsenal-480.webp 480w, assets/qa-arsenal-720.webp 720w, assets/qa-arsenal-1440.webp 1440w">
+              <img src="assets/qa-arsenal.jpg" alt="Экран QA Arsenal: наборы API, UI, нагрузки, БД и Kafka в одном пайплайне" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -616,7 +662,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/mobius/" target="_blank" rel="noopener" aria-label="Открыть сайт mobius">
-            <img src="assets/mobius.jpg" alt="Экран Mobius: мобильная автоматизация Android и iOS, пул устройств и прогоны" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/mobius-480.webp 480w, assets/mobius-720.webp 720w, assets/mobius-1440.webp 1440w">
+              <img src="assets/mobius.jpg" alt="Экран Mobius: мобильная автоматизация Android и iOS, пул устройств и прогоны" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -633,7 +682,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/noema/" target="_blank" rel="noopener" aria-label="Открыть сайт noema">
-            <img src="assets/noema.jpg" alt="Экран NOEMA: 3D-атлас нейронных связей и формальная проверка решений Z3" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/noema-480.webp 480w, assets/noema-720.webp 720w, assets/noema-1440.webp 1440w">
+              <img src="assets/noema.jpg" alt="Экран NOEMA: 3D-атлас нейронных связей и формальная проверка решений Z3" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -650,7 +702,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/volley/" target="_blank" rel="noopener" aria-label="Открыть сайт volley">
-            <img src="assets/volley.jpg" alt="Лендинг Volley для нагрузочного тестирования с переходами к сценарию и документации" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/volley-480.webp 480w, assets/volley-720.webp 720w, assets/volley-1440.webp 1440w">
+              <img src="assets/volley.jpg" alt="Лендинг Volley для нагрузочного тестирования с переходами к сценарию и документации" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -667,7 +722,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/b2w-crypto-tg-bot/" target="_blank" rel="noopener" aria-label="Открыть сайт b2w-crypto-tg-bot">
-            <img src="assets/b2w-crypto-tg-bot.jpg" alt="Лендинг B2W Crypto со ссылками на бота и описанием функций" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/b2w-crypto-tg-bot-480.webp 480w, assets/b2w-crypto-tg-bot-720.webp 720w, assets/b2w-crypto-tg-bot-1440.webp 1440w">
+              <img src="assets/b2w-crypto-tg-bot.jpg" alt="Лендинг B2W Crypto со ссылками на бота и описанием функций" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -684,7 +742,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/tt_bot/" target="_blank" rel="noopener" aria-label="Открыть сайт tt_bot">
-            <img src="assets/tt_bot.jpg" alt="Лендинг TT Bot: мониторинг сервисов в Telegram" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/tt_bot-480.webp 480w, assets/tt_bot-720.webp 720w, assets/tt_bot-1440.webp 1440w">
+              <img src="assets/tt_bot.jpg" alt="Лендинг TT Bot: мониторинг сервисов в Telegram" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -700,7 +761,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/corvid_crm/" target="_blank" rel="noopener" aria-label="Открыть сайт corvid_crm">
-            <img src="assets/corvid_crm.jpg" alt="Лендинг Corvid CRM с заголовком о своей воронке и примером интерфейса CRM" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/corvid_crm-480.webp 480w, assets/corvid_crm-720.webp 720w, assets/corvid_crm-1440.webp 1440w">
+              <img src="assets/corvid_crm.jpg" alt="Лендинг Corvid CRM с заголовком о своей воронке и примером интерфейса CRM" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -716,7 +780,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/verso/" target="_blank" rel="noopener" aria-label="Открыть сайт verso">
-            <img src="assets/verso.jpg" alt="Лендинг Verso с превью редакционного интерфейса" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/verso-480.webp 480w, assets/verso-720.webp 720w, assets/verso-1440.webp 1440w">
+              <img src="assets/verso.jpg" alt="Лендинг Verso с превью редакционного интерфейса" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -733,7 +800,10 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/" target="_blank" rel="noopener" aria-label="Открыть хаб проектов">
-            <img src="assets/hub.jpg" alt="Главный экран хаба с числом проектов и ссылками на каталог" loading="lazy">
+            <picture>
+              <source type="image/webp" sizes="(max-width: 620px) calc(100vw - 30px), (max-width: 1220px) calc((100vw - 62px) / 2), 579px" srcset="assets/hub-480.webp 480w, assets/hub-720.webp 720w, assets/hub-1440.webp 1440w">
+              <img src="assets/hub.jpg" alt="Главный экран хаба с числом проектов и ссылками на каталог" loading="lazy" width="1440" height="900" decoding="async">
+            </picture>
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
