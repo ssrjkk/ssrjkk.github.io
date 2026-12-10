@@ -5,3 +5,7 @@ Cormorant Garamond — SIL Open Font License 1.1
 Source: https://fonts.google.com/specimen/Cormorant+Garamond
 
 Self-hosted variable WOFF2 subsets: latin and cyrillic.
+
+Hub typography (Latin and Cyrillic WOFF2, Fontsource variable releases 5.3.1):
+- Unbounded: https://github.com/googlefonts/Unbounded — see unbounded-OFL.txt.
+- IBM Plex Sans: https://github.com/IBM/plex — see ibm-plex-sans-OFL.txt.
