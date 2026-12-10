@@ -15,6 +15,7 @@
 - **Боты** — [@ssrjkk_bot](https://t.me/ssrjkk_bot), [@waketrade_bot](https://t.me/waketrade_bot), [@tippy_on_base_bot](https://t.me/tippy_on_base_bot), [@harvest_testnet_bot](https://t.me/harvest_testnet_bot), [@ezzoffer_bot](https://t.me/ezzoffer_bot)
 - **Сайты** — 23 адреса, включая сам хаб; доступность требует полного HTTP-ответа, а готовность Wake API показывается отдельно
 - **Услуги** — Telegram-боты, магазины с TG/MAX-ботами, Mini Apps, full-stack веб-приложения и автоматизация
+- **О себе** — об авторе, его подходе к проверкам и решениях, которые показывают кейсы.
 - **Контакты** — Telegram, GitHub, каналы, email
 
 ## Живой статус

@@ -15,6 +15,7 @@ Telegram bots and channels, the services with prices, and contacts.
 - **Bots** — [@ssrjkk_bot](https://t.me/ssrjkk_bot), [@waketrade_bot](https://t.me/waketrade_bot), [@tippy_on_base_bot](https://t.me/tippy_on_base_bot), [@harvest_testnet_bot](https://t.me/harvest_testnet_bot), [@ezzoffer_bot](https://t.me/ezzoffer_bot)
 - **Sites** — twenty-three site addresses, including this hub; availability requires a complete HTTP response, and Wake API readiness is shown separately
 - **Services** — Telegram bots, stores with TG/MAX bots, Mini Apps, full-stack web apps and automation
+- **About** — the author, how the projects are tested, and which engineering decisions the case studies demonstrate.
 - **Contacts** — Telegram, GitHub, channels, email
 
 ## Live status
