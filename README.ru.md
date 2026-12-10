@@ -9,15 +9,15 @@
 
 ## Разделы
 
-- **Проекты** — 22 карточки, по одной на проект каталога: bothive, fruktovy, our-jamon, raven, twinby-swipe-bot, wake, tippy-on-base, drafter, ezzoffer, harvest, shroud, agent-skills, qualix, qa-arsenal, mobius, noema, volley, b2w-crypto-tg-bot, tt_bot, corvid_crm, verso, ssrjkk.github.io. Каждая карточка ведёт на сайт, документацию из записи каталога, репозиторий, бота, если он есть, и deep-link `?start=p_<name>` в [@ssrjkk_bot](https://t.me/ssrjkk_bot)
+- **Проекты** — 23 карточки, по одной на проект каталога: bothive, fruktovy, our-jamon, dn-s-Deli, raven, twinby-swipe-bot, wake, tippy-on-base, drafter, ezzoffer, harvest, shroud, agent-skills, qualix, qa-arsenal, mobius, noema, volley, b2w-crypto-tg-bot, tt_bot, corvid_crm, verso, ssrjkk.github.io. Каждая карточка ведёт на сайт, документацию из записи каталога, репозиторий, бота, если он есть, и deep-link `?start=p_<name>` в [@ssrjkk_bot](https://t.me/ssrjkk_bot)
 - **Боты** — [@ssrjkk_bot](https://t.me/ssrjkk_bot), [@waketrade_bot](https://t.me/waketrade_bot), [@tippy_on_base_bot](https://t.me/tippy_on_base_bot), [@harvest_testnet_bot](https://t.me/harvest_testnet_bot), [@ezzoffer_bot](https://t.me/ezzoffer_bot)
-- **Сайты** — 22 адреса, включая сам хаб; доступность требует полного HTTP-ответа, а готовность Wake API показывается отдельно
+- **Сайты** — 23 адреса, включая сам хаб; доступность требует полного HTTP-ответа, а готовность Wake API показывается отдельно
 - **Услуги** — Telegram-боты, магазины с TG/MAX-ботами, Mini Apps, full-stack веб-приложения и автоматизация
 - **Контакты** — Telegram, GitHub, каналы, email
 
 ## Живой статус
 
-`status/worker.js` опрашивает 25 сервисов из хаба каждые 15 минут через Cloudflare Cron Triggers и
+`status/worker.js` опрашивает 26 сервисов из хаба каждые 15 минут через Cloudflare Cron Triggers и
 хранит последние 60 проверок каждого сервиса в Workers KV. Страница читает воркер напрямую, поэтому
 обновление статуса больше не требует коммита или пересборки Pages.
 

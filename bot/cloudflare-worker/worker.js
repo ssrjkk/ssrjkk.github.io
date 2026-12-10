@@ -68,6 +68,27 @@ var projects_default = {
       ]
     },
     {
+      name: "dn-s-Deli",
+      title: "Dikman’s Deli",
+      lang: "HTML, CSS, JavaScript",
+      stars: 0,
+      desc: "Сайт кухни «Дикман’s Deli» на Сытном рынке: меню, предзаказ, офисные обеды и условия для HoReCa.\nСтек: HTML, CSS, JavaScript, GitHub Pages",
+      desc_en: "Website for Dikman’s Deli at Sytny Market: menu, pre-orders, office lunches and HoReCa information.\nStack: HTML, CSS, JavaScript, GitHub Pages",
+      repo: "https://github.com/ssrjkk/dn-s-Deli",
+      site: "https://ssrjkk.github.io/dn-s-Deli/",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/dn-s-Deli.jpg",
+      links: [
+        {
+          name: "Menu PDF",
+          url: "https://ssrjkk.github.io/dn-s-Deli/docs/dikmans-deli-menu.pdf"
+        },
+        {
+          name: "HoReCa PDF",
+          url: "https://ssrjkk.github.io/dn-s-Deli/dikmans-deli-horeca.pdf"
+        }
+      ]
+    },
+    {
       name: "raven",
       title: "Raven",
       lang: "Python, TS, Go, Rust",
@@ -97,8 +118,8 @@ var projects_default = {
       title: "Wake",
       lang: "Python, TS",
       stars: 0,
-      desc: "Торговый терминал по перп-рынкам Lighter и Arcus: funding, copy trading, Predict и AI-агент. React, FastAPI.\nСтек: React, FastAPI, PostgreSQL, Telegram bot",
-      desc_en: "Trading terminal for Lighter and Arcus perp markets: funding, copy trading, Predict and an AI agent. React, FastAPI.\nStack: React, FastAPI, PostgreSQL, Telegram bot",
+      desc: "Веб-терминал Wake: рынки Lighter, funding и портфель доступны; для входа, копитрейдинга, Predict и AI-агента нужен сейчас недоступный backend.\nСтек: React, FastAPI, PostgreSQL, Telegram bot",
+      desc_en: "Wake web terminal: Lighter markets, funding and portfolio are available; sign-in, copy trading, Predict and the AI agent require the currently unavailable backend.\nStack: React, FastAPI, PostgreSQL, Telegram bot",
       repo: "https://github.com/ssrjkk/wake",
       site: "https://wake-7k6.pages.dev",
       bot: "https://t.me/waketrade_bot",
@@ -123,8 +144,8 @@ var projects_default = {
       title: "Tippy",
       lang: "Python",
       stars: 0,
-      desc: "USDC в Telegram: чаевые, донат-страницы, рынки предсказаний на LMSR и Mini App на Base. Без газа для пользователя.\nСтек: Python, aiogram, Base/USDC, Mini App",
-      desc_en: "USDC in Telegram: tips, donation pages, LMSR prediction markets and a Mini App on Base. No gas for users.\nStack: Python, aiogram, Base/USDC, Mini App",
+      desc: "USDC в Telegram: чаевые, донат-страницы, рынки предсказаний и Mini App на Base. Используйте прямую ссылку на бота: кнопка Telegram на сайте настроена неверно.\nСтек: Python, aiogram, Base/USDC, Mini App",
+      desc_en: "USDC in Telegram: tips, donation pages, prediction markets and a Mini App on Base. Use the direct bot link: the website Telegram button is misconfigured.\nStack: Python, aiogram, Base/USDC, Mini App",
       repo: "https://github.com/ssrjkk/tippy-on-base",
       site: "https://tippy-egi.pages.dev/",
       bot: "https://t.me/tippy_on_base_bot",
@@ -149,8 +170,8 @@ var projects_default = {
       title: "Drafter",
       lang: "TypeScript",
       stars: 1,
-      desc: "Браузерный AI QA-ассистент: тест-планы, кейсы, код автотестов и баг-репорты из описания задачи. Девять провайдеров, свой ключ.\nСтек: TypeScript, React, LLM providers",
-      desc_en: "Browser-based AI QA assistant: test plans, cases, automation code and bug reports from a task description. Nine providers, bring your own key.\nStack: TypeScript, React, LLM providers",
+      desc: "Браузерный AI QA-ассистент: тест-планы, кейсы, автотесты и баг-репорты. Восемь провайдеров со своим ключом; сравнение требований работает локально без ключа.\nСтек: TypeScript, React, LLM providers",
+      desc_en: "Browser-based AI QA assistant for test plans, cases, automation and bug reports. Eight providers with your own key; compare requirements locally without a key.\nStack: TypeScript, React, LLM providers",
       repo: "https://github.com/ssrjkk/drafter",
       site: "https://ssrjkk.github.io/drafter/",
       shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/drafter.jpg",
@@ -162,6 +183,10 @@ var projects_default = {
         {
           name: "Security",
           url: "https://github.com/ssrjkk/drafter/blob/main/SECURITY.md"
+        },
+        {
+          name: "Compare requirements",
+          url: "https://github.com/ssrjkk/drafter#working-copies-and-project-backups"
         }
       ]
     },
@@ -170,8 +195,8 @@ var projects_default = {
       title: "EZOffer",
       lang: "TypeScript",
       stars: 0,
-      desc: "Автоотклики на hh.ru: подбор вакансий, письмо к каждому отклику, управление резюме и уведомления в Telegram.\nСтек: TypeScript, Next.js, hh.ru API",
-      desc_en: "Automated applications on hh.ru: vacancy matching, a cover letter per application, resume management and Telegram notifications.\nStack: TypeScript, Next.js, hh.ru API",
+      desc: "Подбор вакансий из каталога источников и отправка откликов через аккаунт hh.ru. Для других источников отклик отправляется вручную.\nСтек: TypeScript, Next.js, hh.ru API",
+      desc_en: "Matches vacancies from a source catalogue and submits applications through your hh.ru account. Apply manually on other sources.\nStack: TypeScript, Next.js, hh.ru API",
       repo: "https://github.com/ssrjkk/ezzoffer",
       site: "https://ssrjkk.github.io/ezzoffer/",
       bot: "https://t.me/ezzoffer_bot",
@@ -302,7 +327,12 @@ var projects_default = {
       repo: "https://github.com/ssrjkk/qa-arsenal",
       site: "https://ssrjkk.github.io/qa-arsenal/",
       shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/qa-arsenal.jpg",
-      links: []
+      links: [
+        {
+          name: "Quick Start",
+          url: "https://github.com/ssrjkk/qa-arsenal#quick-start"
+        }
+      ]
     },
     {
       name: "mobius",
@@ -431,19 +461,25 @@ var projects_default = {
       title: "Corvid CRM",
       lang: "TypeScript",
       stars: 0,
-      desc: "CRM для фриланса: сделки, счета, клиенты, задачи и аналитика в одном интерфейсе.\nСтек: TypeScript, Next.js 16, Tailwind v4",
-      desc_en: "CRM for freelance work: deals, invoices, clients, tasks and analytics in one interface.\nStack: TypeScript, Next.js 16, Tailwind v4",
+      desc: "CRM для фриланса: сделки, счета, клиенты, задачи и аналитика в одном интерфейсе. Принимает заявки из форм Verso.\nСтек: TypeScript, Next.js 16, Tailwind v4",
+      desc_en: "CRM for freelance work: deals, invoices, clients, tasks and analytics in one interface. Receives leads from Verso forms.\nStack: TypeScript, Next.js 16, Tailwind v4",
       repo: "https://github.com/ssrjkk/corvid_crm",
       site: "https://ssrjkk.github.io/corvid_crm/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/corvid_crm.jpg"
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/corvid_crm.jpg",
+      links: [
+        {
+          name: "Русская документация",
+          url: "https://github.com/ssrjkk/corvid_crm/blob/main/README.ru.md"
+        }
+      ]
     },
     {
       name: "verso",
       title: "Verso",
       lang: "TypeScript",
       stars: 0,
-      desc: "Редакционная headless CMS и блочный конструктор страниц: коллекции, записи, ревизии, канбан редполитики и выдача по API.\nСтек: TypeScript, Next.js 16, tRPC, Prisma",
-      desc_en: "Editorial headless CMS and block page builder: collections, records, revisions, an editorial kanban and API delivery.\nStack: TypeScript, Next.js 16, tRPC, Prisma",
+      desc: "Редакционная headless CMS и блочный конструктор страниц: коллекции, записи, ревизии, канбан редполитики и выдача по API. Формы могут отправлять заявки в Corvid CRM.\nСтек: TypeScript, Next.js 16, tRPC, Prisma",
+      desc_en: "Editorial headless CMS and block page builder: collections, records, revisions, an editorial kanban and API delivery. Forms can send leads to Corvid CRM.\nStack: TypeScript, Next.js 16, tRPC, Prisma",
       repo: "https://github.com/ssrjkk/verso",
       site: "https://ssrjkk.github.io/verso/",
       shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/verso.jpg",
@@ -468,7 +504,13 @@ var projects_default = {
       repo: "https://github.com/ssrjkk/ssrjkk.github.io",
       site: "https://ssrjkk.github.io/",
       bot: "https://t.me/ssrjkk_bot",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/ssrjkk.github.io.jpg"
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/ssrjkk.github.io.jpg",
+      links: [
+        {
+          name: "Bot docs",
+          url: "https://github.com/ssrjkk/ssrjkk.github.io/blob/main/bot/README.md"
+        }
+      ]
     }
   ],
   channels: [

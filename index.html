@@ -321,7 +321,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
         <a class="btn" href="https://t.me/ssrjkk_bot" target="_blank" rel="noopener">Каталог в Telegram</a>
       </div>
       <div class="stats">
-        <div class="stat"><b>22</b><span>живых сайтов,<br>включая хаб</span></div>
+        <div class="stat"><b>23</b><span>сайта проектов,<br>включая хаб</span></div>
         <div class="stat"><b>120</b><span>скиллов в<br>agent-skills</span></div>
         <div class="stat"><b>66</b><span>tools в MCP-сервере<br>raven</span></div>
         <div class="stat"><b>5</b><span>Telegram-ботов<br>в работе</span></div>
@@ -332,7 +332,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
   <section class="statusbar" aria-label="Живой статус сервисов">
     <div class="wrap" id="live-status">
       <span class="sb-label"><span class="pulse" aria-hidden="true"></span>Live</span>
-      <noscript><span class="chip"><span class="cdot up"></span>Все ссылки ниже проверяются автоматически каждые 15 минут</span></noscript>
+      <noscript><span class="chip"><span class="cdot up"></span>Доступность сайтов проверяется каждые 15 минут</span></noscript>
       <span class="sb-updated" id="sb-updated"></span>
     </div>
   </section>
@@ -344,13 +344,13 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
           <span class="section-num">01 — Проекты</span>
           <h2>Живое, а не концепты</h2>
         </div>
-        <p>Каждый проект можно открыть и потрогать. Скриншоты сняты с живых интерфейсов; где публичного интерфейса нет — показан код проекта.</p>
+        <p>Каждый проект можно открыть и потрогать. Скриншоты показывают публичный сайт или веб-интерфейс; функции за авторизацией могут быть недоступны.</p>
       </div>
 
       <div class="projects">
         <article class="card card--featured">
           <a class="shot" href="/bothive/" aria-label="Открыть лендинг BotHive">
-            <img src="assets/bothive.jpg" alt="Лендинг BotHive в стиле серверной стойки: 8 съёмных воркер-платформ, health-score и Prometheus-метрики" loading="eager">
+            <img src="assets/bothive.jpg" alt="Лендинг BotHive в стиле серверной стойки с панелью состояния платформ" loading="eager">
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -368,7 +368,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/fruktovy/" target="_blank" rel="noopener" aria-label="Открыть сайт магазина «Фруктовая лавка»">
-            <img src="assets/fruktovy.jpg" alt="Витрина «Фруктовая лавка»: каталог из 25 позиций, корзина, конструктор 3D-ящика и сезонный календарь" loading="lazy">
+            <img src="assets/fruktovy.jpg" alt="Главная страница Фруктовой лавки: свежие фрукты и переход к прилавку" loading="lazy">
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -400,6 +400,23 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
         </article>
 
         <article class="card">
+          <a class="shot" href="https://ssrjkk.github.io/dn-s-Deli/" target="_blank" rel="noopener" aria-label="Открыть сайт Дикман’s Deli">
+            <img src="assets/dn-s-Deli.jpg" alt="Сайт Дикман’s Deli: кухня на Сытном рынке" loading="lazy">
+            <span class="badge live">сайт</span>
+          </a>
+          <div class="card-body">
+            <div class="card-top"><h3>Дикман’s Deli</h3><span class="mono">e-commerce</span></div>
+            <p>Сайт кухни «Дикман’s Deli» на Сытном рынке: меню, предзаказ, офисные обеды и условия для HoReCa.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <a class="card-link" href="https://ssrjkk.github.io/dn-s-Deli/" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a>
+            <a class="card-link" href="https://ssrjkk.github.io/dn-s-Deli/docs/dikmans-deli-menu.pdf" target="_blank" rel="noopener">Menu PDF <span aria-hidden="true">↗</span></a>
+            <a class="card-link" href="https://ssrjkk.github.io/dn-s-Deli/dikmans-deli-horeca.pdf" target="_blank" rel="noopener">HoReCa PDF <span aria-hidden="true">↗</span></a>
+            <a class="card-link" href="https://github.com/ssrjkk/dn-s-Deli" target="_blank" rel="noopener">Смотреть код <span aria-hidden="true">↗</span></a>
+            <a class="card-link" href="https://t.me/ssrjkk_bot?start=p_dn-s-Deli" target="_blank" rel="noopener">Карточка в @ssrjkk_bot <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/raven/" target="_blank" rel="noopener" aria-label="Открыть сайт Raven">
             <img src="assets/raven.jpg" alt="Сайт Raven: self-hosted MCP-сервер с 66 инструментами" loading="lazy">
             <span class="badge">open source</span>
@@ -418,7 +435,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
         </article>
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/twinby-swipe-bot/" target="_blank" rel="noopener" aria-label="Открыть лендинг &lt;3">
-            <img src="assets/heart3.jpg" alt="Лендинг &lt;3: светлая страница проекта, три рабочих контура и список 28 приложений для дейтинга" loading="lazy">
+            <img src="assets/heart3.jpg" alt="Лендинг проекта &lt;3 с описанием контуров UI-Vision, Web-Vision и API" loading="lazy">
             <span class="badge">open source</span>
           </a>
           <div class="card-body">
@@ -434,13 +451,13 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
         </article>
 
         <article class="card">
-          <a class="shot" href="https://t.me/waketrade_bot" target="_blank" rel="noopener" aria-label="Открыть Telegram-бота Wake">
-            <img src="assets/wake.jpg" alt="Telegram-бот WakeTrade: команды /markets и /funding, таблицы объёмов и ставок" loading="lazy">
-            <span class="badge live">live bot</span>
+          <a class="shot" href="https://wake-7k6.pages.dev" target="_blank" rel="noopener" aria-label="Открыть веб-терминал Wake">
+            <img src="assets/wake.jpg" alt="Веб-терминал Wake: рынки, funding и данные Lighter" loading="lazy">
+            <span class="badge">веб-версия</span>
           </a>
           <div class="card-body">
             <div class="card-top"><h3>wake</h3><span class="mono">trading</span></div>
-            <p>Торговый терминал по перп-рынкам Lighter и Arcus: funding, copy trading, Predict и AI-агент. React, FastAPI.</p>
+            <p>Веб-терминал Wake: рынки Lighter, funding и портфель доступны; для входа, копитрейдинга, Predict и AI-агента нужен сейчас недоступный backend.</p>
             <ul class="tags"><li>React</li><li>FastAPI</li><li>PostgreSQL</li><li>Mini App</li></ul>
             <a class="card-link" href="https://t.me/waketrade_bot" target="_blank" rel="noopener">Открыть бота <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://wake-7k6.pages.dev" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a>
@@ -453,13 +470,13 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
         </article>
 
         <article class="card">
-          <a class="shot" href="https://t.me/tippy_on_base_bot" target="_blank" rel="noopener" aria-label="Открыть Telegram-бота Tippy">
-            <img src="assets/tippy.jpg" alt="Telegram-бот Tippy: баланс USDC, чаевые, рынки предсказаний и Mini App" loading="lazy">
-            <span class="badge live">live bot</span>
+          <a class="shot" href="https://tippy-egi.pages.dev/" target="_blank" rel="noopener" aria-label="Открыть сайт Tippy">
+            <img src="assets/tippy.jpg" alt="Веб-страница Tippy: чаевые в USDC и ссылка на Mini App" loading="lazy">
+            <span class="badge">веб-версия</span>
           </a>
           <div class="card-body">
             <div class="card-top"><h3>tippy</h3><span class="mono">payments</span></div>
-            <p>USDC в Telegram: чаевые, донат-страницы, рынки предсказаний на LMSR и Mini App на Base. Без газа для пользователя.</p>
+            <p>USDC в Telegram: чаевые, донат-страницы, рынки предсказаний и Mini App на Base. Используйте прямую ссылку на бота: кнопка Telegram на сайте настроена неверно.</p>
             <ul class="tags"><li>Python</li><li>aiogram</li><li>Base / USDC</li><li>Mini App</li></ul>
             <a class="card-link" href="https://t.me/tippy_on_base_bot" target="_blank" rel="noopener">Открыть бота <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://tippy-egi.pages.dev/" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a>
@@ -478,11 +495,12 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
           </a>
           <div class="card-body">
             <div class="card-top"><h3>drafter</h3><span class="mono">QA · AI</span></div>
-            <p>Браузерный AI QA-ассистент: тест-планы, кейсы, код автотестов и баг-репорты из описания задачи. Девять провайдеров, свой ключ.</p>
-            <ul class="tags"><li>TypeScript</li><li>9 providers</li><li>698 tests</li></ul>
+            <p>Браузерный AI QA-ассистент: тест-планы, кейсы, автотесты и баг-репорты. Восемь провайдеров со своим ключом; сравнение требований работает локально без ключа.</p>
+            <ul class="tags"><li>TypeScript</li><li>8 providers</li><li>698 автоматизированных тестов</li><li>49 E2E</li></ul>
             <a class="card-link" href="https://ssrjkk.github.io/drafter/" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://github.com/ssrjkk/drafter/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://github.com/ssrjkk/drafter/blob/main/SECURITY.md" target="_blank" rel="noopener">Security <span aria-hidden="true">↗</span></a>
+            <a class="card-link" href="https://github.com/ssrjkk/drafter#working-copies-and-project-backups" target="_blank" rel="noopener">Compare requirements <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://github.com/ssrjkk/drafter" target="_blank" rel="noopener">Смотреть код <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://t.me/ssrjkk_bot?start=p_drafter" target="_blank" rel="noopener">Карточка в @ssrjkk_bot <span aria-hidden="true">↗</span></a>
           </div>
@@ -495,9 +513,9 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
           </a>
           <div class="card-body">
             <div class="card-top"><h3>ezzoffer</h3><span class="mono">automation</span></div>
-            <p>Автоотклики на hh.ru: подбор вакансий, письмо к каждому отклику, управление резюме и уведомления в Telegram.</p>
+            <p>Подбор вакансий из каталога источников и отправка откликов через аккаунт hh.ru. Для других источников отклик отправляется вручную.</p>
             <ul class="tags"><li>TypeScript</li><li>Next.js</li><li>hh.ru</li></ul>
-            <a class="card-link" href="https://ssrjkk.github.io/ezzoffer/" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a>
+            <a class="card-link" href="https://ssrjkk.github.io/ezzoffer/" target="_blank" rel="noopener">Открыть витрину <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://t.me/ezzoffer_bot" target="_blank" rel="noopener">Открыть бота <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://ssrjkk.github.io/ezzoffer/faq" target="_blank" rel="noopener">FAQ <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://ssrjkk.github.io/ezzoffer/pricing" target="_blank" rel="noopener">Pricing <span aria-hidden="true">↗</span></a>
@@ -509,7 +527,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/harvest/" target="_blank" rel="noopener" aria-label="Открыть сайт Harvest">
-            <img src="assets/harvest.jpg" alt="Harvest: QA-стенд для EVM-тестнетов — боты, сценарии и отчёт прогона" loading="lazy">
+            <img src="assets/harvest.jpg" alt="Главная страница Harvest v2.4.1 со ссылками на демо и документацию" loading="lazy">
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -528,7 +546,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/shroud/" target="_blank" rel="noopener" aria-label="Открыть сайт Shroud">
-            <img src="assets/shroud.jpg" alt="Shroud: обучение ML на зашифрованных данных, спецификация протокола и лаборатория" loading="lazy">
+            <img src="assets/shroud.jpg" alt="Лендинг Shroud: обучение моделей на зашифрованных данных" loading="lazy">
             <span class="badge">research</span>
           </a>
           <div class="card-body">
@@ -590,6 +608,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
             <p>Монорепозиторий автотестов: API и UI hh.ru, Python- и Go-тесты ГУАП, amoCRM. Нагрузка, БД и Kafka в одном пайплайне.</p>
             <ul class="tags"><li>Python</li></ul>
             <a class="card-link" href="https://ssrjkk.github.io/qa-arsenal/" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a>
+            <a class="card-link" href="https://github.com/ssrjkk/qa-arsenal#quick-start" target="_blank" rel="noopener">Quick Start <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://github.com/ssrjkk/qa-arsenal" target="_blank" rel="noopener">Смотреть код <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://t.me/ssrjkk_bot?start=p_qa-arsenal" target="_blank" rel="noopener">Карточка в @ssrjkk_bot <span aria-hidden="true">↗</span></a>
           </div>
@@ -631,7 +650,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/volley/" target="_blank" rel="noopener" aria-label="Открыть сайт volley">
-            <img src="assets/volley.jpg" alt="Экран Volley: профили нагрузки, сценарии и метрики предельной пропускной способности" loading="lazy">
+            <img src="assets/volley.jpg" alt="Лендинг Volley для нагрузочного тестирования с переходами к сценарию и документации" loading="lazy">
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -648,7 +667,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/b2w-crypto-tg-bot/" target="_blank" rel="noopener" aria-label="Открыть сайт b2w-crypto-tg-bot">
-            <img src="assets/b2w-crypto-tg-bot.jpg" alt="Экран B2W Crypto: криптопортфель, цены и алерты в Telegram" loading="lazy">
+            <img src="assets/b2w-crypto-tg-bot.jpg" alt="Лендинг B2W Crypto со ссылками на бота и описанием функций" loading="lazy">
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -665,7 +684,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/tt_bot/" target="_blank" rel="noopener" aria-label="Открыть сайт tt_bot">
-            <img src="assets/tt_bot.jpg" alt="Экран tt_bot: чат-ops мониторинг с деревом зависимостей /link и /tree" loading="lazy">
+            <img src="assets/tt_bot.jpg" alt="Лендинг TT Bot: мониторинг сервисов в Telegram" loading="lazy">
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -681,14 +700,15 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/corvid_crm/" target="_blank" rel="noopener" aria-label="Открыть сайт corvid_crm">
-            <img src="assets/corvid_crm.jpg" alt="Экран Corvid CRM: воронка сделок, счета и аналитика фрилансера" loading="lazy">
+            <img src="assets/corvid_crm.jpg" alt="Лендинг Corvid CRM с заголовком о своей воронке и примером интерфейса CRM" loading="lazy">
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
             <div class="card-top"><h3>corvid_crm</h3><span class="mono">CRM</span></div>
-            <p>CRM для фриланса: сделки, счета, клиенты, задачи и аналитика в одном интерфейсе.</p>
+            <p>CRM для фриланса: сделки, счета, клиенты, задачи и аналитика. Принимает заявки из форм Verso.</p>
             <ul class="tags"><li>TypeScript</li></ul>
             <a class="card-link" href="https://ssrjkk.github.io/corvid_crm/" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a>
+            <a class="card-link" href="https://github.com/ssrjkk/corvid_crm/blob/main/README.ru.md" target="_blank" rel="noopener">Русская документация <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://github.com/ssrjkk/corvid_crm" target="_blank" rel="noopener">Смотреть код <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://t.me/ssrjkk_bot?start=p_corvid_crm" target="_blank" rel="noopener">Карточка в @ssrjkk_bot <span aria-hidden="true">↗</span></a>
           </div>
@@ -696,12 +716,12 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/verso/" target="_blank" rel="noopener" aria-label="Открыть сайт verso">
-            <img src="assets/verso.jpg" alt="Экран Verso: коллекции, записи и блочный конструктор страниц" loading="lazy">
+            <img src="assets/verso.jpg" alt="Лендинг Verso с превью редакционного интерфейса" loading="lazy">
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
             <div class="card-top"><h3>verso</h3><span class="mono">CMS</span></div>
-            <p>Редакционная headless CMS и блочный конструктор страниц: коллекции, записи, ревизии, канбан редполитики и выдача по API.</p>
+            <p>Редакционная headless CMS и блочный конструктор страниц: коллекции, записи, ревизии, канбан редполитики и выдача по API. Формы могут отправлять заявки в Corvid CRM.</p>
             <ul class="tags"><li>TypeScript</li></ul>
             <a class="card-link" href="https://ssrjkk.github.io/verso/" target="_blank" rel="noopener">Открыть сайт <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://github.com/ssrjkk/verso/blob/main/docs/DECISIONS.md" target="_blank" rel="noopener">Decisions <span aria-hidden="true">↗</span></a>
@@ -713,7 +733,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 
         <article class="card">
           <a class="shot" href="https://ssrjkk.github.io/" target="_blank" rel="noopener" aria-label="Открыть хаб проектов">
-            <img src="assets/hub.jpg" alt="Хаб проектов: карточки живых сайтов, ботов, документации и услуг" loading="lazy">
+            <img src="assets/hub.jpg" alt="Главный экран хаба с числом проектов и ссылками на каталог" loading="lazy">
             <span class="badge live">live</span>
           </a>
           <div class="card-body">
@@ -722,6 +742,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
             <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Cloudflare Workers</li></ul>
             <a class="card-link" href="https://ssrjkk.github.io/" target="_blank" rel="noopener">Открыть хаб <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://t.me/ssrjkk_bot" target="_blank" rel="noopener">Открыть бота <span aria-hidden="true">↗</span></a>
+            <a class="card-link" href="https://github.com/ssrjkk/ssrjkk.github.io/blob/main/bot/README.md" target="_blank" rel="noopener">Bot docs <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://github.com/ssrjkk/ssrjkk.github.io" target="_blank" rel="noopener">Смотреть код <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://t.me/ssrjkk_bot?start=p_ssrjkk.github.io" target="_blank" rel="noopener">Карточка в @ssrjkk_bot <span aria-hidden="true">↗</span></a>
           </div>
@@ -826,6 +847,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
             <li><a href="https://ssrjkk.github.io/verso/">verso</a><span>Headless CMS</span></li>
             <li><a href="https://ssrjkk.github.io/fruktovy/">fruktovy</a><span>фрукты и овощи</span></li>
           <li><a href="https://ssrjkk.github.io/our-jamon/">our-jamon</a><span>хамон и деликатесы</span></li>
+            <li><a href="https://ssrjkk.github.io/dn-s-Deli/">Дикман’s Deli</a><span>кухня и HoReCa</span></li>
             <li><a href="https://tippy-egi.pages.dev/">tippy-on-base</a><span>чаевые</span></li>
             <li><a href="https://ssrjkk.github.io/b2w-crypto-tg-bot/">b2w-crypto-tg-bot</a><span>крипто</span></li>
             <li><a href="https://ssrjkk.github.io/tt_bot/">tt_bot</a><span>мониторинг</span></li>
