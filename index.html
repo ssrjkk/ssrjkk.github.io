@@ -23,24 +23,8 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face {
-  font-family: 'Unbounded Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 900;
-  src: url('/assets/fonts/unbounded-cyrillic.woff2') format('woff2-variations');
-  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
-}
-@font-face {
-  font-family: 'Unbounded Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 900;
-  src: url('/assets/fonts/unbounded-latin.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
 @font-face {
   font-family: 'IBM Plex Sans Variable';
   font-style: normal;
@@ -67,8 +51,8 @@
   --card:#FFFFFF;
   --accent:#1B4DFF;
   --radius:14px;
-  --serif:'Unbounded Variable',system-ui,sans-serif;
-  --display:'Unbounded Variable',system-ui,sans-serif;
+  --serif:var(--sans);
+  --display:var(--sans);
   --sans:'IBM Plex Sans Variable',ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace;
 }
@@ -400,53 +384,66 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 @media(max-width: 760px){.about-section .about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width: 460px){.mobile-nav a[href="#bots"]{display:none}.mobile-nav a[href="#about"]{display:inline-flex}}
 
-/* SSRJKK field notes: editorial type, ink canvas and a single cobalt accent. */
-:root{--bg:#F3F1E8;--ink:#161819;--line:#D7D6CE;--accent:#1B4DFF}
-body{font-size:17px;line-height:1.5}
-h1,h2{font-family:var(--display);font-weight:660;letter-spacing:-.04em;text-wrap:balance}
-h2{font-size:clamp(25px,3.45vw,43px);line-height:1.16}
+/* SSRJKK: editorial layout; colour belongs to the work. */
+:root{--bg:#F5F4EF;--ink:#1B1C19;--line:#DAD9D0;--accent:#334F86;--soft:#66675E;--muted:#565951;--radius:8px}
+body{font-size:17px;line-height:1.55}
+h1,h2{font-family:var(--display);font-weight:600;letter-spacing:-.038em}
+h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
+.section{padding-block:clamp(46px,6vw,82px)}
+.section-head .stat{display:flex;gap:5px;align-items:baseline;padding:0;margin-top:8px;border:0;color:var(--muted)}
+.section-head .stat b,.section-head .stat span{display:inline;margin:0;font-size:14px;letter-spacing:0}
 .nav a,.mobile-nav a,.brand-name{font-size:14px}
-.studio-hero{padding:clamp(25px,5vw,76px) 0 32px;background:#F3F1E8;border-bottom:1px solid var(--line)}
-.studio-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);border:1px solid #252A36;background:#11151D;color:#FFF;overflow:hidden}
-.studio-copy{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:clamp(24px,4.5vw,65px);background:#1B4DFF}
-.studio-index{display:flex;gap:9px;align-items:center;margin:0;font:650 11px/1.65 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:#F0F4FF}
-.studio-mark{display:block;width:9px;height:9px;background:#fff;flex:none}
-.studio-copy h1{margin:0;font-size:clamp(36px,4.6vw,68px);line-height:.99;letter-spacing:-.047em;color:#fff;text-wrap:initial}
-.studio-copy h1 span{display:block;overflow-wrap:normal}
-.studio-copy h1 span+span{color:#D9E4FF}
-.studio-person{margin:0;font-weight:680;font-size:18px;line-height:1.24;color:#fff}
-.studio-lede{margin:0;color:#EFF3FF;max-width:37ch;font-size:16px;line-height:1.47}
-.studio-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
-.studio-actions .btn{background:transparent;border-color:#D0DAFF;color:#fff;min-height:46px;font-size:14px}
-.studio-actions .primary{background:#fff;border-color:#fff;color:#13244C}
-.studio-actions .btn:hover{background:#DCE6FF;border-color:#DCE6FF;color:#13244C}
-.studio-copy a:focus-visible{outline-color:#fff}
-.studio-specimen{min-width:0;display:flex;flex-direction:column;justify-content:center;margin:0;padding:clamp(16px,2.65vw,36px);gap:12px}
-.studio-specimen figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#BCC7DA;font:600 11px/1.5 var(--mono);letter-spacing:.07em}
-.studio-specimen figcaption b{color:#8BAAFF}
-.studio-specimen figcaption a{display:inline-flex;align-items:center;min-height:44px;color:#FFF;text-decoration:underline;text-underline-offset:4px;font-size:12px;letter-spacing:0}
-.studio-frame{display:block;min-width:0;aspect-ratio:16/10;overflow:hidden;background:#1B2130;border:1px solid #414C66}
+.brand-handle{display:block;color:var(--ink);font-weight:650;letter-spacing:0}
+.header-gh{background:transparent;color:var(--ink);border-color:var(--line)}
+.header-gh:hover,.btn:hover{color:var(--ink);background:#E8E7DE;border-color:#B6B6AA;transform:none}
+.btn.primary{background:var(--ink);border-color:var(--ink)}
+.btn.primary:hover{background:#34362E;border-color:#34362E;color:#fff}
+.card:hover{transform:none;box-shadow:none;border-color:#ABAEA2}
+.card:hover .shot img{transform:none}
+.studio-hero{padding:clamp(36px,6.1vw,88px) 0 clamp(36px,4.2vw,60px);border-bottom:1px solid var(--line)}
+.studio-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,5.6vw,80px)}
+.studio-copy{min-width:0}
+.studio-index{display:flex;gap:10px;align-items:center;margin:0 0 16px;font:600 11px/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
+.studio-mark{width:16px;height:1px;background:var(--accent);flex:none}
+.studio-copy h1{margin:0;font-size:clamp(41px,6.05vw,86px);line-height:.99;letter-spacing:-.055em;color:var(--ink);text-wrap:balance}
+.studio-person{margin:18px 0 0;font-weight:600;font-size:clamp(17px,1.68vw,23px);line-height:1.32}
+.studio-lede{margin:12px 0 0;color:var(--muted);max-width:39ch;font-size:clamp(16px,1.43vw,19px);line-height:1.5}
+.studio-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:23px}
+.studio-actions .btn{padding-inline:15px}
+.studio-specimen{min-width:0;margin:0}
+.studio-frame{display:block;aspect-ratio:16/10;border:1px solid #382F41;border-radius:8px;overflow:hidden;background:#1B2130}
 .studio-frame picture,.studio-frame img{display:block;width:100%;height:100%}
-.studio-frame img{object-fit:cover;object-position:top}
-.studio-caption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;line-height:1.3}
-.studio-caption strong{font:630 18px/1.2 var(--display)}
-.studio-caption span{color:#C0CADF;font-size:13px}
-.studio-hero .stats{margin-top:24px}
-.studio-hero .stat b{font-family:var(--display);font-size:clamp(21px,3.2vw,37px);font-weight:650}
-.studio-hero .stat span{font-size:13px}
-.case-section{background:#15181F}
-.case-entry h3{font-family:var(--display);font-size:clamp(19px,2.25vw,33px);letter-spacing:-.035em;line-height:1.22}
-.case-raven{background:#252D43;border-color:#617CC1}
-.raven-transports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#586481;border:1px solid #586481}
-.raven-transports>div{padding:clamp(12px,2.7vw,22px);background:#181E30;min-width:0}
-.raven-transports span{display:block;color:#C4D1EF;font:650 11px/1.4 var(--mono);text-transform:uppercase}
-.raven-transports b{display:block;margin:5px 0;color:#F0F4FF;font:620 clamp(20px,3vw,33px)/1.1 var(--display)}
+.studio-frame img{object-fit:contain}
+.studio-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;min-height:44px}
+.studio-caption strong{font-size:16px;font-weight:650}
+.studio-caption span{display:block;color:var(--muted);font-size:13px}
+.studio-caption a{display:inline-flex;align-items:center;justify-content:end;min-width:44px;min-height:44px;color:var(--accent);text-decoration:underline;text-underline-offset:4px;flex:none;font-size:14px;gap:5px}
+.case-section{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);padding:clamp(39px,5vw,72px) 0}
+.case-section-head{align-items:end;margin-bottom:24px}
+.case-section-head>p,.case-entry p{color:var(--muted)}
+.case-index,.case-mark,.case-evidence>span{color:#465545;font-weight:500;letter-spacing:.035em}
+.case-grid{gap:16px}
+.case-entry{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.case-entry h3{font-size:clamp(23px,2.7vw,33px);font-weight:600;letter-spacing:-.033em;text-wrap:pretty}
+.case-raven{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(24px,5vw,64px)}
+.case-raven-copy{display:grid;gap:12px;align-content:start}
+.case-raven .case-links{grid-column:1/-1}
+.case-raven .case-evidence{margin-top:10px}
+.case-evidence{border-color:var(--line)}
+.case-visual{border-color:var(--line)}
+.case-links a,.case-more a,.about-links a{color:var(--accent)}
+.case-links a:hover,.case-more a:hover,.about-links a:hover{color:var(--ink)}
+.case-section a:focus-visible{outline-color:var(--accent)}
+.raven-transports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;align-self:start}
+.raven-transports>div{padding:clamp(12px,2vw,20px);background:#F4F4EF;min-width:0}
+.raven-transports span{display:block;color:#465545;font:500 11px/1.4 var(--mono)}
+.raven-transports b{display:block;margin:7px 0;color:var(--ink);font:600 clamp(20px,2.5vw,27px)/1.1 var(--mono)}
 .raven-transports p{font-size:14px}
-.about-section{background:#E9E7DB}
-.about-note{border-color:#B7BAC7;background:#FBFAF3}
-@media(max-width:1050px){.studio-copy h1{font-size:clamp(36px,4.9vw,52px)}.studio-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:820px){.studio-grid{grid-template-columns:minmax(0,1fr)}.studio-copy h1{font-size:clamp(34px,7.6vw,64px)}.studio-lede{max-width:46ch}.studio-specimen figcaption{min-height:44px}}
-@media(max-width:460px){.studio-hero .wrap{width:calc(100% - 24px)}.studio-copy{padding:20px 16px;gap:14px}.studio-copy h1{font-size:clamp(27px,8.45vw,38px)}.studio-person{font-size:16px}.studio-specimen{padding:12px}.studio-index{font-size:10px}.studio-actions .btn{padding-inline:12px}.raven-transports p{font-size:12px}.studio-hero .stat b{font-size:24px}}
+.about-section{background:#EEEDE6}
+.about-note{border-color:var(--line);background:var(--bg)}
+@media(max-width:900px){.studio-grid{gap:24px}}
+@media(max-width:700px){.studio-grid,.case-raven{grid-template-columns:minmax(0,1fr)}.studio-copy h1{text-wrap:initial;font-size:clamp(42px,10vw,66px)}.studio-person{margin-top:13px}.studio-lede{max-width:43ch}.case-raven .case-links{grid-column:auto}.case-section-head>p{margin-top:12px}}
+@media(max-width:460px){.studio-hero .wrap{width:calc(100% - 32px)}.studio-index{font-size:10px}.studio-actions .btn{padding-inline:12px}.studio-caption{gap:6px}.studio-caption>a{font-size:13px}}
 </style>
 </head>
 <body>
@@ -457,7 +454,7 @@ h2{font-size:clamp(25px,3.45vw,43px);line-height:1.16}
     <div class="header-in">
       <a class="brand" href="/">
         <img class="brand-mark" src="assets/ssrjkk-mark.svg" alt="" width="30" height="30">
-        <span class="brand-name">Сергей Ситников</span>
+        <span class="brand-name brand-handle">ssrjkk</span>
       </a>
       <nav class="nav" aria-label="Основное">
         <a href="#selected-work">Кейсы</a>
@@ -487,34 +484,24 @@ h2{font-size:clamp(25px,3.45vw,43px);line-height:1.16}
     <div class="wrap">
       <div class="studio-grid">
         <div class="studio-copy">
-          <p class="studio-index"><span class="studio-mark" aria-hidden="true"></span> SSRJKK / Инженерное портфолио</p>
-          <h1 id="studio-title"><span>Инженерия</span><span>в деталях.</span></h1>
-          <p class="studio-person">Сергей Ситников · фулстек-разработчик</p>
-          <p class="studio-lede">Инструменты для разработчиков, AI-системы и веб-продукты. Показываю, как они устроены и как проверяю, что они работают.</p>
+          <p class="studio-index"><span class="studio-mark" aria-hidden="true"></span> Портфолио разработчика</p>
+          <h1 id="studio-title">Сергей Ситников</h1>
+          <p class="studio-person">Фулстек-разработчик</p>
+          <p class="studio-lede">Делаю инструменты для разработчиков, AI-системы и веб-продукты. В кейсах показываю код и проверки.</p>
           <div class="studio-actions">
             <a class="btn primary" href="#selected-work">Смотреть кейсы <span aria-hidden="true">↓</span></a>
             <a class="btn" href="#projects">Весь каталог</a>
           </div>
         </div>
         <figure class="studio-specimen">
-          <figcaption>
-            <span><b>01</b> / РАБОЧИЙ ИНТЕРФЕЙС</span>
-            <a href="/raven/" aria-label="Открыть витрину Raven">Открыть Raven</a>
-          </figcaption>
-          <a class="studio-frame" href="/raven/" tabindex="-1" aria-hidden="true">
+          <div class="studio-frame">
             <picture>
-              <source type="image/webp" sizes="(max-width: 820px) calc(100vw - 60px), 590px" srcset="assets/raven-480.webp 480w, assets/raven-720.webp 720w, assets/raven-1440.webp 1440w">
-              <img src="assets/raven.jpg" alt="" width="1440" height="900" fetchpriority="high" decoding="async">
+              <source type="image/webp" sizes="(max-width: 700px) calc(100vw - 32px), 610px" srcset="assets/raven-480.webp 480w, assets/raven-720.webp 720w, assets/raven-1440.webp 1440w">
+              <img src="assets/raven.jpg" alt="Витрина Raven с записанным ответом MCP-сервера" width="1440" height="900" fetchpriority="high" decoding="async">
             </picture>
-          </a>
-          <div class="studio-caption"><strong>Raven</strong><span>Локальный MCP-сервер. Витрина воспроизводит записи настоящих ответов.</span></div>
+          </div>
+          <figcaption class="studio-caption"><div><strong>Raven</strong><span>Витрина MCP-сервера</span></div><a href="/raven/" aria-label="Открыть демо Raven">Открыть демо <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 9l6-6M4 3h5v5" stroke="currentColor" stroke-width="1.25"/></svg></a></figcaption>
         </figure>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>23</b><span>сайта проектов,<br>включая хаб</span></div>
-        <div class="stat"><b>120</b><span>скиллов в<br>agent-skills</span></div>
-        <div class="stat"><b>66</b><span>tools в MCP-сервере<br>raven</span></div>
-        <div class="stat"><b>5</b><span>Telegram-ботов<br>в работе</span></div>
       </div>
     </div>
   </section>
@@ -526,20 +513,19 @@ h2{font-size:clamp(25px,3.45vw,43px);line-height:1.16}
           <span class="case-index">Избранные проекты / 01–03</span>
           <h2 id="selected-work-title">Инженерные кейсы</h2>
         </div>
-        <p>Три задачи, три технических решения. У каждой есть код и способ проверить результат.</p>
+        <p>Что я сделал, как это устроено и где посмотреть код.</p>
       </div>
       <div class="case-grid">
         <article class="case-entry case-raven">
-          <div class="case-mark"><span>01 / Raven</span><span>MCP · Python</span></div>
-          <div class="raven-transports" aria-label="Транспорты Raven">
-            <div><span>01 / Локально</span><b>stdio</b><p>Один процесс рядом с редактором.</p></div>
-            <div><span>02 / По сети</span><b>HTTP</b><p>Тот же набор инструментов для удалённого клиента.</p></div>
+          <div class="case-raven-copy">
+            <div class="case-mark"><span>01 / Raven</span><span>MCP · Python</span></div>
+            <h3>Один MCP-сервер, два транспорта</h3>
+            <p>Один набор инструментов для локальных и удалённых клиентов. Доступ к файлам ограничен рабочей папкой.</p>
+            <div class="case-evidence"><span>Как проверено</span><p>Демо воспроизводит JSON-RPC-ответы, записанные с запущенного Raven.</p></div>
           </div>
-          <h3>Один MCP-сервер, два транспорта</h3>
-          <p>Один набор инструментов для локальных и удалённых клиентов. Raven работает через stdio и HTTP; доступ к файлам ограничен рабочей папкой.</p>
-          <div class="case-evidence">
-            <span>Как проверено</span>
-            <p>Демо воспроизводит JSON-RPC-ответы, записанные с запущенного Raven.</p>
+          <div class="raven-transports" aria-label="Транспорты Raven">
+            <div><span>Локально</span><b>stdio</b><p>Один процесс рядом с редактором.</p></div>
+            <div><span>По сети</span><b>HTTP</b><p>Те же инструменты для удалённого клиента.</p></div>
           </div>
           <div class="case-links"><a href="/raven/">Открыть демо</a><a href="https://github.com/ssrjkk/raven/blob/main/docs/mcp.md">Документация MCP</a><a href="https://github.com/ssrjkk/raven/blob/main/scripts/record_site_frames.py">Скрипт записи</a></div>
         </article>
@@ -571,8 +557,8 @@ h2{font-size:clamp(25px,3.45vw,43px);line-height:1.16}
   <section class="section about-section" id="about" aria-labelledby="about-title">
     <div class="wrap about">
       <div class="about-intro">
-        <span class="section-num">Об авторе / ssrjkk</span>
-        <h2 id="about-title">Мне важно, чтобы результат можно было проверить.</h2>
+        <span class="section-num">Автор / ssrjkk</span>
+        <h2 id="about-title">О себе</h2>
         <p>Я Сергей Ситников, фулстек-разработчик. Делаю инструменты для разработчиков, AI-проекты и веб-продукты. Мне интересен весь путь: от первой идеи и прототипа до тестов, выпуска и поддержки.</p>
         <p>В Raven показываю ответы запущенного сервера, в Noema объясняю, что именно проверяет формальный контракт, а в Volley описываю нагрузку так, чтобы прогон можно было повторить. Поэтому в кейсах рядом с интерфейсом есть код и проверки.</p>
         <div class="about-links">
@@ -598,8 +584,9 @@ h2{font-size:clamp(25px,3.45vw,43px);line-height:1.16}
         <div>
           <span class="section-num">01 — Проекты</span>
           <h2>Каталог проектов</h2>
+          <div class="stat"><b>23</b><span>сайта проектов, включая хаб</span></div>
         </div>
-        <p>Ищите по названию или технологии. В карточках — скриншот, назначение проекта и ссылки на сайт, код и документацию.</p>
+        <p>Поиск по названию и технологиям. У каждого проекта есть скриншот и ссылки на сайт и код.</p>
       </div>
 
       <div class="catalog-tools" hidden>
@@ -1195,9 +1182,10 @@ h2{font-size:clamp(25px,3.45vw,43px);line-height:1.16}
       <div class="section-head">
         <div>
           <span class="section-num">02 — Боты</span>
-          <h2>Живые Telegram-боты</h2>
+          <h2>Telegram-боты</h2>
+          <div class="stat"><b>5</b><span>Telegram-ботов в каталоге</span></div>
         </div>
-        <p>Пять ботов в работе: каталог проектов, торговый терминал, платежи, тестнет-стенд и отклики на hh.ru.</p>
+        <p>Каталог проектов, торговый терминал, платежи, тестнет-стенд и отклики на hh.ru.</p>
       </div>
       <div class="more">
         <div class="more-head">Открыть в Telegram</div>
