@@ -65,3 +65,5 @@ Push to `main`. GitHub Pages serves the repository root; `.nojekyll` keeps the `
 ## Author
 
 SSRJKK — [GitHub](https://github.com/ssrjkk) · [Telegram](https://t.me/ssrjkk) · [Bot catalogue](https://t.me/ssrjkk_bot)
+
+**Made by [ssrjkk](https://github.com/ssrjkk).**

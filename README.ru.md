@@ -65,3 +65,5 @@ python -m http.server 8100
 ## Автор
 
 SSRJKK — [GitHub](https://github.com/ssrjkk) · [Telegram](https://t.me/ssrjkk) · [Каталог-бот](https://t.me/ssrjkk_bot)
+
+**Сделано [ssrjkk](https://github.com/ssrjkk).**
