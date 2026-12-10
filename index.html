@@ -321,6 +321,34 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 @media(max-width:900px){.hero{padding-top:36px}.header-gh{margin-left:auto}}
 @media(max-width:680px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-preview-image{aspect-ratio:2.65}.hero h1{font-size:clamp(38px,8.4vw,58px)}}
 @media(max-width:460px){.brand-name{display:block}.mobile-nav{justify-content:space-between}.mobile-nav a[href="#process"],.mobile-nav a[href="#about"]{display:none}.catalog-tools{padding:12px}.catalog-search label{grid-column:1/-1}.catalog-search{grid-template-columns:minmax(0,1fr) auto}.catalog-search input{font-size:16px}.catalog-search button,.catalog-filters button{padding:6px 9px}.catalog-filters{gap:6px}.card--featured .card-body,.card-body{padding:16px}.hero .cta-row{column-gap:8px}.hero .btn{padding-inline:12px}.hero .cta-row .btn:last-child{display:none}.status-details summary .sb-updated{display:block;margin:4px 0 0 16px}}
+
+/* Editorial showcase. The catalogue remains a separate, searchable index. */
+.hero .hero-copy h1{font-size:clamp(44px,5.4vw,72px);text-wrap:balance}
+.hero .hero-copy h1 em{font-size:.79em;color:#303C62;margin-top:.14em}
+.hero .hero-index-link{display:inline-flex!important}
+.hero-preview-top{letter-spacing:.02em}
+.case-section{scroll-margin-top:90px;background:#151820;color:#F4F5F8;padding:clamp(44px,7vw,95px) 0 clamp(38px,5vw,72px)}
+.case-section-head{display:flex;justify-content:space-between;align-items:end;gap:16px 36px;margin-bottom:clamp(22px,4vw,38px)}
+.case-section-head h2{margin-top:10px}
+.case-section-head>p{color:#BBC3D3;max-width:39ch;margin:0;font-size:15px}
+.case-index,.case-mark,.case-evidence>span{font:650 11px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#C3D0F2}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.case-entry{display:flex;flex-direction:column;min-width:0;gap:14px;border:1px solid #373E51;border-radius:12px;padding:clamp(18px,2.8vw,31px);background:#1C202B}
+.case-raven{grid-column:1/-1;border-color:#6783E5;background:#202A44}
+.case-mark{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.case-entry h3{margin:0;font-size:clamp(24px,3vw,34px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+.case-entry p{margin:0;color:#DADEE8;max-width:64ch;font-size:15px}
+.case-evidence{border-top:1px solid #464F68;padding-top:12px;margin-top:auto}
+.case-evidence p{margin-top:5px}
+.case-visual{display:block;overflow:hidden;aspect-ratio:16/9;border:1px solid #434A60;border-radius:6px}
+.case-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.case-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.case-links a,.case-more a{display:inline-flex;align-items:center;min-height:44px;color:#DBE5FF;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.case-links a:hover,.case-more a:hover{color:#fff}
+.case-section a:focus-visible{outline:2px solid #C1D0FF;outline-offset:3px}
+.case-more{margin:18px 0 0;text-align:right}
+@media(max-width: 700px){.case-section-head{display:block}.case-section-head>p{margin-top:12px}.case-grid{grid-template-columns:minmax(0,1fr)}.case-raven{grid-column:auto}}
+@media(max-width: 460px){.hero .hero-copy h1{font-size:clamp(36px,9vw,44px)}.mobile-nav a[href="#services"]{display:none}.case-section{scroll-margin-top:116px}}
 </style>
 </head>
 <body>
@@ -334,6 +362,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
         <span class="brand-name">Сергей Ситников</span>
       </a>
       <nav class="nav" aria-label="Основное">
+        <a href="#selected-work">Кейсы</a>
         <a href="#projects">Проекты</a>
         <a href="#bots">Боты</a>
         <a href="#services">Услуги</a>
@@ -344,6 +373,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
       <a class="header-gh" href="https://github.com/ssrjkk" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
     </div>
     <nav class="mobile-nav" aria-label="Мобильная навигация">
+      <a href="#selected-work">Кейсы</a>
       <a href="#projects">Проекты</a>
       <a href="#bots">Боты</a>
       <a href="#services">Услуги</a>
@@ -359,24 +389,24 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Сергей Ситников · Full-stack</p>
-      <h1>Мои проекты: <em>веб, боты и инструменты</em></h1>
-      <p class="lede">Витрины магазинов, Telegram-боты, инструменты для тестирования и серверные проекты. В каталоге у каждого проекта есть сайт или демо, исходники и описание.</p>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> SSRJKK / Independent Engineering</p>
+      <h1>Сергей Ситников.<em>Инженер и автор продуктов.</em></h1>
+      <p class="lede">Пишу инструменты для разработчиков, AI-инфраструктуру и веб-сервисы. Показываю, какую задачу решает каждый продукт, как он устроен и чем проверен.</p>
       <div class="cta-row">
-        <a class="btn primary" href="#projects">Открыть каталог <span aria-hidden="true">↓</span></a>
-        <a class="btn" href="https://t.me/ssrjkk" target="_blank" rel="noopener">Написать в Telegram</a>
-        <a class="btn" href="https://t.me/ssrjkk_bot" target="_blank" rel="noopener">Каталог в Telegram</a>
+        <a class="btn primary" href="#selected-work">Смотреть кейсы <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="https://t.me/ssrjkk" target="_blank" rel="noopener">Связаться</a>
+        <a class="btn hero-index-link" href="#projects">Весь каталог</a>
       </div>
         </div>
-        <a class="hero-preview" href="/drafter/" aria-label="Открыть Drafter, рабочее пространство для QA">
-          <div class="hero-preview-top"><span>Из каталога</span><span aria-hidden="true">↗</span></div>
+        <a class="hero-preview" href="/raven/" aria-label="Открыть демо Raven">
+          <div class="hero-preview-top"><span>Флагманский проект / 01</span><span aria-hidden="true">↗</span></div>
           <div class="hero-preview-image">
             <picture>
-              <source type="image/webp" sizes="(max-width: 680px) calc(100vw - 52px), 430px" srcset="assets/drafter-480.webp 480w, assets/drafter-720.webp 720w">
-              <img src="assets/drafter.jpg" alt="Редактор задач в Drafter" width="1440" height="900" decoding="async">
+              <source type="image/webp" sizes="(max-width: 680px) calc(100vw - 52px), 430px" srcset="assets/raven-480.webp 480w, assets/raven-720.webp 720w">
+              <img src="assets/raven.jpg" alt="Публичная витрина MCP-сервера Raven" width="1440" height="900" decoding="async">
             </picture>
           </div>
-          <div class="hero-preview-bottom"><strong>Drafter</strong><span>Задачи и требования для QA</span></div>
+          <div class="hero-preview-bottom"><strong>Raven</strong><span>MCP · stdio и HTTP</span></div>
         </a>
       </div>
       <div class="stats">
@@ -385,6 +415,51 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
         <div class="stat"><b>66</b><span>tools в MCP-сервере<br>raven</span></div>
         <div class="stat"><b>5</b><span>Telegram-ботов<br>в работе</span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="case-section" id="selected-work" aria-labelledby="selected-work-title">
+    <div class="wrap">
+      <div class="case-section-head">
+        <div>
+          <span class="case-index">Избранные проекты / 01–03</span>
+          <h2 id="selected-work-title">Инженерные кейсы</h2>
+        </div>
+        <p>Три задачи, три технических решения. У каждой есть код и способ проверить результат.</p>
+      </div>
+      <div class="case-grid">
+        <article class="case-entry case-raven">
+          <div class="case-mark"><span>01 / Raven</span><span>MCP · Python</span></div>
+          <h3>Один MCP-сервер, два транспорта</h3>
+          <p>Один набор инструментов для локальных и удалённых клиентов. Raven работает через stdio и HTTP; доступ к файлам ограничен рабочей папкой.</p>
+          <div class="case-evidence">
+            <span>Как проверено</span>
+            <p>Демо воспроизводит JSON-RPC-ответы, записанные с запущенного Raven.</p>
+          </div>
+          <div class="case-links"><a href="/raven/">Открыть демо</a><a href="https://github.com/ssrjkk/raven/blob/main/docs/mcp.md">Документация MCP</a><a href="https://github.com/ssrjkk/raven/blob/main/scripts/record_site_frames.py">Скрипт записи</a></div>
+        </article>
+        <article class="case-entry case-noema">
+          <a class="case-visual" href="/noema/" aria-label="Открыть витрину Noema">
+            <picture><source type="image/webp" sizes="(max-width: 700px) calc(100vw - 32px), 360px" srcset="assets/noema-480.webp 480w, assets/noema-720.webp 720w"><img src="assets/noema.jpg" alt="Интерактивная визуализация на витрине Noema" loading="lazy" width="1440" height="900" decoding="async"></picture>
+          </a>
+          <div class="case-mark"><span>02 / Noema</span><span>AI · Z3</span></div>
+          <h3>Генерация кода с проверкой контрактов</h3>
+          <p>Модель предлагает решение. В режиме формальной проверки Z3 сверяет его с заданным контрактом, а при отклонении система показывает контрпример или противоречие.</p>
+          <div class="case-evidence"><span>Как проверено</span><p>В CI есть отдельные тесты формальной проверки и Docker-песочницы. Они не доказывают корректность произвольного кода.</p></div>
+          <div class="case-links"><a href="/noema/">Открыть витрину</a><a href="https://github.com/ssrjkk/noema/blob/main/.github/workflows/ci.yml">Что проверяет CI</a></div>
+        </article>
+        <article class="case-entry case-volley">
+          <a class="case-visual" href="/volley/" aria-label="Открыть витрину Volley">
+            <picture><source type="image/webp" sizes="(max-width: 700px) calc(100vw - 32px), 360px" srcset="assets/volley-480.webp 480w, assets/volley-720.webp 720w"><img src="assets/volley.jpg" alt="Витрина инструмента нагрузочного тестирования Volley" loading="lazy" width="1440" height="900" decoding="async"></picture>
+          </a>
+          <div class="case-mark"><span>03 / Volley</span><span>C++20 · QA</span></div>
+          <h3>Нагрузку можно повторить</h3>
+          <p>Сценарий в YAML задаёт профиль нагрузки. Асинхронное ядро C++20 выполняет запросы, OpenTelemetry и Prometheus фиксируют результаты.</p>
+          <div class="case-evidence"><span>Как проверено</span><p>CI запускает <code>ctest</code>, AddressSanitizer и целевые тесты ThreadSanitizer.</p></div>
+          <div class="case-links"><a href="/volley/">Открыть витрину</a><a href="https://github.com/ssrjkk/volley/blob/main/.github/workflows/ci.yml">Что проверяет CI</a></div>
+        </article>
+      </div>
+      <p class="case-more"><a href="#projects">Посмотреть все проекты ↓</a></p>
     </div>
   </section>
 
