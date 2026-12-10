@@ -333,6 +333,12 @@ if (existsSync(HUB)) {
   // alt-текст обещает интерфейс, а не заглушку: файл из src у <img> обязан
   // существовать рядом с index.html, иначе витрина отдаёт битую картинку.
   const shotRefs = [...hubHtml.matchAll(/<img src="(assets\/[^"]+)"/g)].map((m) => m[1]);
+  for (const source of hubHtml.matchAll(/<source\b[^>]*\bsrcset="([^"]+)"/g)) {
+    for (const candidate of source[1].split(",")) {
+      const ref = candidate.trim().split(/\s+/)[0];
+      if (/^assets\//.test(ref)) shotRefs.push(ref);
+    }
+  }
   for (const ref of shotRefs) {
     if (!existsSync(resolve(ROOT, "..", ref))) {
       fail(`карточка index.html ссылается на ${ref}, которого нет в assets/`);

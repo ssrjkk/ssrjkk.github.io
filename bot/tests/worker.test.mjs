@@ -402,7 +402,9 @@ for (const [name, editHub, editFiles] of [
   ["a hub card that lost its screenshot",
     (text) => text.replace(/\s*<img src="assets\/mobius\.jpg"[^\n]*\n/, "\n"), {}],
   ["a screenshot file the hub still points at but the repo dropped",
-    (text) => text, { "../assets/mobius.jpg": null }]
+    (text) => text, { "../assets/mobius.jpg": null }],
+  ["a responsive screenshot file the hub still points at but the repo dropped",
+    (text) => text, { "../assets/mobius-720.webp": null }]
 ]) {
   test(`bundle validation rejects ${name}`, () => {
     const result = checkBundleData(() => {}, (text) => text, editHub, editFiles);
