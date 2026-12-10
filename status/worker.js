@@ -23,6 +23,7 @@ export const TARGETS = [
   { id: "bothive", name: "BotHive", url: "https://ssrjkk.github.io/bothive/" },
   { id: "fruktovy", name: "Фруктовая лавка", url: "https://ssrjkk.github.io/fruktovy/" },
   { id: "our-jamon", name: "Наш Хамон", url: "https://ssrjkk.github.io/our-jamon/" },
+  { id: "dikmans-deli", name: "Дикман’s Deli", url: "https://ssrjkk.github.io/dn-s-Deli/" },
   { id: "raven", name: "Raven", url: "https://ssrjkk.github.io/raven/" },
   { id: "raven-docs", name: "Raven · документация", url: "https://ssrjkk.github.io/raven/docs/" },
   { id: "agent-skills", name: "Agent Skills", url: "https://ssrjkk.github.io/agent-skills/" },

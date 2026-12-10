@@ -381,7 +381,7 @@ for (const [name, editHub] of [
   ["a hub without a single link into the bot", (text) => text.replace(/\r?\n\s*<a class="card-link" href="https:\/\/t\.me\/ssrjkk_bot\?start=p_[^\n]*\n/g, "\n")],
   ["a catalogue site missing from the hub sites box", (text) => text.replace(/\s*<li><a href="https:\/\/ssrjkk\.github\.io\/raven\/">raven<\/a><span>[^<]*<\/span><\/li>/, "")],
   ["a hub sites-box row the catalogue does not list", (text) => text.replace('<li><a href="https://ssrjkk.github.io/raven/">', '<li><a href="https://example.test/ghost-site/">ghost</a><span>призрак</span></li>\n            <li><a href="https://ssrjkk.github.io/raven/">')],
-  ["a hub site counter the catalogue does not support", (text) => text.replace('<div class="stat"><b>22</b><span>живых сайтов,', '<div class="stat"><b>23</b><span>живых сайтов,')],
+  ["a hub site counter the catalogue does not support", (text) => text.replace(/(<div class="stat"><b>)\d+(<\/b><span>сайта проектов,)/, (_all, before, after) => before + "99" + after)],
   ["a hub bot counter the catalogue does not support", (text) => text.replace('<div class="stat"><b>5</b><span>Telegram-ботов', '<div class="stat"><b>6</b><span>Telegram-ботов')],
   ["a catalogue project without a card on the hub", (text) => text.replace(
     /\s*<a class="card-link" href="https:\/\/t\.me\/ssrjkk_bot\?start=p_mobius"[^\n]*\n/, "\n")],
@@ -568,9 +568,10 @@ test("/sites lists every project site as a URL button", async () => {
   const sent = callsOf(calls, "sendMessage").at(-1);
   assert.match(sent.body.text, /Сайты проектов/);
   const urls = keyboardData(sent).filter((value) => value.startsWith("https://"));
-  assert.equal(urls.length, 22);
+  assert.equal(urls.length, 23);
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/bothive/"));
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/fruktovy/"));
+  assert.ok(new Set(urls).has("https://ssrjkk.github.io/dn-s-Deli/"));
   assert.ok(new Set(urls).has("https://wake-7k6.pages.dev"));
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/noema/"));
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/twinby-swipe-bot/"));
@@ -823,10 +824,10 @@ test("inline query returns photos for projects with screenshots", async () => {
 
   const answer = callsOf(calls, "answerInlineQuery").at(-1);
   assert.ok(answer, "expected answerInlineQuery");
-  assert.equal(answer.body.results.length, 22);
+  assert.equal(answer.body.results.length, 23);
   const photos = answer.body.results.filter((result) => result.type === "photo");
   const articles = answer.body.results.filter((result) => result.type === "article");
-  assert.equal(photos.length, 22);
+  assert.equal(photos.length, 23);
   assert.equal(articles.length, 0);
   assert.ok(photos.every((result) => result.photo_url.startsWith("https://raw.githubusercontent.com/")));
   const skillPhoto = photos.find((result) => result.title === "Agent Skills");
