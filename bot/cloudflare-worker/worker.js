@@ -34,12 +34,16 @@ var projects_default = {
       title: "Фруктовая лавка",
       lang: "HTML, CSS, JavaScript",
       stars: 0,
-      desc: "Витрина фруктовой лавки в Санкт-Петербурге: 25 позиций, поиск, корзина с повтором заказа, конструктор 3D-ящика и сезонный календарь. Заказ уходит продавцу в Telegram, оплата не на странице.\nСтек: HTML, CSS, JavaScript, Node (гейт качества), GitHub Actions (Pages)",
-      desc_en: "Fruit shop storefront in Saint Petersburg: 25 items, search, a cart with reorder, a 3D crate builder and a seasonal calendar. Orders go to the seller in Telegram; no payment on the page.\nStack: HTML, CSS, JavaScript, Node (quality gate), GitHub Actions (Pages)",
+      desc: "Витрина фруктовой лавки в Санкт-Петербурге: 25 позиций, поиск, корзина с повтором заказа, конструктор 3D-ящика и сезонный календарь. Сайт готовит заявку; покупатель отправляет её сам в Telegram. Оплаты на сайте нет.\nСтек: HTML, CSS, JavaScript, Node (гейт качества), GitHub Actions (Pages)",
+      desc_en: "Fruit shop storefront in Saint Petersburg: 25 items, search, a cart with reorder, a 3D crate builder and a seasonal calendar. The site prepares a draft; buyers send it in Telegram themselves. No on-site payment.\nStack: HTML, CSS, JavaScript, Node (quality gate), GitHub Actions (Pages)",
       repo: "https://github.com/ssrjkk/fruktovy",
       site: "https://ssrjkk.github.io/fruktovy/",
       shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/fruktovy.jpg",
       links: [
+        {
+          name: "Документация / Docs",
+          url: "https://github.com/ssrjkk/fruktovy/blob/main/README.ru.md"
+        },
         {
           name: "Deploy",
           url: "https://github.com/ssrjkk/fruktovy/blob/main/AGENT_DEPLOY.md"
@@ -247,8 +251,8 @@ var projects_default = {
       title: "Shroud",
       lang: "Rust, Solidity, TS",
       stars: 0,
-      desc: "Исследовательский прототип: обучение ML на шифрованных данных, fhEVM-контракты и STARK-проверка вычислений. Не аудирован.\nСтек: Solidity, TypeScript, Rust, fhEVM",
-      desc_en: "Research prototype: ML training over encrypted data, fhEVM contracts and STARK proof of compute. Not audited.\nStack: Solidity, TypeScript, Rust, fhEVM",
+      desc: "Исследовательский прототип: обучение ML на шифрованных данных и контракты fhEVM. В devnet проверка имитируется; внешнего аудита нет.\nСтек: Solidity, TypeScript, Rust, fhEVM",
+      desc_en: "Research prototype: ML training over encrypted data and fhEVM contracts. The devnet verifier is simulated; no external audit.\nStack: Solidity, TypeScript, Rust, fhEVM",
       repo: "https://github.com/ssrjkk/shroud",
       site: "https://ssrjkk.github.io/shroud/",
       shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/shroud.jpg",
@@ -264,6 +268,10 @@ var projects_default = {
         {
           name: "User guide",
           url: "https://github.com/ssrjkk/shroud/blob/main/USER_GUIDE.md"
+        },
+        {
+          name: "Ограничения / Limitations",
+          url: "https://github.com/ssrjkk/shroud/blob/main/docs/05-honest-limitations.md"
         }
       ]
     },
