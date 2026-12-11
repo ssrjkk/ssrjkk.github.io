@@ -82,6 +82,7 @@ export const LANG = {
     notFound: "Проект не найден.",
     notOwner: "Команда доступна только владельцу.",
     notConfigured: "Владелец не настроен (OWNER_ID).",
+    databaseUnavailable: "Статистика временно недоступна. Каталог работает.",
     statsEmpty: "Пока нет данных.",
     stats: (s) => `<b>Статистика</b>
 
@@ -176,6 +177,7 @@ ${s.refList}`,
     notFound: "Project not found.",
     notOwner: "Only the owner can use this command.",
     notConfigured: "Owner is not configured (OWNER_ID).",
+    databaseUnavailable: "Statistics are temporarily unavailable. The catalogue still works.",
     statsEmpty: "No data yet.",
     stats: (s) => `<b>Statistics</b>
 
@@ -358,7 +360,7 @@ async function getLang(env, chatId) {
   if (langCache.has(chatId)) return langCache.get(chatId);
   let lang = "ru";
   try {
-    const value = await env.BOT_KV.get(`lang:${chatId}`);
+    const value = await env.BOT_KV?.get(`lang:${chatId}`);
     if (value === "en") lang = "en";
   } catch (error) {
     console.error("getLang error:", error);
@@ -389,7 +391,7 @@ async function fetchGithub(url, label) {
 
 async function kvJson(env, key) {
   try {
-    const raw = await env.BOT_KV.get(key);
+    const raw = await env.BOT_KV?.get(key);
     return raw ? JSON.parse(raw) : null;
   } catch (error) {
     console.error(`KV ${key}:`, error);
@@ -422,7 +424,7 @@ async function getStars(env, ctx) {
 
   starsCache = result;
   starsFetchedAt = now;
-  if (ctx && typeof ctx.waitUntil === "function") {
+  if (env.BOT_KV && ctx && typeof ctx.waitUntil === "function") {
     ctx.waitUntil(
       env.BOT_KV.put("stars", JSON.stringify({ ts: now, data: result }), {
         expirationTtl: STARS_TTL
@@ -464,7 +466,7 @@ async function getNews(env, ctx) {
   // то, что уже показали пользователям сутки назад.
   if (!result.length && stored) return stored;
 
-  if (ctx && typeof ctx.waitUntil === "function") {
+  if (env.BOT_KV && ctx && typeof ctx.waitUntil === "function") {
     ctx.waitUntil(
       env.BOT_KV
         .put("news", JSON.stringify({ ts: now, data: result }), { expirationTtl: NEWS_STALE_TTL })
@@ -795,7 +797,7 @@ function langKeyboard(lang) {
 }
 
 function track(env, ctx, userId, kind, value) {
-  if (!userId || !ctx || typeof ctx.waitUntil !== "function") return;
+  if (!userId || !env.BOT_DB || !ctx || typeof ctx.waitUntil !== "function") return;
   ctx.waitUntil(
     env.BOT_DB.prepare("INSERT INTO events (user_id, kind, value) VALUES (?, ?, ?)")
       .bind(userId, kind, value ?? null)
@@ -1007,6 +1009,10 @@ async function handleBroadcast(env, token, chatId, lang, raw) {
     await sendMessage(token, chatId, LANG[lang].broadcastPrompt);
     return;
   }
+  if (!env.BOT_DB) {
+    await sendMessage(token, chatId, LANG[lang].databaseUnavailable);
+    return;
+  }
   const rows = await env.BOT_DB.prepare(
     "SELECT DISTINCT user_id FROM events WHERE user_id IS NOT NULL"
   ).all();
@@ -1040,6 +1046,10 @@ async function showStats(env, ctx, chatId, lang) {
     return;
   }
   const db = env.BOT_DB;
+  if (!db) {
+    await sendMessage(token, chatId, LANG[lang].databaseUnavailable);
+    return;
+  }
   // Одно взвешивание вместо четырёх отдельных запросов: в SQLite условие — это 0/1.
   const totals =
     (await db
@@ -1234,7 +1244,7 @@ async function handleCallback(env, ctx, callback) {
     const next = payload.split(":")[1] === "en" ? "en" : "ru";
     track(env, ctx, userId, "lang", next);
     langCacheSet(chatId, next);
-    if (ctx && typeof ctx.waitUntil === "function") {
+    if (env.BOT_KV && ctx && typeof ctx.waitUntil === "function") {
       ctx.waitUntil(
         env.BOT_KV.put(`lang:${chatId}`, next).catch((error) => console.error("lang put:", error))
       );

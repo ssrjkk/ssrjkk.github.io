@@ -2224,3 +2224,23 @@ test("a project without a title is still named, shared and keyed", () => {
     "без site, repo и бота остаётся только шеринг и возвращальные кнопки"
   );
 });
+
+test("catalogue commands still answer when the optional storage bindings are missing", async () => {
+  const calls = installFetch();
+  const env = makeEnv({ BOT_DB: undefined, BOT_KV: undefined });
+  for (const text of ["/start", "/projects", "/news"]) {
+    const res = await sendWebhook(env, makeCtx(), messageUpdate(text, { chatId: 801 }));
+    assert.equal(res.status, 200, text);
+  }
+  assert.equal(callsOf(calls, "sendMessage").length, 3);
+});
+
+test("unbound D1 reports that administrator statistics are unavailable", async () => {
+  const calls = installFetch();
+  const env = makeEnv({ BOT_DB: undefined });
+  const stats = await sendWebhook(env, makeCtx(), messageUpdate("/stats", { chatId: 42 }));
+  const broadcast = await sendWebhook(env, makeCtx(), messageUpdate("/broadcast пример", { chatId: 42 }));
+  assert.equal(stats.status, 200);
+  assert.equal(broadcast.status, 200);
+  assert.match(lastText(calls), /временно недоступна/u);
+});
