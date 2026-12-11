@@ -368,6 +368,20 @@ test("history restarts when the previous probe has nothing to continue from", as
   assert.deepEqual(third.targets[0].history, [1], "битый массив целей не роняет прогон");
 });
 
+test("changing a target URL resets only that target's history", async () => {
+  const previous = {
+    probe_method: PROBE_METHOD,
+    targets: TARGETS.map((item) => ({
+      ...item,
+      ...(item.id === "dikmans-deli" ? { url: "https://ssrjkk.github.io/dn-s-Deli/" } : {}),
+      history: [1, 0]
+    }))
+  };
+  const payload = await runProbe(envWith(previous), { fetchImpl: allUp() });
+  assert.deepEqual(payload.targets.find((item) => item.id === "dikmans-deli").history, [1]);
+  assert.deepEqual(payload.targets.find((item) => item.id === "hub").history, [1, 0, 1]);
+});
+
 test("an api down on http is not revived by a ready body", async () => {
   const outcome = await probe(target({ expect: "ready" }), {
     attempts: 1,
@@ -420,9 +434,12 @@ test("external targets are pinned to the deployments the hub advertises", () => 
   const external = TARGETS.filter((item) => hostOf(item.url) !== HUB_HOST);
   assert.deepEqual(
     external.map((item) => item.id),
-    ["wake", "wake-api", "tippy"],
+    ["dikmans-deli", "wake", "wake-api", "tippy"],
     "список внешних целей меняется только вместе с хабом"
   );
+  const deli = external.find((item) => item.id === "dikmans-deli");
+  assert.equal(deli.url, "https://dikmansdeli.ru/");
+  assert.ok(hubHtml.includes(`href="${deli.url}"`), "боевой адрес Deli указан на витрине");
   assert.ok(hubHtml.includes("wake-7k6.pages.dev"), "сайт Wake стоит на витрине ссылкой");
   assert.ok(hubHtml.includes("tippy-on-base"), "Tippy остаётся проектом витрины");
   assert.deepEqual(

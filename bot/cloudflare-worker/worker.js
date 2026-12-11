@@ -79,16 +79,16 @@ var projects_default = {
       desc: "Сайт кухни «Дикман’s Deli» на Сытном рынке: меню, предзаказ, офисные обеды и условия для HoReCa.\nСтек: HTML, CSS, JavaScript, GitHub Pages",
       desc_en: "Website for Dikman’s Deli at Sytny Market: menu, pre-orders, office lunches and HoReCa information.\nStack: HTML, CSS, JavaScript, GitHub Pages",
       repo: "https://github.com/ssrjkk/dn-s-Deli",
-      site: "https://ssrjkk.github.io/dn-s-Deli/",
+      site: "https://dikmansdeli.ru/",
       shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/dn-s-Deli.jpg",
       links: [
         {
           name: "Menu PDF",
-          url: "https://ssrjkk.github.io/dn-s-Deli/docs/dikmans-deli-menu.pdf"
+          url: "https://dikmansdeli.ru/docs/dikmans-deli-menu.pdf"
         },
         {
           name: "HoReCa PDF",
-          url: "https://ssrjkk.github.io/dn-s-Deli/dikmans-deli-horeca.pdf"
+          url: "https://dikmansdeli.ru/dikmans-deli-horeca.pdf"
         }
       ]
     },

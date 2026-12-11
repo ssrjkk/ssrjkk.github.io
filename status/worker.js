@@ -23,7 +23,7 @@ export const TARGETS = [
   { id: "bothive", name: "BotHive", url: "https://ssrjkk.github.io/bothive/" },
   { id: "fruktovy", name: "Фруктовая лавка", url: "https://ssrjkk.github.io/fruktovy/" },
   { id: "our-jamon", name: "Наш Хамон", url: "https://ssrjkk.github.io/our-jamon/" },
-  { id: "dikmans-deli", name: "Дикман’s Deli", url: "https://ssrjkk.github.io/dn-s-Deli/" },
+  { id: "dikmans-deli", name: "Дикман’s Deli", url: "https://dikmansdeli.ru/" },
   { id: "raven", name: "Raven", url: "https://ssrjkk.github.io/raven/" },
   { id: "raven-docs", name: "Raven · документация", url: "https://ssrjkk.github.io/raven/docs/" },
   { id: "agent-skills", name: "Agent Skills", url: "https://ssrjkk.github.io/agent-skills/" },
@@ -106,16 +106,16 @@ export async function probe(target, {
 
 // История прошлого прогона годна, только если метод проверки не менялся: uptime со
 // смешанных методик читался бы как выдуманная цифра.
-function historyFrom(previous, id) {
+function historyFrom(previous, { id, url }) {
   if (!previous || previous.probe_method !== PROBE_METHOD || !Array.isArray(previous.targets)) return [];
-  const found = previous.targets.find((target) => target.id === id);
+  const found = previous.targets.find((target) => target.id === id && target.url === url);
   return Array.isArray(found?.history) ? found.history.slice(-HISTORY_LIMIT) : [];
 }
 
 function buildPayload(results, previous, now) {
   const targets = TARGETS.map((target) => {
     const outcome = results.get(target.id);
-    const history = [...historyFrom(previous, target.id), outcome.ok ? 1 : 0].slice(-HISTORY_LIMIT);
+    const history = [...historyFrom(previous, target), outcome.ok ? 1 : 0].slice(-HISTORY_LIMIT);
     return {
       id: target.id,
       name: target.name,
