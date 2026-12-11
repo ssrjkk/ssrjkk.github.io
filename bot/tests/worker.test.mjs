@@ -573,7 +573,7 @@ test("/sites lists every project site as a URL button", async () => {
   assert.equal(urls.length, 23);
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/bothive/"));
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/fruktovy/"));
-  assert.ok(new Set(urls).has("https://ssrjkk.github.io/dn-s-Deli/"));
+  assert.ok(new Set(urls).has("https://dikmansdeli.ru/"));
   assert.ok(new Set(urls).has("https://wake-7k6.pages.dev"));
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/noema/"));
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/twinby-swipe-bot/"));
