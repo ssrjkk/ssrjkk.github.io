@@ -82,6 +82,7 @@ export const LANG = {
     notFound: "Проект не найден.",
     notOwner: "Команда доступна только владельцу.",
     notConfigured: "Владелец не настроен (OWNER_ID).",
+    databaseUnavailable: "Статистика временно недоступна. Каталог работает.",
     statsEmpty: "Пока нет данных.",
     stats: (s) => `<b>Статистика</b>
 
@@ -176,6 +177,7 @@ ${s.refList}`,
     notFound: "Project not found.",
     notOwner: "Only the owner can use this command.",
     notConfigured: "Owner is not configured (OWNER_ID).",
+    databaseUnavailable: "Statistics are temporarily unavailable. The catalogue still works.",
     statsEmpty: "No data yet.",
     stats: (s) => `<b>Statistics</b>
 
@@ -289,12 +291,20 @@ function retryAfterMs(res, body, attempt) {
 async function callApi(token, method, payload) {
   let budget = API_RETRY_BUDGET;
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(`${API}/bot${token}/${method}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(10000)
-    });
+    let res;
+    try {
+      res = await fetch(`${API}/bot${token}/${method}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(10000)
+      });
+    } catch {
+      // The exception can contain the token-bearing request URL. Keep the
+      // existing retry/ack behavior without passing that exception to logs.
+      console.error(`Telegram API ${method}: transport error`);
+      throw new Error("Telegram API transport error");
+    }
     // У 502/503 тело пустое, а решение о повторе зависит именно от статуса.
     const body = await res.json().catch(() => null);
     const retriable = API_RETRY_STATUS.has(res.status) && budget > 0;
@@ -306,11 +316,11 @@ async function callApi(token, method, payload) {
       continue;
     }
     if (!res.ok) {
-      console.error(`Telegram API ${method}: HTTP ${res.status}${body ? ` ${JSON.stringify(body)}` : ""}`);
+      console.error(`Telegram API ${method}: HTTP ${res.status}`);
       return null;
     }
     if (!body?.ok) {
-      console.error(`Telegram API ${method}: ${JSON.stringify(body)}`);
+      console.error(`Telegram API ${method}: invalid or negative API response (HTTP ${res.status})`);
       return null;
     }
     return body.result;
@@ -350,7 +360,7 @@ async function getLang(env, chatId) {
   if (langCache.has(chatId)) return langCache.get(chatId);
   let lang = "ru";
   try {
-    const value = await env.BOT_KV.get(`lang:${chatId}`);
+    const value = await env.BOT_KV?.get(`lang:${chatId}`);
     if (value === "en") lang = "en";
   } catch (error) {
     console.error("getLang error:", error);
@@ -381,7 +391,7 @@ async function fetchGithub(url, label) {
 
 async function kvJson(env, key) {
   try {
-    const raw = await env.BOT_KV.get(key);
+    const raw = await env.BOT_KV?.get(key);
     return raw ? JSON.parse(raw) : null;
   } catch (error) {
     console.error(`KV ${key}:`, error);
@@ -414,7 +424,7 @@ async function getStars(env, ctx) {
 
   starsCache = result;
   starsFetchedAt = now;
-  if (ctx && typeof ctx.waitUntil === "function") {
+  if (env.BOT_KV && ctx && typeof ctx.waitUntil === "function") {
     ctx.waitUntil(
       env.BOT_KV.put("stars", JSON.stringify({ ts: now, data: result }), {
         expirationTtl: STARS_TTL
@@ -456,7 +466,7 @@ async function getNews(env, ctx) {
   // то, что уже показали пользователям сутки назад.
   if (!result.length && stored) return stored;
 
-  if (ctx && typeof ctx.waitUntil === "function") {
+  if (env.BOT_KV && ctx && typeof ctx.waitUntil === "function") {
     ctx.waitUntil(
       env.BOT_KV
         .put("news", JSON.stringify({ ts: now, data: result }), { expirationTtl: NEWS_STALE_TTL })
@@ -787,7 +797,7 @@ function langKeyboard(lang) {
 }
 
 function track(env, ctx, userId, kind, value) {
-  if (!userId || !ctx || typeof ctx.waitUntil !== "function") return;
+  if (!userId || !env.BOT_DB || !ctx || typeof ctx.waitUntil !== "function") return;
   ctx.waitUntil(
     env.BOT_DB.prepare("INSERT INTO events (user_id, kind, value) VALUES (?, ?, ?)")
       .bind(userId, kind, value ?? null)
@@ -999,6 +1009,10 @@ async function handleBroadcast(env, token, chatId, lang, raw) {
     await sendMessage(token, chatId, LANG[lang].broadcastPrompt);
     return;
   }
+  if (!env.BOT_DB) {
+    await sendMessage(token, chatId, LANG[lang].databaseUnavailable);
+    return;
+  }
   const rows = await env.BOT_DB.prepare(
     "SELECT DISTINCT user_id FROM events WHERE user_id IS NOT NULL"
   ).all();
@@ -1032,6 +1046,10 @@ async function showStats(env, ctx, chatId, lang) {
     return;
   }
   const db = env.BOT_DB;
+  if (!db) {
+    await sendMessage(token, chatId, LANG[lang].databaseUnavailable);
+    return;
+  }
   // Одно взвешивание вместо четырёх отдельных запросов: в SQLite условие — это 0/1.
   const totals =
     (await db
@@ -1226,7 +1244,7 @@ async function handleCallback(env, ctx, callback) {
     const next = payload.split(":")[1] === "en" ? "en" : "ru";
     track(env, ctx, userId, "lang", next);
     langCacheSet(chatId, next);
-    if (ctx && typeof ctx.waitUntil === "function") {
+    if (env.BOT_KV && ctx && typeof ctx.waitUntil === "function") {
       ctx.waitUntil(
         env.BOT_KV.put(`lang:${chatId}`, next).catch((error) => console.error("lang put:", error))
       );
@@ -1302,7 +1320,7 @@ async function handleInline(env, query) {
 async function setupWebhook(env, origin) {
   const webhook = await callApi(env.BOT_TOKEN, "setWebhook", {
     url: `${origin}/webhook`,
-    drop_pending_updates: true,
+    drop_pending_updates: false,
     allowed_updates: ["message", "callback_query", "inline_query", "chosen_inline_result"],
     ...(env.WEBHOOK_SECRET ? { secret_token: env.WEBHOOK_SECRET } : {})
   });
@@ -1381,8 +1399,8 @@ export default {
         const chosen = update.chosen_inline_result;
         track(env, ctx, chosen.from ? chosen.from.id : null, "inline", chosen.result_id);
       }
-    } catch (error) {
-      console.error("Webhook error:", error);
+    } catch {
+      console.error("Telegram webhook: update processing failed");
       return new Response("Error", { status: 500 });
     }
     return new Response("OK", { status: 200 });
