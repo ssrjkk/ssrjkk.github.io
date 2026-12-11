@@ -34,12 +34,16 @@ var projects_default = {
       title: "Фруктовая лавка",
       lang: "HTML, CSS, JavaScript",
       stars: 0,
-      desc: "Витрина фруктовой лавки в Санкт-Петербурге: 25 позиций, поиск, корзина с повтором заказа, конструктор 3D-ящика и сезонный календарь. Заказ уходит продавцу в Telegram, оплата не на странице.\nСтек: HTML, CSS, JavaScript, Node (гейт качества), GitHub Actions (Pages)",
-      desc_en: "Fruit shop storefront in Saint Petersburg: 25 items, search, a cart with reorder, a 3D crate builder and a seasonal calendar. Orders go to the seller in Telegram; no payment on the page.\nStack: HTML, CSS, JavaScript, Node (quality gate), GitHub Actions (Pages)",
+      desc: "Витрина фруктовой лавки в Санкт-Петербурге: 25 позиций, поиск, корзина с повтором заказа, конструктор 3D-ящика и сезонный календарь. Сайт готовит заявку; покупатель отправляет её сам в Telegram. Оплаты на сайте нет.\nСтек: HTML, CSS, JavaScript, Node (гейт качества), GitHub Actions (Pages)",
+      desc_en: "Fruit shop storefront in Saint Petersburg: 25 items, search, a cart with reorder, a 3D crate builder and a seasonal calendar. The site prepares a draft; buyers send it in Telegram themselves. No on-site payment.\nStack: HTML, CSS, JavaScript, Node (quality gate), GitHub Actions (Pages)",
       repo: "https://github.com/ssrjkk/fruktovy",
       site: "https://ssrjkk.github.io/fruktovy/",
       shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/fruktovy.jpg",
       links: [
+        {
+          name: "Документация / Docs",
+          url: "https://github.com/ssrjkk/fruktovy/blob/main/README.ru.md"
+        },
         {
           name: "Deploy",
           url: "https://github.com/ssrjkk/fruktovy/blob/main/AGENT_DEPLOY.md"
@@ -247,8 +251,8 @@ var projects_default = {
       title: "Shroud",
       lang: "Rust, Solidity, TS",
       stars: 0,
-      desc: "Исследовательский прототип: обучение ML на шифрованных данных, fhEVM-контракты и STARK-проверка вычислений. Не аудирован.\nСтек: Solidity, TypeScript, Rust, fhEVM",
-      desc_en: "Research prototype: ML training over encrypted data, fhEVM contracts and STARK proof of compute. Not audited.\nStack: Solidity, TypeScript, Rust, fhEVM",
+      desc: "Исследовательский прототип: обучение ML на шифрованных данных и контракты fhEVM. В devnet проверка имитируется; внешнего аудита нет.\nСтек: Solidity, TypeScript, Rust, fhEVM",
+      desc_en: "Research prototype: ML training over encrypted data and fhEVM contracts. The devnet verifier is simulated; no external audit.\nStack: Solidity, TypeScript, Rust, fhEVM",
       repo: "https://github.com/ssrjkk/shroud",
       site: "https://ssrjkk.github.io/shroud/",
       shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/shroud.jpg",
@@ -264,6 +268,10 @@ var projects_default = {
         {
           name: "User guide",
           url: "https://github.com/ssrjkk/shroud/blob/main/USER_GUIDE.md"
+        },
+        {
+          name: "Ограничения / Limitations",
+          url: "https://github.com/ssrjkk/shroud/blob/main/docs/05-honest-limitations.md"
         }
       ]
     },
@@ -622,6 +630,7 @@ ${note}
     notFound: "Проект не найден.",
     notOwner: "Команда доступна только владельцу.",
     notConfigured: "Владелец не настроен (OWNER_ID).",
+    databaseUnavailable: "Статистика временно недоступна. Каталог работает.",
     statsEmpty: "Пока нет данных.",
     stats: (s) => `<b>Статистика</b>
 
@@ -727,6 +736,7 @@ The first <code>/start</code> through it appears under Referrals in /stats.`,
     notFound: "Project not found.",
     notOwner: "Only the owner can use this command.",
     notConfigured: "Owner is not configured (OWNER_ID).",
+    databaseUnavailable: "Statistics are temporarily unavailable. The catalogue still works.",
     statsEmpty: "No data yet.",
     stats: (s) => `<b>Statistics</b>
 
@@ -826,12 +836,18 @@ function retryAfterMs(res, body, attempt) {
 async function callApi(token, method, payload) {
   let budget = API_RETRY_BUDGET;
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(`${API}/bot${token}/${method}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(1e4)
-    });
+    let res;
+    try {
+      res = await fetch(`${API}/bot${token}/${method}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(1e4)
+      });
+    } catch {
+      console.error(`Telegram API ${method}: transport error`);
+      throw new Error("Telegram API transport error");
+    }
     const body = await res.json().catch(() => null);
     const retriable = API_RETRY_STATUS.has(res.status) && budget > 0;
     if (retriable && attempt < API_RETRY_ATTEMPTS) {
@@ -842,11 +858,11 @@ async function callApi(token, method, payload) {
       continue;
     }
     if (!res.ok) {
-      console.error(`Telegram API ${method}: HTTP ${res.status}${body ? ` ${JSON.stringify(body)}` : ""}`);
+      console.error(`Telegram API ${method}: HTTP ${res.status}`);
       return null;
     }
     if (!body?.ok) {
-      console.error(`Telegram API ${method}: ${JSON.stringify(body)}`);
+      console.error(`Telegram API ${method}: invalid or negative API response (HTTP ${res.status})`);
       return null;
     }
     return body.result;
@@ -882,7 +898,7 @@ async function getLang(env, chatId) {
   if (langCache.has(chatId)) return langCache.get(chatId);
   let lang = "ru";
   try {
-    const value = await env.BOT_KV.get(`lang:${chatId}`);
+    const value = await env.BOT_KV?.get(`lang:${chatId}`);
     if (value === "en") lang = "en";
   } catch (error) {
     console.error("getLang error:", error);
@@ -908,7 +924,7 @@ async function fetchGithub(url, label) {
 }
 async function kvJson(env, key) {
   try {
-    const raw = await env.BOT_KV.get(key);
+    const raw = await env.BOT_KV?.get(key);
     return raw ? JSON.parse(raw) : null;
   } catch (error) {
     console.error(`KV ${key}:`, error);
@@ -935,7 +951,7 @@ async function getStars(env, ctx) {
   );
   starsCache = result;
   starsFetchedAt = now;
-  if (ctx && typeof ctx.waitUntil === "function") {
+  if (env.BOT_KV && ctx && typeof ctx.waitUntil === "function") {
     ctx.waitUntil(
       env.BOT_KV.put("stars", JSON.stringify({ ts: now, data: result }), {
         expirationTtl: STARS_TTL
@@ -958,7 +974,7 @@ async function getNews(env, ctx) {
     return true;
   }).slice(0, 10);
   if (!result.length && stored) return stored;
-  if (ctx && typeof ctx.waitUntil === "function") {
+  if (env.BOT_KV && ctx && typeof ctx.waitUntil === "function") {
     ctx.waitUntil(
       env.BOT_KV.put("news", JSON.stringify({ ts: now, data: result }), { expirationTtl: NEWS_STALE_TTL }).catch((error) => console.error("news KV put:", error))
     );
@@ -1218,7 +1234,7 @@ function langKeyboard(lang) {
   ];
 }
 function track(env, ctx, userId, kind, value) {
-  if (!userId || !ctx || typeof ctx.waitUntil !== "function") return;
+  if (!userId || !env.BOT_DB || !ctx || typeof ctx.waitUntil !== "function") return;
   ctx.waitUntil(
     env.BOT_DB.prepare("INSERT INTO events (user_id, kind, value) VALUES (?, ?, ?)").bind(userId, kind, value ?? null).run().catch((error) => console.error("track error:", error))
   );
@@ -1410,6 +1426,10 @@ async function handleBroadcast(env, token, chatId, lang, raw) {
     await sendMessage(token, chatId, LANG[lang].broadcastPrompt);
     return;
   }
+  if (!env.BOT_DB) {
+    await sendMessage(token, chatId, LANG[lang].databaseUnavailable);
+    return;
+  }
   const rows = await env.BOT_DB.prepare(
     "SELECT DISTINCT user_id FROM events WHERE user_id IS NOT NULL"
   ).all();
@@ -1442,6 +1462,10 @@ async function showStats(env, ctx, chatId, lang) {
     return;
   }
   const db = env.BOT_DB;
+  if (!db) {
+    await sendMessage(token, chatId, LANG[lang].databaseUnavailable);
+    return;
+  }
   const totals = await db.prepare(
     "SELECT COUNT(DISTINCT user_id) users, SUM(kind = 'msg') msgs, SUM(kind = 'cmd') cmds, SUM(kind = 'open') opens, SUM(kind = 'inline') inline_picks, SUM(kind = 'feedback') feedback, SUM(kind IN ('msg','cmd') AND ts >= date('now','start of day')) today FROM events WHERE user_id IS NOT NULL"
   ).first() || {};
@@ -1602,7 +1626,7 @@ async function handleCallback(env, ctx, callback) {
     const next = payload.split(":")[1] === "en" ? "en" : "ru";
     track(env, ctx, userId, "lang", next);
     langCacheSet(chatId, next);
-    if (ctx && typeof ctx.waitUntil === "function") {
+    if (env.BOT_KV && ctx && typeof ctx.waitUntil === "function") {
       ctx.waitUntil(
         env.BOT_KV.put(`lang:${chatId}`, next).catch((error) => console.error("lang put:", error))
       );
@@ -1664,7 +1688,7 @@ async function handleInline(env, query) {
 async function setupWebhook(env, origin) {
   const webhook = await callApi(env.BOT_TOKEN, "setWebhook", {
     url: `${origin}/webhook`,
-    drop_pending_updates: true,
+    drop_pending_updates: false,
     allowed_updates: ["message", "callback_query", "inline_query", "chosen_inline_result"],
     ...env.WEBHOOK_SECRET ? { secret_token: env.WEBHOOK_SECRET } : {}
   });
@@ -1734,8 +1758,8 @@ var worker_default = {
         const chosen = update.chosen_inline_result;
         track(env, ctx, chosen.from ? chosen.from.id : null, "inline", chosen.result_id);
       }
-    } catch (error) {
-      console.error("Webhook error:", error);
+    } catch {
+      console.error("Telegram webhook: update processing failed");
       return new Response("Error", { status: 500 });
     }
     return new Response("OK", { status: 200 });

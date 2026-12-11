@@ -855,6 +855,7 @@ test("/setup requires the setup key and registers commands", async () => {
   const webhook = callsOf(calls, "setWebhook").at(-1);
   assert.equal(webhook.body.url, `${BASE}/webhook`);
   assert.equal(webhook.body.secret_token, SECRET);
+  assert.equal(webhook.body.drop_pending_updates, false, "registration preserves pending updates");
 
   // Меню команд регистрируется отдельно на каждый язык, иначе Telegram покажет
   // русские подсказки англоязычным пользователям. Третьим вызовом идёт default-скоуп
@@ -1450,6 +1451,42 @@ test("callApi does not repeat a 500", async () => {
   });
   await sendWebhook(makeEnv(), makeCtx(), messageUpdate("/help", { chatId: 164 }));
   assert.equal(callsOf(calls, "sendMessage").length, 1, "под 500 send мог состояться — повтор это дубликат");
+});
+
+test("delivery failures log method and status, never raw replies or transport exceptions", async () => {
+  const logged = [];
+  const original = console.error;
+  console.error = (...parts) => logged.push(parts.join(" "));
+  try {
+    let calls = installFetch({
+      telegram: telegramStatuses("sendMessage", 401, {
+        ok: false,
+        error_code: 401,
+        description: "fixture-private-reply"
+      })
+    });
+    let response = await sendWebhook(makeEnv(), makeCtx(), messageUpdate("/help", { chatId: 164 }));
+    assert.equal(response.status, 200, "a known rejected response should not re-deliver the update");
+    assert.equal(callsOf(calls, "sendMessage").length, 1);
+    installFetch({
+      telegram: () => jsonResponse({ ok: false, description: "fixture-private-reply" }, 200)
+    });
+    response = await sendWebhook(makeEnv(), makeCtx(), messageUpdate("/help", { chatId: 164 }));
+    assert.equal(response.status, 200);
+    installFetch({
+      telegram: () => { throw new Error("fixture-private-request"); }
+    });
+    response = await sendWebhook(makeEnv(), makeCtx(), messageUpdate("/help", { chatId: 164 }));
+    assert.equal(response.status, 500, "transport exceptions retain the webhook's existing status");
+    assert.deepEqual(logged, [
+      "Telegram API sendMessage: HTTP 401",
+      "Telegram API sendMessage: invalid or negative API response (HTTP 200)",
+      "Telegram API sendMessage: transport error",
+      "Telegram webhook: update processing failed"
+    ]);
+  } finally {
+    console.error = original;
+  }
 });
 
 test("callApi repeats a 503 that answers with an empty body", async () => {
@@ -2186,4 +2223,24 @@ test("a project without a title is still named, shared and keyed", () => {
     ["url", "page:0", "show:menu"],
     "без site, repo и бота остаётся только шеринг и возвращальные кнопки"
   );
+});
+
+test("catalogue commands still answer when the optional storage bindings are missing", async () => {
+  const calls = installFetch();
+  const env = makeEnv({ BOT_DB: undefined, BOT_KV: undefined });
+  for (const text of ["/start", "/projects", "/news"]) {
+    const res = await sendWebhook(env, makeCtx(), messageUpdate(text, { chatId: 801 }));
+    assert.equal(res.status, 200, text);
+  }
+  assert.equal(callsOf(calls, "sendMessage").length, 3);
+});
+
+test("unbound D1 reports that administrator statistics are unavailable", async () => {
+  const calls = installFetch();
+  const env = makeEnv({ BOT_DB: undefined });
+  const stats = await sendWebhook(env, makeCtx(), messageUpdate("/stats", { chatId: 42 }));
+  const broadcast = await sendWebhook(env, makeCtx(), messageUpdate("/broadcast пример", { chatId: 42 }));
+  assert.equal(stats.status, 200);
+  assert.equal(broadcast.status, 200);
+  assert.match(lastText(calls), /временно недоступна/u);
 });
