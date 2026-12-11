@@ -826,12 +826,18 @@ function retryAfterMs(res, body, attempt) {
 async function callApi(token, method, payload) {
   let budget = API_RETRY_BUDGET;
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(`${API}/bot${token}/${method}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(1e4)
-    });
+    let res;
+    try {
+      res = await fetch(`${API}/bot${token}/${method}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(1e4)
+      });
+    } catch {
+      console.error(`Telegram API ${method}: transport error`);
+      throw new Error("Telegram API transport error");
+    }
     const body = await res.json().catch(() => null);
     const retriable = API_RETRY_STATUS.has(res.status) && budget > 0;
     if (retriable && attempt < API_RETRY_ATTEMPTS) {
@@ -842,11 +848,11 @@ async function callApi(token, method, payload) {
       continue;
     }
     if (!res.ok) {
-      console.error(`Telegram API ${method}: HTTP ${res.status}${body ? ` ${JSON.stringify(body)}` : ""}`);
+      console.error(`Telegram API ${method}: HTTP ${res.status}`);
       return null;
     }
     if (!body?.ok) {
-      console.error(`Telegram API ${method}: ${JSON.stringify(body)}`);
+      console.error(`Telegram API ${method}: invalid or negative API response (HTTP ${res.status})`);
       return null;
     }
     return body.result;
@@ -1664,7 +1670,7 @@ async function handleInline(env, query) {
 async function setupWebhook(env, origin) {
   const webhook = await callApi(env.BOT_TOKEN, "setWebhook", {
     url: `${origin}/webhook`,
-    drop_pending_updates: true,
+    drop_pending_updates: false,
     allowed_updates: ["message", "callback_query", "inline_query", "chosen_inline_result"],
     ...env.WEBHOOK_SECRET ? { secret_token: env.WEBHOOK_SECRET } : {}
   });
@@ -1734,8 +1740,8 @@ var worker_default = {
         const chosen = update.chosen_inline_result;
         track(env, ctx, chosen.from ? chosen.from.id : null, "inline", chosen.result_id);
       }
-    } catch (error) {
-      console.error("Webhook error:", error);
+    } catch {
+      console.error("Telegram webhook: update processing failed");
       return new Response("Error", { status: 500 });
     }
     return new Response("OK", { status: 200 });

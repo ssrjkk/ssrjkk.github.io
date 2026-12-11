@@ -179,6 +179,10 @@ https://<worker-host>/setup?key=<SETUP_KEY>
 
 `/setup` calls `setWebhook` with the secret header and uploads the command list for both language scopes.
 `GET /health` returns `OK`; `GET /` returns the catalogue size as JSON.
+Webhook registration preserves pending Telegram updates. The public probes do not check Telegram
+delivery. For a live incident, inspect authenticated Telegram webhook info and Cloudflare Worker
+logs: these log the Bot API method and HTTP status (or a transport failure), never the raw Telegram
+response body or transport exception. Do not use setup as a health check.
 
 A reply is not dropped because Telegram was busy: a `429` or a `502`/`503`/`504` is repeated up to three
 times, waiting the `parameters.retry_after` the API asks for, with the whole pause capped at three seconds —
