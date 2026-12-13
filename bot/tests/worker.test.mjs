@@ -47,7 +47,7 @@ test("Проект <3 показывается экранированным им
     const card = projectCard(project, {}, lang);
     assert.ok(card.startsWith("<b>&lt;3</b>"));
     assert.ok(!card.includes("<b><3"));
-    const caveat = lang === "ru" ? "реестр 28 платформ (спецификации)" : "registry of 28 platforms (specifications)";
+    const caveat = lang === "ru" ? "спецификации 28 платформ, а не подтверждённая совместимость" : "specs for 28 platforms, not verified compatibility";
     assert.ok(card.includes(caveat), `карточка обещает 28 интеграций без оговорки: ${card.slice(-160)}`);
     assert.equal(new URL(shareProjectUrl(lang, project)).searchParams.get("url"),
       "https://t.me/ssrjkk_bot?start=p_twinby-swipe-bot");
@@ -1645,8 +1645,8 @@ test("/top falls back to the stars in projects.json when GitHub says nothing", a
   assert.deepEqual(starCounts(lastText(calls)), expected, "лимит GitHub не должен превращать топ в нули");
   assert.equal(
     callsOf(calls, "github").length,
-    CATALOGUE.projects.length,
-    "каждый репозиторий всё равно спрошен, просто ответ отвергнут"
+    CATALOGUE.projects.filter((project) => !project.private).length,
+    "каждый публичный репозиторий спрошен, закрытые не запрашиваются"
   );
 });
 
