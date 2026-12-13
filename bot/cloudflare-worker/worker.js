@@ -13,7 +13,7 @@ var projects_default = {
       desc_en: "Self-hosted bot orchestration for eight platforms: BullMQ queues, sandboxed scripts, webhooks and Prometheus metrics.\nStack: TypeScript, Fastify, React, Redis, PostgreSQL",
       repo: "https://github.com/ssrjkk/bothive",
       site: "https://ssrjkk.github.io/bothive/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/bothive.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/bothive.jpg?v=ef09d8a",
       links: [
         {
           name: "API",
@@ -127,7 +127,7 @@ var projects_default = {
       repo: "https://github.com/ssrjkk/wake",
       site: "https://wake-7k6.pages.dev",
       bot: "https://t.me/waketrade_bot",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/wake.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/wake.jpg?v=ebd54c39a9",
       links: [
         {
           name: "Whitepaper",
@@ -386,7 +386,7 @@ var projects_default = {
           url: "https://github.com/ssrjkk/noema/blob/main/docs/WHITEPAPER.md"
         }
       ],
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/noema.jpg"
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/noema.jpg?v=e189cde"
     },
     {
       name: "volley",

@@ -633,11 +633,16 @@ test("project detail falls back to a text message when the photo fails", async (
 test("every catalogue project publishes a screenshot", () => {
   const catalogue = JSON.parse(readFileSync(new URL("../projects.json", import.meta.url), "utf8"));
   for (const project of catalogue.projects) {
+    const shot = new URL(project.shot);
     assert.equal(
-      project.shot,
+      shot.origin + shot.pathname,
       `https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/${project.name}.jpg`,
       `${project.name}: shot должен вести на профильный репозиторий`
     );
+    assert.equal(shot.hash + shot.username + shot.password, "");
+    if (shot.search || project.name === "noema") {
+      assert.match(shot.search, /^\?v=[a-f0-9]{7,40}$/, `${project.name}: неверная версия кадра`);
+    }
   }
 });
 
