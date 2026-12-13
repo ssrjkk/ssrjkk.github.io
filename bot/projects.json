@@ -166,6 +166,10 @@
       "shot": "https://raw.githubusercontent.com/ssrjkk/ssrjkk/c509459b84545495dd3b43d6a204204a1bef4a3e/assets/shots/tippy-on-base.jpg",
       "links": [
         {
+          "name": "GitHub Pages · Demo",
+          "url": "https://ssrjkk.github.io/tippy/"
+        },
+        {
           "name": "Whitepaper",
           "url": "https://github.com/ssrjkk/tippy-on-base/blob/main/docs/WHITEPAPER.md"
         },
