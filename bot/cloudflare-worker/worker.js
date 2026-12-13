@@ -208,15 +208,15 @@ var projects_default = {
       links: [
         {
           name: "FAQ",
-          url: "https://ssrjkk.github.io/ezzoffer/faq/"
+          url: "https://ssrjkk.github.io/ezzoffer/faq"
         },
         {
           name: "Pricing",
-          url: "https://ssrjkk.github.io/ezzoffer/pricing/"
+          url: "https://ssrjkk.github.io/ezzoffer/pricing"
         },
         {
           name: "About",
-          url: "https://ssrjkk.github.io/ezzoffer/about/"
+          url: "https://ssrjkk.github.io/ezzoffer/about"
         }
       ]
     },
