@@ -166,12 +166,15 @@ From the repository root:
 
 ```bash
 cd bot
+npm ci
 npm run build
+npm run check
+npm test
 cd cloudflare-worker
 npx wrangler deploy
 ```
 
-Then point Telegram at the worker once:
+Register the webhook on initial setup or after a bot token, URL or webhook secret change. A catalog-only update does not require webhook setup:
 
 ```text
 https://<worker-host>/setup?key=<SETUP_KEY>
@@ -252,8 +255,8 @@ Deep-ссылки: `https://t.me/ssrjkk_bot?start=p_<name>` сразу откр�
 Правка контента: изменить `projects.json`, затем из `bot/`:
 `npm run build && npm run check && npm test && npm run coverage`.
 Секреты (`BOT_TOKEN`, `OWNER_ID`, `SETUP_KEY`, `WEBHOOK_SECRET`) задаются через `wrangler secret put` и в
-репозиторий не попадают. Деплой: `cd bot && npm run build`, затем `npx wrangler deploy` из
-`bot/cloudflare-worker`.
+репозиторий не попадают. Деплой: `cd bot && npm ci && npm run build && npm run check && npm test`, затем `npx wrangler deploy` из
+`bot/cloudflare-worker`. Правка каталога не требует перенастройки вебхука.
 
 Ответ бота не теряется из-за лимита Telegram: `429` и `502`/`503`/`504` повторяются до трёх раз с паузой из
 `parameters.retry_after`, суммарно не дольше трёх секунд — висящий вебхук дороже потерянного сообщения. `500`

@@ -198,8 +198,8 @@
       "title": "EZOffer",
       "lang": "TypeScript",
       "stars": 0,
-      "desc": "Подбор вакансий из каталога источников и отправка откликов через аккаунт hh.ru. Для других источников отклик отправляется вручную.\nСтек: TypeScript, Next.js, hh.ru API",
-      "desc_en": "Matches vacancies from a source catalogue and submits applications through your hh.ru account. Apply manually on other sources.\nStack: TypeScript, Next.js, hh.ru API",
+      "desc": "Витрина EZOffer: подбор вакансий, сопроводительные и уведомления в Telegram. GitHub Pages показывает возможности; обработка откликов требует развёрнутого сервиса и подключения hh.ru.\nСтек: TypeScript, Next.js, hh.ru API",
+      "desc_en": "EZOffer showcase: vacancy matching, cover letters and Telegram alerts. GitHub Pages explains the features; submitting applications requires a deployed service and an hh.ru connection.\nStack: TypeScript, Next.js, hh.ru API",
       "repo": "https://github.com/ssrjkk/ezzoffer",
       "site": "https://ssrjkk.github.io/ezzoffer/",
       "bot": "https://t.me/ezzoffer_bot",
@@ -207,15 +207,15 @@
       "links": [
         {
           "name": "FAQ",
-          "url": "https://ssrjkk.github.io/ezzoffer/faq"
+          "url": "https://ssrjkk.github.io/ezzoffer/faq/"
         },
         {
           "name": "Pricing",
-          "url": "https://ssrjkk.github.io/ezzoffer/pricing"
+          "url": "https://ssrjkk.github.io/ezzoffer/pricing/"
         },
         {
           "name": "About",
-          "url": "https://ssrjkk.github.io/ezzoffer/about"
+          "url": "https://ssrjkk.github.io/ezzoffer/about/"
         }
       ]
     },
@@ -279,11 +279,15 @@
       "title": "Agent Skills",
       "lang": "Python",
       "stars": 2,
-      "desc": "120 навыков на EN и RU, 20 IT-роадмапов и 25 гайдов. Публичный registry, поиск через CLI --remote и Python SDK.\nСтек: Python, Agent Skills, SDK/CLI",
-      "desc_en": "120 skills in EN and RU, 20 IT roadmaps and 25 guides. Public registry, CLI --remote search and a Python SDK.\nStack: Python, Agent Skills, SDK/CLI",
+      "desc": "121 навык на русском и английском, 20 сквозных проектов с 87 этапами и 25 гайдов. Есть учебная библиотека, публичный реестр и Python CLI/SDK.\nСтек: Python, Agent Skills, SDK/CLI",
+      "desc_en": "121 bilingual skills, 20 hands-on project roadmaps with 87 checkpoints and 25 guides. Includes a learning library, public registry, Python CLI and SDK.\nStack: Python, Agent Skills, SDK/CLI",
       "repo": "https://github.com/ssrjkk/agent-skills",
       "site": "https://ssrjkk.github.io/agent-skills/",
       "links": [
+        {
+          "name": "Академия / Academy",
+          "url": "https://ssrjkk.github.io/agent-skills/academy/library.ru.html"
+        },
         {
           "name": "Registry JSON",
           "url": "https://ssrjkk.github.io/agent-skills/skills_catalog.json"
@@ -307,7 +311,7 @@
       "name": "qualix",
       "title": "Qualix",
       "lang": "Python",
-      "stars": 0,
+      "stars": 1,
       "desc": "Автоматизация тестирования: unit, integration, API, contract, E2E и security-проверки. Развёртывание в Kubernetes.\nСтек: Python, FastAPI, pytest, Playwright, Locust",
       "desc_en": "Test automation: unit, integration, API, contract, E2E and security checks. Deploys to Kubernetes.\nStack: Python, FastAPI, pytest, Playwright, Locust",
       "repo": "https://github.com/ssrjkk/qualix",
@@ -367,8 +371,8 @@
       "title": "Noema",
       "lang": "Python",
       "stars": 0,
-      "desc": "Нейросимвольный движок: LLM предлагает решение, Z3 доказывает его по контрактам, кандидат исполняется в песочнице. Инциденты становятся проверенными pull request.\nСтек: Python, Z3, FastAPI, gRPC",
-      "desc_en": "Neuro-symbolic engine: an LLM proposes a fix, Z3 proves it against contracts, the candidate runs in a sandbox. Incidents become verified pull requests.\nStack: Python, Z3, FastAPI, gRPC",
+      "desc": "Нейросимвольный движок: модель предлагает решение, Z3 проверяет его по формальному контракту. Интеграционный сценарий «инцидент → PR» не заявлен как готовый к продакшену.\nСтек: Python, Z3, FastAPI, gRPC",
+      "desc_en": "Neuro-symbolic engine: a model proposes a fix and Z3 checks it against a formal contract. The incident-to-PR integration is not claimed to be production-ready.\nStack: Python, Z3, FastAPI, gRPC",
       "repo": "https://github.com/ssrjkk/noema",
       "site": "https://ssrjkk.github.io/noema/",
       "links": [
@@ -409,8 +413,8 @@
       "title": "B2W Crypto",
       "lang": "Python",
       "stars": 0,
-      "desc": "Криптопортфель в Telegram: цены, мониторинг рынка, алерты и отчёты по портфелю.\nСтек: Python, aiogram, PostgreSQL",
-      "desc_en": "Crypto portfolio in Telegram: prices, market monitoring, alerts and portfolio reports.\nStack: Python, aiogram, PostgreSQL",
+      "desc": "Публичная рыночная витрина B2W. Функции Telegram-портфеля и уведомлений относятся к закрытому пилоту; публичная страница не открывает аккаунты и не исполняет сделки.\nСтек: Python, aiogram, PostgreSQL",
+      "desc_en": "B2W public market showcase. The Telegram portfolio and alerts are part of a private pilot; the public site does not open accounts or execute trades.\nStack: Python, aiogram, PostgreSQL",
       "repo": "https://github.com/ssrjkk/b2w-crypto-tg-bot",
       "site": "https://ssrjkk.github.io/b2w-crypto-tg-bot/",
       "shot": "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/b2w-crypto-tg-bot.jpg",

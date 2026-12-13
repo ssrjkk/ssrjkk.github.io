@@ -2,7 +2,7 @@
 
 Projects and services hub: [ssrjkk.github.io](https://ssrjkk.github.io/).
 
-One static page, no build step. It lists live projects with real screenshots, every project site, all
+One static page, no build step. It lists public project pages with screenshots, documentation,
 Telegram bots and channels, the services with prices, and contacts.
 
 ![Projects hub: hero, live projects and services](assets/hub.jpg)

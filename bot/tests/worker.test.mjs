@@ -695,7 +695,8 @@ test("the live catalogue publishes a repository link for every project", () => {
 test("project cards and keyboards include documentation links", () => {
   const catalogue = JSON.parse(readFileSync(new URL("../projects.json", import.meta.url), "utf8"));
   const project = catalogue.projects.find((entry) => entry.name === "agent-skills");
-  assert.equal(project.links.length, 4);
+  assert.equal(project.links.length, 5);
+  assert.equal(project.links[0].url, "https://ssrjkk.github.io/agent-skills/academy/library.ru.html");
   for (const lang of ["ru", "en"]) {
     const card = projectCard(project, {}, lang);
     for (const link of project.links) {
@@ -833,8 +834,10 @@ test("inline query returns photos for projects with screenshots", async () => {
   assert.equal(articles.length, 0);
   assert.ok(photos.every((result) => result.photo_url.startsWith("https://raw.githubusercontent.com/")));
   const skillPhoto = photos.find((result) => result.title === "Agent Skills");
-  assert.match(skillPhoto.caption, /120/);
+  assert.match(skillPhoto.caption, /121 навык/);
+  assert.match(skillPhoto.caption, /87 этапами/);
   assert.deepEqual(skillPhoto.reply_markup.inline_keyboard[1].map((button) => button.url), [
+    "https://ssrjkk.github.io/agent-skills/academy/library.ru.html",
     "https://ssrjkk.github.io/agent-skills/skills_catalog.json",
     "https://ssrjkk.github.io/agent-skills/roadmaps.html",
     "https://ssrjkk.github.io/agent-skills/guides.html",
