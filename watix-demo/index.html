@@ -3898,16 +3898,21 @@ function renderCheckout(){
   document.getElementById('checkout-total').textContent=`${payableTotal().toLocaleString('ru-RU')} ₽`;
 }
 
+function checkoutUuid(){
+  if(typeof crypto.randomUUID==='function')return crypto.randomUUID();
+  const bytes=crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+}
 function checkoutSid(){
   try{
     let sid=null;
     try{ sid=sessionStorage.getItem('watix_demo_sid'); }catch(e){ sid=null; }
     if(!/^[A-Za-z0-9-]{8,64}$/.test(sid||'')){
-      sid=(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():'sid-'+Date.now()+'-'+Math.floor(Math.random()*1e9);
+      sid=checkoutUuid();
       try{ sessionStorage.setItem('watix_demo_sid',sid); }catch(e){}
     }
     return sid;
-  }catch(e){ return 'sid-'+Date.now(); }
+  }catch(e){ return ''; }
 }
 function orderRequestFingerprint(items,customer,promo,initData){
   const c=customer||{};
@@ -3920,7 +3925,7 @@ function orderRequestFingerprint(items,customer,promo,initData){
   });
 }
 let volatileIdem={key:'',fingerprint:''};
-function makeIdemKey(){try{if(typeof crypto!=='undefined'&&crypto.randomUUID)return crypto.randomUUID();}catch(e){}return 'id-'+Date.now()+'-'+Math.floor(Math.random()*1e9);}
+function makeIdemKey(){return checkoutUuid();}
 function checkoutIdemKey(fingerprint){
   let saved=null;
   try{saved=safeParse(sessionStorage.getItem('watix_demo_idem_key'),null);}catch(e){}
@@ -3940,10 +3945,12 @@ function beaconCheckoutStarted(){
     if(!lines.length) return;
     const fp=lines.map(({l,p})=>p.id+'x'+l.qty).sort().join('_');
     if(fp===lastCheckoutBeaconFp) return;
+    const sessionId=checkoutSid();
+    if(!sessionId)return;
     lastCheckoutBeaconFp=fp;
     const cart=lines.map(({l,p})=>({id:p.id,qty:l.qty}));
     const total=lines.reduce((s,{l,p})=>s+Number(p.price||0)*l.qty,0);
-    fetch(API_PREFIX+'/checkout-started',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId:checkoutSid(),cart,total})}).catch(()=>{});
+    fetch(API_PREFIX+'/checkout-started',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sessionId,cart,total})}).catch(()=>{});
   }catch(e){}
 }
 async function submitOrder(){ showToast('Тестовый режим: корзина не отправляется.'); return; 
@@ -4005,7 +4012,7 @@ async function submitOrder(){ showToast('Тестовый режим: корзи
   // ключом идемпотентности.
   const attr=orderAttribution();
   const idemKey=checkoutIdemKey(orderRequestFingerprint(items,customer,requestPromo,initData));
-  let orderCode='TG-'+(20000+Math.floor(Math.random()*9999));
+  let orderCode='TG-'+(20000+crypto.getRandomValues(new Uint32Array(1))[0]%10000);
   let acceptedTotal=payable;
   let acceptedPromo=requestPromo||(IS_STATIC?deepLinkPromo():'');
   state.submitInFlight=true;
