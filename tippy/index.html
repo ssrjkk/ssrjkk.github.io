@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ru" data-signed-in="__SIGNED_IN__">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111">
+  <link rel="stylesheet" href="./fonts.css">
+  <title>Tippy — чаевые и рынки в USDC на Base</title>
+  <meta name="description" content="Кошелёк USDC на Base в Telegram: чаевые, парамутюэль-ставки, LMSR-рынки предсказаний, ончейн-доли ERC-1155 и публичный proof-of-reserves.">
+  <link rel="canonical" href="https://ssrjkk.github.io/tippy/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tippy">
+  <meta property="og:title" content="Tippy — social economy and prediction terminal on Base">
+  <meta property="og:description" content="Tips, pari-mutuel pools, LMSR prediction markets and ERC-1155 shares in USDC.">
+  <meta property="og:url" content="https://ssrjkk.github.io/tippy/">
+  <meta property="og:image" content="https://ssrjkk.github.io/tippy/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tippy on Base">
+  <meta name="twitter:description" content="The onchain social economy and prediction terminal in Telegram.">
+  <meta name="twitter:image" content="https://ssrjkk.github.io/tippy/og-card.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%230000ff'/%3E%3Ctext%20x='50'%20y='71'%20font-size='58'%20font-weight='800'%20text-anchor='middle'%20fill='white'%3Eb%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./theme.js"></script>
+<meta name="robots" content="noindex,follow"></head>
+<body>
+  
+
+  <!-- The node, not the marketing copy: which chain this origin signs on, where
+       its reserves actually sit and what they cover. app.js paints every cell
+       from /api/info and /api/solvency, so the strip states no figure of its
+       own — a typed one would be a second copy of a knob nobody diffs. -->
+  <div class="telemetry" aria-label="Состояние сети">
+    <div class="telemetry-inner">
+      <span><span class="telemetry-k" id="telemetryChain">BASE</span> · USDC · <span id="telemetryChainId">–</span></span>
+      <span class="telemetry-mode is-demo" id="telemetryMode" role="status">STATIC DEMO</span>
+      
+      <a class="telemetry-link" href="https://tippy-egi.pages.dev/">ОСНОВНОЙ САЙТ ↗</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <img class="base-mark" src="./tippy-brand.png" width="30" height="30" alt="">
+        <span class="brand-name"><b>TIPPY</b><small>ON BASE</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#terminal">Терминал</a>
+        <a href="#markets">Рынки</a>
+        <a href="#treasury">Резервы</a>
+        <a href="#architecture">Архитектура</a>
+      </nav>
+      <div class="nav-actions">
+        
+        <button class="theme-toggle" data-act="toggleTheme" aria-label="Переключить тему">
+          <span class="icon-moon"><svg viewbox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg></span>
+          <span class="icon-sun"><svg viewbox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"></path></svg></span>
+        </button>
+        
+        <a class="btn btn-ghost btn-sm nav-tg" href="https://t.me/tippy_on_base_bot" data-tg-link>Открыть в Telegram →</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <aside class="empty" role="note" style="margin-bottom:16px">Демо на GitHub Pages. Вход, рыночные данные и операции здесь отключены. <a href="https://tippy-egi.pages.dev/">Основной сайт Tippy ↗</a></aside><section class="hero" id="terminal">
+      <canvas class="hero-pointer" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <a class="hero-badge" data-net-explorer href="https://basescan.org/">
+          <span class="base-mark"><svg viewbox="0 0 24 24" aria-hidden="true"><text x="12" y="17" font-size="15" text-anchor="middle">b</text></svg></span>
+          <span data-net="chain">Base</span> · USDC
+        </a>
+        <h1>Чаевые и рынки<br>для сообществ <span class="accent">на Base.</span></h1>
+        <p class="hero-sub">Отправляйте чаевые в USDC прямо в Telegram. Смотрите рынки предсказаний и сверяйте резервы в открытом терминале.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://t.me/tippy_on_base_bot" data-tg-link>Запустить в Telegram</a>
+          <a class="btn btn-ghost" href="#markets">Смотреть рынки</a>
+        </div>
+        <div class="hero-proof" aria-label="Протокольные поверхности">
+          <div><b>USDC</b><span>Валюта расчётов</span></div>
+          <div><b>LMSR / ERC-1155</b><span>Рынки предсказаний</span></div>
+          <div><b>Public API</b><span>Проверяемые данные</span></div>
+        </div>
+      </div>
+      <!-- The product is a price on a question, so the hero shows one: real odds
+           off /api/predictions, not a mock-up. -->
+      <aside class="hero-spot" id="heroSpot" aria-label="Протокольный терминал">
+        <div class="console-head"><b>Терминал Tippy</b><span id="heroMarketState">DEMO</span></div>
+        <div class="console-tabs" role="tablist" aria-label="Режимы терминала">
+          <button class="console-tab active" type="button" data-console-tab="lmsr" role="tab" aria-selected="true">LMSR</button>
+          <button class="console-tab" type="button" data-console-tab="telegram" role="tab" aria-selected="false">Telegram</button>
+          <button class="console-tab" type="button" data-console-tab="x402" role="tab" aria-selected="false">x402</button>
+        </div>
+        <div class="console-pane active" id="heroPaneLmsr" role="tabpanel">
+          <div id="hero-spot-body"><div class="empty">Рынки недоступны в статической версии. Здесь нет котировок и операций.</div></div>
+        </div>
+        <div class="console-pane" id="heroPaneTelegram" role="tabpanel">
+          <p class="console-note">Эта страница не запускает бота и не обращается к Telegram API.</p>
+          <div id="heroCommands"><div class="empty">Команды и ответы доступны только в Telegram.</div></div>
+        </div>
+        <div class="console-pane" id="heroPaneX402" role="tabpanel">
+          <p class="console-note">Платёж за HTTP-запрос: сначала счёт 402, затем подпись EIP-3009 и зачисление USDC.</p>
+          <pre class="console-code">POST /api/x402/tip
+HTTP 402 · PAYMENT REQUIRED
+X-PAYMENT → 200 OK</pre>
+          <a class="btn btn-ghost console-quote" href="#x402">Открыть x402 handshake</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- A pricing product opens with prices. The same /api/stats the cabinet
+         reads, drawn as a hairline strip straight under the hero: this is where a
+         visitor decides whether anything real happens here. -->
+    
+
+    
+
+    
+
+    
+
+    <section class="section reveal" id="markets">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Ставки</span>
+          <h2>Пулы по парамутюэлю</h2>
+        </div>
+        
+      </div>
+      <p class="empty">Рыночные данные не загружаются в GitHub Pages. Здесь показан интерфейс, а не текущий список рынков.</p></section>
+
+    
+
+    
+
+    <section class="section reveal" id="architecture">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Архитектура / runtime matrix</span>
+          <h2>Из чего собран Tippy</h2>
+        </div>
+        <p class="hint">Это описание компонентов, а не статус работающих сервисов.</p>
+      </div>
+      <div class="architecture-table">
+        <div class="arch-row">
+          <div class="arch-module"><b>Grounded AI oracle</b><code>web/server.py · POST /api/ask</code></div>
+          
+          
+        </div>
+        <div class="arch-row">
+          <div class="arch-module"><b>On-chain outcome shares</b><code>contracts/ · ERC-1155</code></div>
+          
+          
+        </div>
+        <div class="arch-row">
+          <div class="arch-module"><b>x402 agent settlement</b><code>web/x402.py · EIP-3009</code></div>
+          
+          
+        </div>
+      </div>
+      <div class="architecture-ledger" aria-label="Слои протокола">
+        <div class="arch-layer"><b>Ledger</b><span>PostgreSQL · атомарные переводы · идемпотентные операции</span></div>
+        <div class="arch-layer"><b>Settlement</b><span>Base USDC · TipBotVault · публичная сверка обязательств</span></div>
+        <div class="arch-layer"><b>Market rails</b><span>Hanson LMSR · парамутюэль · ERC-1155 · ERC-4337</span></div>
+      </div>
+    </section>
+
+    
+
+    
+
+    <section class="section reveal" id="x402">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">x402</span>
+          <h2>Счёт за один HTTP-запрос</h2>
+        </div>
+        
+      </div>
+      <p class="empty">Пример протокола в терминале иллюстрирует обмен сообщениями. На этой странице платежи отключены.</p></section>
+
+    <section class="section reveal" id="treasury">
+      <span class="eyebrow">Резервы</span>
+      <h2>Прозрачный кошелёк</h2>
+      <p class="empty">Баланс и платёжеспособность не проверяются в статической версии. Не используйте эту страницу для отправки средств.</p></section>
+
+    
+
+    
+
+    <section class="section section--band reveal" id="how">
+      <span class="eyebrow">Механика</span>
+      <h2>Как это устроено</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Пополнение</h3>
+          <p>USDC в сети Base на ваш адрес бота. Бот находит транзакцию в блоке и зачисляет баланс — без ручной приёмки.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Действия</h3>
+          <p>Чаевые, покупка долей и ставки — внутренние проводки по той же ledger, что и в Telegram. Остаток пересчитывается сразу.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Вывод</h3>
+          <p>Двухшаговый: сначала фиксируются комиссия и итог, затем подтверждение одноразовым токеном с ограниченным сроком действия.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="base-mark"><svg viewbox="0 0 24 24" aria-hidden="true"><text x="12" y="17" font-size="15" text-anchor="middle">b</text></svg></span>
+        <div>
+          <b>Tippy</b>
+          <span class="footer-tag">USDC-экономика в Telegram и вебе</span>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span class="chain-chip"><span data-net="chain">Base</span></span>
+        <span class="chain-chip"><span data-net="usdc">USDC</span></span>
+        <span class="chain-chip" id="reserve-chip" hidden><span id="reserve-chip-text"></span></span>
+      </div>
+    </div>
+    <div class="author-links">
+      <span>Автор:</span>
+      <a href="https://t.me/b2wmain" target="_blank" rel="noopener">@b2wmain</a>
+      <a href="https://t.me/ssrjkk" target="_blank" rel="noopener">@ssrjkk</a>
+      <a href="https://x.com/ludych1" target="_blank" rel="noopener">X / Twitter</a>
+      <a href="https://github.com/ssrjkk" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="footer-legal"><a href="https://github.com/ssrjkk/tippy-on-base/blob/3eac7f3bd4d49b0b2dff60c272d9edfbdb176a36/web/static/tos.md">Условия использования</a></p>
+    
+    <a class="powered" href="https://github.com/ssrjkk/tippy-on-base" target="_blank" rel="noopener">
+      <span class="base-mark"><svg viewbox="0 0 24 24" aria-hidden="true"><text x="12" y="17" font-size="15" text-anchor="middle">b</text></svg></span>
+      Built on Base · открытая кодовая база
+    </a>
+  </footer>
+
+  
+
+  
+
+  
+  
+  
+  <script src="./hero-pointer.js"></script>
+<script src="./preview.js"></script></body>
+</html>
