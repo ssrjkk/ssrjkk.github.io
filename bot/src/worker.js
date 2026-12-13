@@ -56,6 +56,7 @@ export const LANG = {
     siteLabel: "Сайт",
     botLabel: "Бот",
     shotLabel: "Скриншот",
+    projectsPhotoHint: "Нажми на название проекта под списком, чтобы открыть карточку со скриншотом.",
     privateLabel: "исходники закрыты",
     invite: "Пригласить",
     share: "Поделиться",
@@ -151,6 +152,7 @@ ${s.refList}`,
     siteLabel: "Site",
     botLabel: "Bot",
     shotLabel: "Screenshot",
+    projectsPhotoHint: "Tap a project name below to open its card with a screenshot.",
     privateLabel: "source private",
     invite: "Invite",
     share: "Share",
@@ -722,7 +724,7 @@ async function projectsList(env, ctx, lang, page, stack = null) {
 
   return {
     text: `${stack ? LANG[lang].stackTitle(stack) : LANG[lang].projectsTitle}\n\n${
-      lines.length ? lines.join("\n\n") : LANG[lang].stackEmpty(stack)
+      lines.length ? `${lines.join("\n\n")}\n\n${LANG[lang].projectsPhotoHint}` : LANG[lang].stackEmpty(stack)
     }`,
     keyboard: rows,
     page: safe,

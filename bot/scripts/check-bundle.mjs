@@ -104,9 +104,13 @@ for (const [i, p] of (data.projects || []).entries()) {
   }
 
   // --- 3. Ссылки ---------------------------------------------------------
-  if (!isUrl(p.repo)) fail(`${label}: repo не является URL: ${p.repo}`);
-  if (p.repo !== `https://github.com/${data.github}/${p.name}`) {
-    fail(`${label}: repo должен вести на github.com/${data.github}/${p.name}`);
+  if (p.private === true) {
+    if (p.repo !== undefined) fail(`${label}: закрытый источник нельзя раскрывать в публичном каталоге`);
+  } else {
+    if (!isUrl(p.repo)) fail(`${label}: repo не является URL: ${p.repo}`);
+    if (p.repo !== `https://github.com/${data.github}/${p.name}`) {
+      fail(`${label}: repo должен вести на github.com/${data.github}/${p.name}`);
+    }
   }
   for (const key of ["site", "bot"]) {
     if (p[key] === undefined) continue;
@@ -120,8 +124,14 @@ for (const [i, p] of (data.projects || []).entries()) {
   }
   if (p.shot !== undefined) {
     if (!isUrl(p.shot)) fail(`${label}: shot не является https-URL: ${p.shot}`);
-    const expected = `https://raw.githubusercontent.com/${data.github}/${data.github}/main/assets/shots/`;
-    if (!p.shot.startsWith(expected)) {
+    const shot = isUrl(p.shot) ? new URL(p.shot) : null;
+    const expected = `https://raw.githubusercontent.com/${data.github}/${data.github}/<commit>/assets/shots/${p.name}.jpg`;
+    const parts = shot?.pathname.split("/") || [];
+    if (shot?.origin !== "https://raw.githubusercontent.com"
+      || parts.length !== 7 || parts[1] !== data.github || parts[2] !== data.github
+      || !/^[a-f0-9]{40}$/.test(parts[3] || "") || parts[4] !== "assets"
+      || parts[5] !== "shots" || parts[6] !== `${p.name}.jpg`
+      || shot.search || shot.hash) {
       fail(`${label}: shot должен лежать в ${expected}, а не в ${p.shot}`);
     }
   }

@@ -77,7 +77,7 @@ bot itself, used to build invite links), `projects`, `channels` and `links`. Eac
   "repo": "https://github.com/ssrjkk/wake",
   "site": "https://wake-7k6.pages.dev",
   "bot": "https://t.me/waketrade_bot",
-  "shot": "https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/wake.jpg",
+  "shot": "https://raw.githubusercontent.com/ssrjkk/ssrjkk/c509459b84545495dd3b43d6a204204a1bef4a3e/assets/shots/wake.jpg",
   "links": [
     { "name": "Whitepaper", "url": "https://github.com/ssrjkk/wake/blob/main/WHITEPAPER.md" },
     { "name": "Changelog", "url": "https://github.com/ssrjkk/wake/blob/main/CHANGELOG.md" }
@@ -89,7 +89,7 @@ bot itself, used to build invite links), `projects`, `channels` and `links`. Eac
 renders the labels under the card and the hub mirrors the same hrefs in the same card, so `npm run check`
 fails when a card drops a link the record has or shows one it does not. With `"private": true` the worker
 hides every documentation link whose host is `github.com` — the repository button is gone for the same
-reason, and `github.com.evil` stays because the host is parsed, not searched for. Screenshots are served
+reason, and `github.com.evil` stays because the host is parsed, not searched for. Screenshot URLs pin the exact profile commit so Telegram does not reuse older media. After publishing a replacement, update that URL before rebuilding the Worker. Screenshots are served
 from the profile repository on `main`, which is reachable by Telegram without a token. `stars` is the
 fallback value — the worker refreshes real counts from the GitHub API and caches them for an hour; when
 the API answers nothing for a project (rate limit on an unauthenticated IP) the card keeps `stars` instead

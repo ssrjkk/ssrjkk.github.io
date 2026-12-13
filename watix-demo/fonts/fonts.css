@@ -1,0 +1,49 @@
+/* Веб-шрифты витрины, скачанные с Google Fonts скриптом build-fonts.js.
+ * Держим у себя: покупателю не нужен доступ к Google, и страница не ждёт чужой CSS.
+ * Обновить после правки начертаний: npm run build:fonts
+ * font-display: block — с swap текст рисуется системным фолбэком, а через
+   полсекунды перекраивается под Inter: шапка и строка вкладок уезжают на
+   12 px ровно под палец, который уже тянется к кнопке (замер CLS 0,108-0,178).
+ * Файлы названы хэшем содержимого и отдаются с immutable, поэтому на втором
+   визите шрифт берётся с диска и block стоит покупателю нуль миллисекунд.
+ * Начертаний: 4, файлов: 4, байт: 105888. */
+
+/* cyrillic */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: block;
+  src: url(inter-71d5ee93cc.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: block;
+  src: url(inter-3100e775e8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* cyrillic */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: block;
+  src: url(manrope-447c49583b.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* latin */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: block;
+  src: url(manrope-8c2def024c.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

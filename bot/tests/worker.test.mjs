@@ -552,6 +552,7 @@ test("/projects paginates three cards per page", async () => {
 
   const first = callsOf(calls, "sendMessage").at(-1);
   assert.match(first.body.text, /Мои проекты/);
+  assert.match(first.body.text, /открыть карточку со скриншотом/);
   assert.equal((first.body.text.match(/<b>/g) || []).length >= 3, true);
   assert.ok(keyboardData(first).includes("page:1"));
 
@@ -570,7 +571,8 @@ test("/sites lists every project site as a URL button", async () => {
   const sent = callsOf(calls, "sendMessage").at(-1);
   assert.match(sent.body.text, /Сайты проектов/);
   const urls = keyboardData(sent).filter((value) => value.startsWith("https://"));
-  assert.equal(urls.length, 23);
+  const catalogue = JSON.parse(readFileSync(new URL("../projects.json", import.meta.url), "utf8"));
+  assert.equal(urls.length, catalogue.projects.filter((project) => project.site).length);
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/bothive/"));
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/fruktovy/"));
   assert.ok(new Set(urls).has("https://dikmansdeli.ru/"));
@@ -610,7 +612,7 @@ test("project detail sends the screenshot with site, repo and bot buttons", asyn
 
   const photos = callsOf(calls, "sendPhoto");
   assert.equal(photos.length, 1);
-  assert.match(photos[0].body.photo, /raw\.githubusercontent\.com\/ssrjkk\/ssrjkk\/main\/assets\/shots\/wake\.jpg/);
+  assert.match(photos[0].body.photo, /raw\.githubusercontent\.com\/ssrjkk\/ssrjkk\/[a-f0-9]{40}\/assets\/shots\/wake\.jpg/);
   assert.match(photos[0].body.caption, /Wake/);
 
   const buttons = photos[0].body.reply_markup.inline_keyboard.flat();
@@ -634,15 +636,12 @@ test("every catalogue project publishes a screenshot", () => {
   const catalogue = JSON.parse(readFileSync(new URL("../projects.json", import.meta.url), "utf8"));
   for (const project of catalogue.projects) {
     const shot = new URL(project.shot);
-    assert.equal(
-      shot.origin + shot.pathname,
-      `https://raw.githubusercontent.com/ssrjkk/ssrjkk/main/assets/shots/${project.name}.jpg`,
-      `${project.name}: shot должен вести на профильный репозиторий`
-    );
-    assert.equal(shot.hash + shot.username + shot.password, "");
-    if (shot.search || project.name === "noema") {
-      assert.match(shot.search, /^\?v=[a-f0-9]{7,40}$/, `${project.name}: неверная версия кадра`);
-    }
+    const parts = shot.pathname.split("/");
+    assert.equal(shot.origin, "https://raw.githubusercontent.com");
+    assert.deepEqual(parts.slice(1, 3), ["ssrjkk", "ssrjkk"]);
+    assert.match(parts[3], /^[a-f0-9]{40}$/, `${project.name}: кадр должен быть привязан к коммиту`);
+    assert.deepEqual(parts.slice(4), ["assets", "shots", `${project.name}.jpg`]);
+    assert.equal(shot.search + shot.hash + shot.username + shot.password, "");
   }
 });
 
@@ -679,12 +678,17 @@ test("a project marked private hides the repository link", () => {
   assert.ok(new Set(urls).has("https://t.me/ssrjkk_bot"));
 });
 
-test("the live catalogue publishes a repository link for every project", () => {
+test("public repositories are linked and private sources are not published", () => {
   const catalogue = JSON.parse(
     readFileSync(new URL("../projects.json", import.meta.url), "utf8")
   );
 
-  assert.equal(catalogue.projects.filter((project) => project.private).length, 0);
+  const privateProjects = catalogue.projects.filter((project) => project.private);
+  assert.ok(privateProjects.some((project) => project.name === "watix-demo" && project.site));
+  for (const entry of privateProjects) {
+    assert.equal(entry.repo, undefined);
+    assert.ok(!projectDetailKeyboard("ru", entry).flat().some((button) => button.text === "GitHub"));
+  }
 
   for (const project of catalogue.projects.filter((entry) => entry.repo)) {
     const links = new Set(projectCard(project, {}, "ru").split("\n").at(-1).split(" · "));
@@ -832,11 +836,13 @@ test("inline query returns photos for projects with screenshots", async () => {
 
   const answer = callsOf(calls, "answerInlineQuery").at(-1);
   assert.ok(answer, "expected answerInlineQuery");
-  assert.equal(answer.body.results.length, 23);
+  const data = JSON.parse(readFileSync(new URL("../projects.json", import.meta.url), "utf8"));
+  const expected = data.projects.slice(0, 30);
+  assert.equal(answer.body.results.length, expected.length);
   const photos = answer.body.results.filter((result) => result.type === "photo");
   const articles = answer.body.results.filter((result) => result.type === "article");
-  assert.equal(photos.length, 23);
-  assert.equal(articles.length, 0);
+  assert.equal(photos.length, expected.filter((project) => project.shot).length);
+  assert.equal(articles.length, expected.filter((project) => !project.shot).length);
   assert.ok(photos.every((result) => result.photo_url.startsWith("https://raw.githubusercontent.com/")));
   const skillPhoto = photos.find((result) => result.title === "Agent Skills");
   assert.match(skillPhoto.caption, /121 навык/);
