@@ -2178,16 +2178,31 @@ test("a chosen inline result with no author is acknowledged and not counted", as
   assert.equal(env.inserts.length, 0);
 });
 
-test("/setup without a webhook secret registers a plain url", async () => {
+test("/setup refuses to register an unauthenticated webhook", async () => {
   const calls = installFetch();
-  const response = await worker.fetch(
-    new Request(`${BASE}/setup?key=setup-key`),
-    makeEnv({ WEBHOOK_SECRET: undefined }),
-    makeCtx()
-  );
+  for (const value of [undefined, ""]) {
+    const response = await worker.fetch(
+      new Request(`${BASE}/setup?key=setup-key`),
+      makeEnv({ WEBHOOK_SECRET: value }),
+      makeCtx()
+    );
+    assert.equal(response.status, 500);
+    assert.equal(await response.text(), "WEBHOOK_SECRET not set");
+  }
+  assert.equal(calls.length, 0);
+});
 
-  assert.equal(response.status, 200);
-  assert.equal("secret_token" in callsOf(calls, "setWebhook").at(-1).body, false);
+test("webhook fails closed without a configured secret", async () => {
+  const calls = installFetch();
+  for (const value of [undefined, ""]) {
+    const env = makeEnv({ WEBHOOK_SECRET: value });
+    const response = await sendWebhook(env, makeCtx(), messageUpdate("/start"));
+    assert.equal(response.status, 500);
+    assert.equal(await response.text(), "WEBHOOK_SECRET not set");
+    assert.equal(env.inserts.length, 0);
+    assert.equal(env.puts.length, 0);
+  }
+  assert.equal(calls.length, 0);
 });
 
 test("/feedback does not thank the reader when the owner chat refused the note", async () => {

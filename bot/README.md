@@ -151,7 +151,9 @@ The worker expects four secrets, set with `wrangler secret put` and never commit
 - `BOT_TOKEN` — from [@BotFather](https://t.me/BotFather)
 - `OWNER_ID` — Telegram user ID for `/stats`, `/broadcast` and the target of `/feedback`, the bot reports it with `/myid`
 - `SETUP_KEY` — query key for the one-time `/setup` call
-- `WEBHOOK_SECRET` — value Telegram sends in `X-Telegram-Bot-Api-Secret-Token`
+- `WEBHOOK_SECRET` — required value Telegram sends in `X-Telegram-Bot-Api-Secret-Token`.
+  Both `/setup` and `/webhook` refuse requests with HTTP 500 if this secret is missing or empty;
+  a wrong or missing incoming header returns HTTP 403 when the secret is configured.
 
 Bindings in [`cloudflare-worker/wrangler.toml`](cloudflare-worker/wrangler.toml):
 

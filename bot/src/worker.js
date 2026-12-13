@@ -1324,7 +1324,7 @@ async function setupWebhook(env, origin) {
     url: `${origin}/webhook`,
     drop_pending_updates: false,
     allowed_updates: ["message", "callback_query", "inline_query", "chosen_inline_result"],
-    ...(env.WEBHOOK_SECRET ? { secret_token: env.WEBHOOK_SECRET } : {})
+    secret_token: env.WEBHOOK_SECRET
   });
   const commands = {};
   for (const language of Object.keys(COMMANDS)) {
@@ -1369,6 +1369,9 @@ export default {
       if (!env.BOT_TOKEN) {
         return new Response("BOT_TOKEN not set", { status: 500 });
       }
+      if (!env.WEBHOOK_SECRET) {
+        return new Response("WEBHOOK_SECRET not set", { status: 500 });
+      }
       const result = await setupWebhook(env, url.origin);
       return new Response(JSON.stringify(result, null, 2), {
         status: 200,
@@ -1382,10 +1385,10 @@ export default {
     if (!env.BOT_TOKEN) {
       return new Response("BOT_TOKEN not set", { status: 500 });
     }
-    if (
-      env.WEBHOOK_SECRET &&
-      request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET
-    ) {
+    if (!env.WEBHOOK_SECRET) {
+      return new Response("WEBHOOK_SECRET not set", { status: 500 });
+    }
+    if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET) {
       return new Response("Forbidden", { status: 403 });
     }
 
