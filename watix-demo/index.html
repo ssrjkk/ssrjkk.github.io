@@ -3903,6 +3903,15 @@ function checkoutUuid(){
   const bytes=crypto.getRandomValues(new Uint8Array(16));
   return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
 }
+function demoOrderCode(){
+  const sample=new Uint16Array(1);
+  let offset;
+  do{
+    crypto.getRandomValues(sample);
+    offset=sample[0]&0x3fff;
+  }while(offset>=10000);
+  return 'TG-'+(20000+offset);
+}
 function checkoutSid(){
   try{
     let sid=null;
@@ -4012,7 +4021,7 @@ async function submitOrder(){ showToast('Тестовый режим: корзи
   // ключом идемпотентности.
   const attr=orderAttribution();
   const idemKey=checkoutIdemKey(orderRequestFingerprint(items,customer,requestPromo,initData));
-  let orderCode='TG-'+(20000+crypto.getRandomValues(new Uint32Array(1))[0]%10000);
+  let orderCode=demoOrderCode();
   let acceptedTotal=payable;
   let acceptedPromo=requestPromo||(IS_STATIC?deepLinkPromo():'');
   state.submitInFlight=true;
