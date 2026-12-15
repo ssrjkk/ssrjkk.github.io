@@ -10,7 +10,7 @@
 ## Разделы
 
 - **Инженерные кейсы** — Raven, Noema и Volley: задача, реализация, реальные интерфейсы и ссылки на проверки.
-- **Проекты** — 23 карточки, по одной на проект каталога: bothive, fruktovy, our-jamon, dn-s-Deli, raven, twinby-swipe-bot, wake, tippy-on-base, drafter, ezzoffer, harvest, shroud, agent-skills, qualix, qa-arsenal, mobius, noema, volley, b2w-crypto-tg-bot, tt_bot, corvid_crm, verso, ssrjkk.github.io. Каждая карточка ведёт на сайт, документацию из записи каталога, репозиторий, бота, если он есть, и deep-link `?start=p_<name>` в [@ssrjkk_bot](https://t.me/ssrjkk_bot)
+- **Проекты** — 22 карточки, по одной на проект каталога: bothive, fruktovy, dn-s-Deli, raven, twinby-swipe-bot, wake, tippy-on-base, drafter, ezzoffer, harvest, shroud, agent-skills, qualix, qa-arsenal, mobius, noema, volley, b2w-crypto-tg-bot, tt_bot, corvid_crm, verso, ssrjkk.github.io. Каждая карточка ведёт на сайт, документацию из записи каталога, репозиторий, бота, если он есть, и deep-link `?start=p_<name>` в [@ssrjkk_bot](https://t.me/ssrjkk_bot)
   Ищите по названию и технологиям или выберите категорию. Без JavaScript открыты все карточки.
 - **Боты** — [@ssrjkk_bot](https://t.me/ssrjkk_bot), [@waketrade_bot](https://t.me/waketrade_bot), [@tippy_on_base_bot](https://t.me/tippy_on_base_bot), [@harvest_testnet_bot](https://t.me/harvest_testnet_bot), [@ezzoffer_bot](https://t.me/ezzoffer_bot)
 - **Сайты** — [боевой домен Дикман’s Deli](https://dikmansdeli.ru/) и остальные адреса каталога: всего 23 адреса, включая сам хаб; доступность требует полного HTTP-ответа, а готовность Wake API показывается отдельно

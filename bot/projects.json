@@ -50,27 +50,6 @@
       ]
     },
     {
-      "name": "our-jamon",
-      "title": "Наш Хамон",
-      "lang": "TypeScript, Next.js, JavaScript",
-      "stars": 0,
-      "desc": "Демо-витрина лавки на Сытном рынке: наборы, каталог, поиск, корзина и доставка. GitHub Pages готовит черновик заявки для Telegram, WhatsApp или почты. Цены, вес и доставку подтверждает лавка; онлайн-оплата в демо не подключена.\nСтек: TypeScript, Next.js, JavaScript, Playwright, GitHub Actions",
-      "desc_en": "Demo storefront for a deli at Sytny Market: tasting sets, catalogue, search, cart and delivery. GitHub Pages prepares a draft for Telegram, WhatsApp or email. The shop confirms prices, weight and delivery; the demo does not take payments.\nStack: TypeScript, Next.js, JavaScript, Playwright, GitHub Actions",
-      "repo": "https://github.com/ssrjkk/our-jamon",
-      "site": "https://ssrjkk.github.io/our-jamon/",
-      "shot": "https://raw.githubusercontent.com/ssrjkk/ssrjkk/8968a646e915e23b521620f4d1d1a89da8da7c6c/assets/shots/our-jamon.jpg",
-      "links": [
-        {
-          "name": "Releases",
-          "url": "https://github.com/ssrjkk/our-jamon/blob/main/RELEASE.md"
-        },
-        {
-          "name": "Shop guide",
-          "url": "https://github.com/ssrjkk/our-jamon/blob/main/shop/README.md"
-        }
-      ]
-    },
-    {
       "name": "watix-demo",
       "title": "Watix",
       "lang": "JavaScript, HTML, CSS",

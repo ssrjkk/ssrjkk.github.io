@@ -22,7 +22,6 @@ export const TARGETS = [
   { id: "hub", name: "Хаб", url: "https://ssrjkk.github.io/" },
   { id: "bothive", name: "BotHive", url: "https://ssrjkk.github.io/bothive/" },
   { id: "fruktovy", name: "Фруктовая лавка", url: "https://ssrjkk.github.io/fruktovy/" },
-  { id: "our-jamon", name: "Наш Хамон", url: "https://ssrjkk.github.io/our-jamon/" },
   { id: "dikmans-deli", name: "Дикман’s Deli", url: "https://dikmansdeli.ru/" },
   { id: "watix-demo", name: "WATIX · Demo", url: "https://ssrjkk.github.io/watix-demo/" },
   { id: "tippy-demo", name: "Tippy · GitHub Pages", url: "https://ssrjkk.github.io/tippy/" },
