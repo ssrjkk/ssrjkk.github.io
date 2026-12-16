@@ -382,7 +382,7 @@ for (const [name, editHub] of [
   ["a catalogue site missing from the hub sites box", (text) => text.replace(/\s*<li><a href="https:\/\/ssrjkk\.github\.io\/raven\/">raven<\/a><span>[^<]*<\/span><\/li>/, "")],
   ["a hub sites-box row the catalogue does not list", (text) => text.replace('<li><a href="https://ssrjkk.github.io/raven/">', '<li><a href="https://example.test/ghost-site/">ghost</a><span>призрак</span></li>\n            <li><a href="https://ssrjkk.github.io/raven/">')],
   ["a hub site counter the catalogue does not support", (text) => text.replace(/(<div class="stat"><b>)\d+(<\/b><span>сайта проектов,)/, (_all, before, after) => before + "99" + after)],
-  ["a hub bot counter the catalogue does not support", (text) => text.replace('<div class="stat"><b>5</b><span>Telegram-ботов', '<div class="stat"><b>6</b><span>Telegram-ботов')],
+  ["a hub bot counter the catalogue does not support", (text) => text.replace(/(<div class="stat"><b>)\d+(<\/b><span>Telegram-ботов)/, (_all, before, after) => before + "99" + after)],
   ["a catalogue project without a card on the hub", (text) => text.replace(
     /\s*<a class="card-link" href="https:\/\/t\.me\/ssrjkk_bot\?start=p_mobius"[^\n]*\n/, "\n")],
   ["two hub cards opening the same project", (text) => text.replace("?start=p_mobius", "?start=p_noema")]
