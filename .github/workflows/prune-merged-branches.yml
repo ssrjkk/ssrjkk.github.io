@@ -35,3 +35,5 @@ jobs:
             fi
           done < "$RUNNER_TEMP/branch-snapshot"
           git ls-remote --heads origin
+
+# Final consolidation: current catalogue and reviewed screenshots supersede older presentation revisions.
