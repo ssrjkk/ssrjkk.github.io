@@ -188,32 +188,6 @@
       ]
     },
     {
-      "name": "ezzoffer",
-      "title": "EZOffer",
-      "lang": "TypeScript",
-      "stars": 0,
-      "desc": "Витрина EZOffer: подбор вакансий, сопроводительные и уведомления в Telegram. GitHub Pages показывает возможности; обработка откликов требует развёрнутого сервиса и подключения hh.ru.\nСтек: TypeScript, Next.js, hh.ru API",
-      "desc_en": "EZOffer showcase: vacancy matching, cover letters and Telegram alerts. GitHub Pages explains the features; submitting applications requires a deployed service and an hh.ru connection.\nStack: TypeScript, Next.js, hh.ru API",
-      "repo": "https://github.com/ssrjkk/ezzoffer",
-      "site": "https://ssrjkk.github.io/ezzoffer/",
-      "bot": "https://t.me/ezzoffer_bot",
-      "shot": "https://raw.githubusercontent.com/ssrjkk/ssrjkk/c509459b84545495dd3b43d6a204204a1bef4a3e/assets/shots/ezzoffer.jpg",
-      "links": [
-        {
-          "name": "FAQ",
-          "url": "https://ssrjkk.github.io/ezzoffer/faq"
-        },
-        {
-          "name": "Pricing",
-          "url": "https://ssrjkk.github.io/ezzoffer/pricing"
-        },
-        {
-          "name": "About",
-          "url": "https://ssrjkk.github.io/ezzoffer/about"
-        }
-      ]
-    },
-    {
       "name": "harvest",
       "title": "Harvest",
       "lang": "Python",

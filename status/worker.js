@@ -29,7 +29,6 @@ export const TARGETS = [
   { id: "raven-docs", name: "Raven · документация", url: "https://ssrjkk.github.io/raven/docs/" },
   { id: "agent-skills", name: "Agent Skills", url: "https://ssrjkk.github.io/agent-skills/" },
   { id: "drafter", name: "Drafter", url: "https://ssrjkk.github.io/drafter/" },
-  { id: "ezzoffer", name: "EZZoffer", url: "https://ssrjkk.github.io/ezzoffer/" },
   { id: "harvest", name: "Harvest", url: "https://ssrjkk.github.io/harvest/" },
   { id: "shroud", name: "Shroud", url: "https://ssrjkk.github.io/shroud/" },
   { id: "wake", name: "Wake · сайт", url: "https://wake-7k6.pages.dev/" },
