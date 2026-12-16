@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noema: проверка числовых требований с Z3 · SSRJKK</title>
+<meta name="description" content="Инженерный кейс Noema: что Z3 проверяет в предложенном решении, что возвращает при ошибке и как повторить три проверки локально.">
+<link rel="canonical" href="https://ssrjkk.github.io/cases/noema/">
+<link rel="icon" type="image/svg+xml" href="/assets/ssrjkk-mark.svg">
+<link rel="stylesheet" href="./case.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/ssrjkk-mark.svg" width="26" height="26" alt=""> ssrjkk</a>
+    <a href="/#selected-work">Все кейсы</a>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="intro" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">02 / Noema</p>
+      <h1 id="title">Что Z3 проверяет в решении модели</h1>
+      <p class="lead">Noema сверяет предложенные значения с формальными требованиями. На примере одного числового ограничения видно, когда отклоняется кандидат, а когда противоречит сама задача.</p>
+      <div class="links"><a href="#reproduce">Повторить проверку</a><a href="/noema/">Открыть витрину</a></div>
+    </div>
+    <figure>
+      <picture><source type="image/webp" sizes="(max-width: 760px) calc(100vw - 36px), 510px" srcset="/assets/noema-480.webp 480w, /assets/noema-720.webp 720w, /assets/noema-1440.webp 1440w"><img src="/assets/noema.jpg" width="1440" height="900" alt="Витрина Noema со схемой компонентов проекта" decoding="async"></picture>
+      <figcaption>Публичная витрина Noema. Результаты локальной проверки приведены ниже.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section" aria-labelledby="flow">
+    <h2 id="flow">От требования до ответа</h2>
+    <p>Предложенное моделью значение само по себе ничего не говорит о том, соблюдены ли ограничения. В Noema числовые границы переводятся в формулы, а результат проверки возвращается отдельно от ответа модели.</p>
+    <ol class="steps">
+      <li><strong>Задать диапазон</strong><p>Структурированное требование задаёт переменную <code>x</code> и границы <code>0 ≤ x ≤ 10</code>.</p></li>
+      <li><strong>Проверить кандидата</strong><p>Z3 проверяет, совместимы ли требования с предложенным значением <code>x</code>.</p></li>
+      <li><strong>Объяснить отказ</strong><p>Для совместимых требований Noema может вернуть допустимое значение. Если противоречат сами требования, возвращает имена утверждений, участвующих в конфликте.</p></li>
+    </ol>
+    <p>В полном цикле Noema передаёт эти сведения модели, чтобы она предложила другой вариант. Число попыток ограничено. Скрипт ниже проверяет только работу Z3, без вызова модели.</p>
+  </section>
+
+  <section class="section" aria-labelledby="results">
+    <h2 id="results">Три результата одного теста</h2>
+    <div class="results">
+      <div><p class="eyebrow">01 / Подходит</p><code>0 ≤ x ≤ 10 · x = 5</code><p><strong>SAT.</strong> Значение удовлетворяет заданному диапазону.</p></div>
+      <div><p class="eyebrow">02 / Отклонён</p><code>0 ≤ x ≤ 10 · x = 20</code><p><strong>UNSAT для кандидата.</strong> Диапазон допустим, но 20 за его пределами. В ответе есть допустимое значение для этого диапазона.</p></div>
+      <div><p class="eyebrow">03 / Противоречие</p><code>min = 10 · max = 0</code><p><strong>UNSAT для требования.</strong> Значения, удовлетворяющего обеим границам, не существует. В ядре противоречия указан идентификатор <code>x</code>.</p></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="limits">
+    <h2 id="limits">Границы проверки</h2>
+    <p>В этом примере проверяется число, а не поведение произвольной программы. Результат относится к требованиям, которые удалось перевести в формулы. <code>SAT</code> не подтверждает, что контракт полон, приложение безопасно или код работает на всех входах.</p>
+    <p>При недоступном Z3 этот режим не подтверждает решение. Проверки выполнения в Docker идут отдельно: они дают сведения о запуске, но не заменяют формальный контракт.</p>
+  </section>
+
+  <section class="section" id="reproduce" aria-labelledby="repeat">
+    <h2 id="repeat">Как повторить</h2>
+    <p>Открой чистое окружение Python. <a href="./verify.py" download>Скачай скрипт проверки</a> и положи его в корень клона. Для прогона не нужны ключи модели, Redis или Docker.</p>
+    <pre><code>git clone https://github.com/ssrjkk/noema.git
+cd noema
+git checkout 880c1880673c026aed4ad64f0ea52bc3dcb7a8aa
+python -m pip install . z3-solver
+python verify.py</code></pre>
+    <ul class="sources">
+      <li><a href="https://github.com/ssrjkk/noema/blob/880c1880673c026aed4ad64f0ea52bc3dcb7a8aa/noema/neurosymbolic/symbolic.py#L475-L608">Реализация SymbolicEngine</a></li>
+      <li><a href="https://github.com/ssrjkk/noema/blob/880c1880673c026aed4ad64f0ea52bc3dcb7a8aa/noema/neurosymbolic/engine.py#L347-L467">Как ответ проверки возвращается модели</a></li>
+      <li><a href="https://github.com/ssrjkk/noema/blob/880c1880673c026aed4ad64f0ea52bc3dcb7a8aa/tests/test_neurosymbolic.py#L110-L138">Тесты исходного репозитория</a></li>
+      <li><a href="https://github.com/ssrjkk/noema/blob/880c1880673c026aed4ad64f0ea52bc3dcb7a8aa/.github/workflows/ci.yml#L123-L191">Проверки Z3 и Docker в CI</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="wrap"><a href="/#selected-work">← К инженерным кейсам</a></footer>
+</body>
+</html>
