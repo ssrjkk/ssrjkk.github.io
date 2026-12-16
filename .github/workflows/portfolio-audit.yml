@@ -1,0 +1,42 @@
+name: Portfolio screenshot and link audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/portfolio-audit.mjs'
+      - '.github/workflows/portfolio-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install isolated browser tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-browser" --no-audit --no-fund playwright@1.65.0
+          "$RUNNER_TEMP/portfolio-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Capture and verify public catalogue
+        env:
+          AUDIT_OUTPUT: portfolio-audit
+        run: |
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/portfolio-browser/node_modules/playwright"
+          node scripts/portfolio-audit.mjs
+      - name: Upload screenshots and report, even when a site fails
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-audit
+          path: portfolio-audit/
+          if-no-files-found: error
+          retention-days: 14

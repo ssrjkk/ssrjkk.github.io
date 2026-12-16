@@ -18,6 +18,10 @@ Telegram bots and channels, the services with prices, and contacts.
 - **About** — the author, how the projects are tested, and which engineering decisions the case studies demonstrate.
 - **Contacts** — Telegram, GitHub, channels, email
 
+## Portfolio evidence refresh
+
+[Capture and link audit](docs/portfolio-refresh.md) — reproducible public desktop/mobile screenshots and a link report. Saved previews are replaced only after review.
+
 ## Live status
 
 `status/worker.js` polls the twenty-six services listed on the hub every 15 minutes on Cloudflare Cron
