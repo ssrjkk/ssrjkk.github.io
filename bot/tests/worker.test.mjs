@@ -153,7 +153,13 @@ function checkBundleData(mutate = () => {}, editReadme = (text) => text, editHub
     const assetsDir = fileURLToPath(new URL("../../assets/", import.meta.url));
     if (existsSync(assetsDir)) {
       mkdirSync(join(base, "assets"), { recursive: true });
-      for (const file of readdirSync(assetsDir)) writeFileSync(join(base, "assets", file), "");
+      for (const entry of readdirSync(assetsDir, { withFileTypes: true })) {
+        if (entry.isFile()) writeFileSync(join(base, "assets", entry.name), "");
+      }
+      mkdirSync(join(base, "assets", "mobile"));
+      for (const file of readdirSync(join(assetsDir, "mobile"))) {
+        writeFileSync(join(base, "assets", "mobile", file), "");
+      }
     }
     const readmePath = join(root, "README.md");
     writeFileSync(readmePath, editReadme(readFileSync(readmePath, "utf8")));
