@@ -10,8 +10,8 @@ The production bot smoke is independent of source CI. No changes to client sites
 
 ## Latest reviewed capture
 
-On 2026-12-18 UTC, the [portfolio audit](https://github.com/ssrjkk/ssrjkk.github.io/actions/runs/50228533158) captured 23 desktop and 23 mobile screenshots. All 101 catalogue links returned HTTP 200. Both sets were reviewed as contact sheets. Each project card links to its mobile screenshot.
+On 2026-12-18 UTC, Chrome captured all 23 public project pages at desktop and mobile sizes. All 46 previews were visually reviewed. The report records 105 public links checked separately from the images. Tippy now opens the interactive GitHub Pages demo. Its Cloudflare landing page loads, but the API returned HTTP 503.
 
-[Audit report](../assets/preview-report.json) · [Desktop and mobile gallery](https://github.com/ssrjkk/ssrjkk/blob/db6d9527e633a0bf4ff6877c83e1f6b88330e2ee/PREVIEWS.md)
+[Audit report](../assets/preview-report.json) · [Desktop and mobile gallery](https://github.com/ssrjkk/ssrjkk/blob/c9fecb95bf045e85766ad28cfa94654d9bfacf48/PREVIEWS.md)
 
 These checks cover public pages. They do not verify authenticated features, payments or Telegram command delivery. Tippy displayed a demo notice during this capture.

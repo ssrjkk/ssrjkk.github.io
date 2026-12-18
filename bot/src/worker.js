@@ -647,7 +647,8 @@ function titleOf(name) {
 }
 
 export function shareProjectUrl(lang, project) {
-  const link = `${BOT_URL}?start=p_${project.name}`;
+  const slug = project.name === "ssrjkk.github.io" ? "hub" : project.name;
+  const link = `${BOT_URL}?start=p_${slug}`;
   const text = LANG[lang].shareProjectText(displayName(project), desc(project, lang));
   return `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`;
 }
@@ -842,7 +843,7 @@ async function handleMessage(env, ctx, msg) {
     // Числа, а не произвольная строка: value попадает в /stats владельца, а ссылку
     // ?start=<что угодно> может прислать кто угодно.
     if (payload.startsWith("p_")) {
-      const name = payload.slice(2, 64);
+      const name = payload === "p_hub" ? "ssrjkk.github.io" : payload.slice(2, 64);
       if (PROJECTS.some((project) => project.name === name)) {
         track(env, ctx, userId, "open", name);
         await sendProjectDetail(env, ctx, chatId, name, lang, userId);

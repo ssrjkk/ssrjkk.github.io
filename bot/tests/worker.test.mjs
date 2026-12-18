@@ -923,6 +923,20 @@ test("/setup requires the setup key and registers commands", async () => {
   );
 });
 
+test("hub share links use a safe Telegram slug and both start payloads open the hub", async () => {
+  const hub = CATALOGUE.projects.find((p) => p.name === "ssrjkk.github.io");
+  for (const lang of ["ru", "en"]) {
+    assert.equal(new URL(shareProjectUrl(lang, hub)).searchParams.get("url"), CATALOGUE.bot + "?start=p_hub");
+  }
+  for (const payload of ["p_hub", "p_ssrjkk.github.io"]) {
+    const calls = installFetch();
+    const env = makeEnv();
+    await sendWebhook(env, makeCtx(), messageUpdate("/start " + payload));
+    assert.equal(callsOf(calls, "sendPhoto").at(-1).body.photo, hub.shot);
+    assert.equal(trackedInserts(env, "open").at(-1).args[2], hub.name);
+  }
+});
+
 test("/start p_<project> opens that card directly", async () => {
   const calls = installFetch();
   const env = makeEnv();

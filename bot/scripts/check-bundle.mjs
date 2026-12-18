@@ -255,6 +255,8 @@ if (!existsSync(README)) {
 // Карточки хаба ведут в бота по ?start=p_<name>. Ссылка живёт в index.html,
 // а имя проекта — в projects.json, поэтому разъезжаются они молча: бот
 // покажет меню вместо карточки.
+const HUB_SELF = "ssrjkk.github.io";
+const projectName = (slug) => slug === "hub" ? HUB_SELF : slug;
 const HUB = resolve(ROOT, "..", "index.html");
 if (existsSync(HUB)) {
   const hubHtml = readFileSync(HUB, "utf8");
@@ -268,7 +270,9 @@ if (existsSync(HUB)) {
       fail(`deep-ссылка «${href}» ведёт не на ${prefix} — имя бота разошлось с projects.json`);
       continue;
     }
-    const name = href.slice(prefix.length);
+    const slug = href.slice(prefix.length);
+    if (!/^[A-Za-z0-9_-]{1,62}$/.test(slug)) fail(`Некорректный Telegram start: p_${slug}`);
+    const name = projectName(slug);
     if (!(data.projects || []).some((p) => p.name === name)) {
       fail(`deep-ссылка «${href}» ведёт на проект «${name}», которого нет в projects.json`);
     }
@@ -317,12 +321,12 @@ if (existsSync(HUB)) {
   // Раздел «Проекты» — витрина: посетитель судит о парке по её карточкам. Без
   // этого правила проект мог остаться только в блоке «Все сайты», а README
   // продолжал бы утверждать, что карточка есть. Хаб сам себя карточки не требует.
-  const HUB_SELF = "ssrjkk.github.io";
+
   const cards = [...hubHtml.matchAll(/<article class="card[^"]*">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
   const cardNames = new Set();
   for (const body of cards) {
     const deep = body.match(/[?&]start=p_([A-Za-z0-9._-]+)"/);
-    if (deep) cardNames.add(deep[1]);
+    if (deep) cardNames.add(projectName(deep[1]));
   }
   for (const p of data.projects || []) {
     if (p.name === HUB_SELF) continue;
@@ -355,7 +359,7 @@ if (existsSync(HUB)) {
     }
   }
   for (const name of cardNames) {
-    const card = cards.find((b) => (b.match(/[?&]start=p_([A-Za-z0-9._-]+)"/) || [])[1] === name);
+    const card = cards.find((b) => projectName((b.match(/[?&]start=p_([A-Za-z0-9._-]+)"/) || [])[1]) === name);
     if (card && !/<img src="assets\//.test(card)) {
       fail(`карточка «${name}» в index.html без скриншота — в ней нет <img src="assets/…">`);
     }
@@ -383,7 +387,8 @@ function verifyCardLinks(hubHtml) {
   };
   const bodies = [...hubHtml.matchAll(/<article class="card[^"]*">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
   for (const body of bodies) {
-    const name = (body.match(/[?&]start=p_([A-Za-z0-9._-]+)"/) || [])[1];
+    const slug = (body.match(/[?&]start=p_([A-Za-z0-9._-]+)"/) || [])[1];
+    const name = projectName(slug);
     const project = (data.projects || []).find((p) => p.name === name);
     if (!project) continue;
 
@@ -397,7 +402,7 @@ function verifyCardLinks(hubHtml) {
     const expected = [mobile, project.site, project.repo, project.bot, ...(project.links || []).map((l) => l.url)]
       .filter(Boolean)
       .map(norm);
-    const known = new Set([...expected, norm(`${data.bot}?start=p_${name}`)]);
+    const known = new Set([...expected, norm(`${data.bot}?start=p_${slug}`)]);
 
     for (const url of expected) {
       if (!hrefs.includes(url)) {
@@ -410,7 +415,7 @@ function verifyCardLinks(hubHtml) {
       }
     }
     const last = hrefs[hrefs.length - 1];
-    if (last !== norm(`${data.bot}?start=p_${name}`)) {
+    if (last !== norm(`${data.bot}?start=p_${slug}`)) {
       fail(`карточка «${name}»: ссылка на каталог должна быть последней, а замыкает ${last}`);
     }
   }
