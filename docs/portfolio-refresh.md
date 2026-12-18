@@ -10,4 +10,8 @@ The production bot smoke is independent of source CI. No changes to client sites
 
 ## Latest reviewed capture
 
-22 desktop and 22 mobile screenshots captured on 2026-12-16 UTC; all 97 catalogue URLs returned HTTP success. Both sets were inspected as contact sheets. [Machine-readable audit report](../assets/preview-report.json) and [profile image gallery](https://github.com/ssrjkk/ssrjkk/tree/155e4276f1b451d397d5b82c999a5b5d2b83eb9d/assets/shots). These are public-page previews, not proof of authenticated features or live Telegram command delivery.
+On 2026-12-18 UTC, the [portfolio audit](https://github.com/ssrjkk/ssrjkk.github.io/actions/runs/50228533158) captured 23 desktop and 23 mobile screenshots. All 101 catalogue links returned HTTP 200. Both sets were reviewed as contact sheets. Each project card links to its mobile screenshot.
+
+[Audit report](../assets/preview-report.json) · [Desktop and mobile gallery](https://github.com/ssrjkk/ssrjkk/blob/db6d9527e633a0bf4ff6877c83e1f6b88330e2ee/PREVIEWS.md)
+
+These checks cover public pages. They do not verify authenticated features, payments or Telegram command delivery. Tippy displayed a demo notice during this capture.

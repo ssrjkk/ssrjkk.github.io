@@ -1,5 +1,7 @@
 # ssrjkk.github.io
 
+[Галерея всех 23 сайтов на компьютере и телефоне](https://github.com/ssrjkk/ssrjkk/blob/main/PREVIEWS.md)
+
 Хаб проектов и услуг: [ssrjkk.github.io](https://ssrjkk.github.io/).
 
 Одна статическая страница без сборки. В ней перечислены публичные проекты с реальными скриншотами, все

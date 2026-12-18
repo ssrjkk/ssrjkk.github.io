@@ -1,5 +1,7 @@
 # ssrjkk.github.io
 
+[Desktop and mobile previews of all 23 sites](https://github.com/ssrjkk/ssrjkk/blob/main/PREVIEWS.md)
+
 Projects and services hub: [ssrjkk.github.io](https://ssrjkk.github.io/).
 
 One static page, no build step. It lists public project pages with screenshots, documentation,
