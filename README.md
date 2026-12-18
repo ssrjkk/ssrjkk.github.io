@@ -15,7 +15,7 @@ Telegram bots and channels, the services with prices, and contacts.
 - **Projects** — twenty-three cards, one per catalogue project: bothive, corte-deli, fruktovy, watix-demo, dn-s-Deli, raven, twinby-swipe-bot, wake, tippy-on-base, drafter, harvest, shroud, agent-skills, qualix, qa-arsenal, mobius, noema, volley, b2w-crypto-tg-bot, tt_bot, corvid_crm, verso, ssrjkk.github.io. Each card links the site, the documentation the catalogue record carries, the repository, the bot where one exists and the `?start=p_<name>` deep link into [@ssrjkk_bot](https://t.me/ssrjkk_bot)
   Search by product name or technology, or narrow the list by project type. The catalogue still works with JavaScript off.
 - **Bots** — [@ssrjkk_bot](https://t.me/ssrjkk_bot), [@waketrade_bot](https://t.me/waketrade_bot), [@tippy_on_base_bot](https://t.me/tippy_on_base_bot), [@harvest_testnet_bot](https://t.me/harvest_testnet_bot)
-- **Sites** — twenty-three site addresses, including this hub and the [Dikman’s Deli production site](https://dikmansdeli.ru/); availability requires a complete HTTP response, and Wake API readiness is shown separately
+- **Sites** — twenty-three site addresses, including this hub and the [Dikman’s Deli production site](https://dikmansdeli.ru/); availability requires a complete HTTP response, and Wake demo data is checked separately.
 - **Services** — Telegram bots, stores with TG/MAX bots, Mini Apps, full-stack web apps and automation
 - **About** — the author, how the projects are tested, and which engineering decisions the case studies demonstrate.
 - **Contacts** — Telegram, GitHub, channels, email
@@ -37,8 +37,7 @@ a status update no longer needs a commit or a Pages rebuild.
 | `POST /refresh` | runs a probe now, needs the `x-status-key` header to match the `STATUS_KEY` secret |
 
 A service counts as up only when the response is read to the end — `Content-Length` equal to the bytes
-received, body under 2 MB — and answers 2xx or 3xx; the Wake API additionally has to report
-`{"status":"ready"}`. History from an older probe method is dropped rather than averaged, so an uptime
+received, body under 2 MB — and answers 2xx or 3xx; the Wake demo dataset must contain eight valid simulated markets. History from an older probe method is dropped rather than averaged, so an uptime
 percentage never mixes two different rules.
 
 Polling used to be a GitHub Actions `cron: "*/15 * * * *"`. The free-plan scheduler delays runs: gaps

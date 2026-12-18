@@ -32,12 +32,12 @@ export const TARGETS = [
   { id: "drafter", name: "Drafter", url: "https://ssrjkk.github.io/drafter/" },
   { id: "harvest", name: "Harvest", url: "https://ssrjkk.github.io/harvest/" },
   { id: "shroud", name: "Shroud", url: "https://ssrjkk.github.io/shroud/" },
-  { id: "wake", name: "Wake · сайт", url: "https://wake-7k6.pages.dev/" },
+  { id: "wake", name: "Wake · сайт", url: "https://ssrjkk.github.io/wake/" },
   {
-    id: "wake-api",
-    name: "Wake · API",
-    url: "https://wake-backend-production-3483.up.railway.app/ready",
-    expect: "ready"
+    id: "wake-markets",
+    name: "Wake · данные демо",
+    url: "https://ssrjkk.github.io/wake/markets.json",
+    expect: "markets"
   },
   { id: "tippy", name: "Tippy on Base", url: "https://tippy-egi.pages.dev/" },
   { id: "corvid", name: "Corvid CRM", url: "https://ssrjkk.github.io/corvid_crm/" },
@@ -57,6 +57,14 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Одна цель. «Up» засчитывается только когда ответ прочитан целиком: Content-Length
 // больше фактических байт — это усечённый ответ, а не работающий сайт.
+function validMarkets(data) {
+  return data.mode === "demo" && Array.isArray(data.markets) && data.markets.length === 8
+    && data.markets.every(m => m && /^[A-Z]{2,10}$/.test(m.symbol)
+      && Number.isFinite(m.price) && m.price > 0 && Number.isFinite(m.change)
+      && Number.isFinite(m.volume) && m.volume > 0)
+    && new Set(data.markets.map(m => m.symbol)).size === data.markets.length;
+}
+
 export async function probe(target, {
   fetchImpl = fetch,
   timeoutMs = PROBE_TIMEOUT_MS,
@@ -87,8 +95,7 @@ export async function probe(target, {
       const complete = declared === null || (/^\d+$/.test(declared) && (compressed || Number(declared) === bytes.length));
       ok = code >= 200 && code < 400 && bytes.length <= MAX_BODY_BYTES && complete;
       if (ok && target.expect) {
-        // API считается живым, только когда он сам говорит, что готов: страница с 200
-        // и JSON с другим статусом одинаково бесполезны пользователю.
+        // An HTML fallback with status 200 cannot substitute for the simulator dataset.
         let payload = null;
         try {
           payload = JSON.parse(new TextDecoder().decode(bytes));
@@ -96,7 +103,7 @@ export async function probe(target, {
           payload = null;
         }
         ok = Boolean(payload) && typeof payload === "object" && !Array.isArray(payload)
-          && payload.status === target.expect;
+          && (target.expect === "markets" ? validMarkets(payload) : payload.status === target.expect);
       }
     } catch {
       ms = Date.now() - start;

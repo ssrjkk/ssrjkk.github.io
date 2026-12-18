@@ -75,7 +75,7 @@ bot itself, used to build invite links), `projects`, `channels` and `links`. Eac
   "desc": "Russian description",
   "desc_en": "English description",
   "repo": "https://github.com/ssrjkk/wake",
-  "site": "https://wake-7k6.pages.dev",
+  "site": "https://ssrjkk.github.io/wake/",
   "bot": "https://t.me/waketrade_bot",
   "shot": "https://raw.githubusercontent.com/ssrjkk/ssrjkk/c509459b84545495dd3b43d6a204204a1bef4a3e/assets/shots/wake.jpg",
   "links": [

@@ -47,8 +47,23 @@ function envWith(previous = null) {
   };
 }
 
+const demoMarkets = ["BTC","ETH","SOL","HYPE","AVAX","LINK","AAVE","BNB"].map(symbol =>
+  ({symbol,price:42,change:-1,volume:80}));
+const healthy = JSON.stringify({mode:"demo",markets:demoMarkets});
+
+test("Wake needs the usable dataset, not a successful fallback or a renamed API",async()=>{
+  const item=TARGETS.find(t=>t.id==="wake-markets");
+  for(const body of ["<html>", '{"status":"ready"}', '{"mode":"demo"}',
+    JSON.stringify({mode:"demo",markets:demoMarkets.slice(1)}),
+    JSON.stringify({mode:"demo",markets:demoMarkets.map(m=>({...m,price:0}))}),
+    JSON.stringify({mode:"demo",markets:Array(8).fill(demoMarkets[0])})]){
+    assert.equal((await probe(item,{attempts:1,fetchImpl:async()=>response({body})})).ok,false);
+  }
+  assert.equal((await probe(item,{fetchImpl:async()=>response({body:healthy})})).ok,true);
+});
+
 function allUp() {
-  return async () => response({ status: 200, body: '{"status":"ready"}' });
+  return async () => response({ status: 200, body: healthy });
 }
 
 test("a complete response counts as up", async () => {
@@ -154,7 +169,7 @@ test("without an injected fetch the probe falls back to the platform one", async
   const seen = [];
   globalThis.fetch = async (url) => {
     seen.push(String(url));
-    return response({ body: '{"status":"ready"}' });
+    return response({ body: healthy });
   };
   try {
     const env = envWith();
@@ -336,7 +351,7 @@ test("probe without options takes the platform fetch and the built-in timings", 
 
 test("runProbe without options still probes every target", async () => {
   const real = globalThis.fetch;
-  globalThis.fetch = async () => response({ body: '{"status":"ready"}' });
+  globalThis.fetch = async () => response({ body: healthy });
   try {
     const payload = await runProbe(envWith());
     assert.equal(payload.summary.up, TARGETS.length);
@@ -438,7 +453,7 @@ test("every page the hub links is probed", () => {
 test("every probed github.io page is really on the hub", () => {
   const linked = new Set(hubPages);
   for (const item of TARGETS) {
-    if (hostOf(item.url) !== HUB_HOST) continue;
+    if (hostOf(item.url) !== HUB_HOST || item.id === "wake-markets") continue;
     assert.ok(linked.has(strip(item.url)), `${item.id} опрашивается, но на хабе такой ссылки нет`);
   }
 });
@@ -447,18 +462,18 @@ test("external targets are pinned to the deployments the hub advertises", () => 
   const external = TARGETS.filter((item) => hostOf(item.url) !== HUB_HOST);
   assert.deepEqual(
     external.map((item) => item.id),
-    ["dikmans-deli", "wake", "wake-api", "tippy"],
+    ["dikmans-deli", "tippy"],
     "список внешних целей меняется только вместе с хабом"
   );
   const deli = external.find((item) => item.id === "dikmans-deli");
   assert.equal(deli.url, "https://dikmansdeli.ru/");
   assert.ok(hubHtml.includes(`href="${deli.url}"`), "боевой адрес Deli указан на витрине");
-  assert.ok(hubHtml.includes("wake-7k6.pages.dev"), "сайт Wake стоит на витрине ссылкой");
+  assert.ok(hubHtml.includes("https://ssrjkk.github.io/wake/"), "сайт Wake стоит на витрине ссылкой");
   assert.ok(hubHtml.includes("tippy-on-base"), "Tippy остаётся проектом витрины");
   assert.deepEqual(
-    external.filter((item) => item.expect).map((item) => item.url),
-    ["https://wake-backend-production-3483.up.railway.app/ready"],
-    "readiness ожидается ровно от одного API — другой JSON не нужен"
+    TARGETS.filter((item) => item.expect).map((item) => item.url),
+    ["https://ssrjkk.github.io/wake/markets.json"],
+    "данные демо проверяются отдельно от страницы"
   );
 });
 

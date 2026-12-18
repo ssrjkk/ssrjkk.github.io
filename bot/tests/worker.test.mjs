@@ -584,7 +584,7 @@ test("/sites lists every project site as a URL button", async () => {
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/bothive/"));
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/fruktovy/"));
   assert.ok(new Set(urls).has("https://dikmansdeli.ru/"));
-  assert.ok(new Set(urls).has("https://wake-7k6.pages.dev"));
+  assert.ok(new Set(urls).has("https://ssrjkk.github.io/wake/"));
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/noema/"));
   assert.ok(new Set(urls).has("https://ssrjkk.github.io/twinby-swipe-bot/"));
 });
@@ -625,7 +625,7 @@ test("project detail sends the screenshot with site, repo and bot buttons", asyn
 
   const buttons = photos[0].body.reply_markup.inline_keyboard.flat();
   const urls = buttons.map((button) => button.url).filter(Boolean);
-  assert.ok(new Set(urls).has("https://wake-7k6.pages.dev"));
+  assert.ok(new Set(urls).has("https://ssrjkk.github.io/wake/"));
   assert.ok(new Set(urls).has("https://github.com/ssrjkk/wake"));
   assert.ok(new Set(urls).has("https://t.me/waketrade_bot"));
 });

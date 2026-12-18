@@ -6,7 +6,7 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const data = JSON.parse(await readFile(new URL('../bot/projects.json', import.meta.url), 'utf8'));
 const out = process.env.AUDIT_OUTPUT || 'portfolio-audit';
-const allowedSites = new Set(['ssrjkk.github.io','dikmansdeli.ru','www.dikmansdeli.ru','wake-7k6.pages.dev','tippy-egi.pages.dev']);
+const allowedSites = new Set(['ssrjkk.github.io','dikmansdeli.ru','www.dikmansdeli.ru','tippy-egi.pages.dev']);
 const allowedLinks = new Set([...allowedSites,'github.com','raw.githubusercontent.com','t.me']);
 await mkdir(out + '/desktop', { recursive: true });
 await mkdir(out + '/mobile', { recursive: true });

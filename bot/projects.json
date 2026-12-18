@@ -132,12 +132,12 @@
       "title": "Wake",
       "lang": "Python, TS",
       "stars": 0,
-      "desc": "Веб-терминал Wake: публичные рынки, funding и позиции Lighter по адресу. Для входа, подписок, копитрейдинга, Predict и AI-агента нужен недоступный сейчас сервер Wake.\nСтек: React, FastAPI, PostgreSQL, Telegram bot",
-      "desc_en": "Wake web terminal: public markets, funding, and Lighter positions by account. Sign-in, subscriptions, copy trading, Predict and the AI agent require the currently unavailable Wake backend.\nStack: React, FastAPI, PostgreSQL, Telegram bot",
+      "desc": "Интерактивный демотерминал Wake. Восемь учебных рынков, свечной график, стакан и виртуальные сделки без кошелька и реальных денег.\nСтек демо: JavaScript, Canvas, GitHub Pages",
+      "desc_en": "Interactive Wake demo with eight simulated markets, candlesticks, an order book and paper trading. No wallet or real funds.\nDemo stack: JavaScript, Canvas, GitHub Pages",
       "repo": "https://github.com/ssrjkk/wake",
-      "site": "https://wake-7k6.pages.dev",
+      "site": "https://ssrjkk.github.io/wake/",
       "bot": "https://t.me/waketrade_bot",
-      "shot": "https://raw.githubusercontent.com/ssrjkk/ssrjkk/db6d9527e633a0bf4ff6877c83e1f6b88330e2ee/assets/shots/wake.jpg",
+      "shot": "https://raw.githubusercontent.com/ssrjkk/ssrjkk/6a67ea2866140f861f2b3678f7ebc0c79ff8a841/assets/shots/wake.jpg",
       "links": [
         {
           "name": "Whitepaper",
