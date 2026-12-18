@@ -388,7 +388,13 @@ function verifyCardLinks(hubHtml) {
     if (!project) continue;
 
     const hrefs = [...body.matchAll(/<a class="card-link"[^>]*href="([^"]+)"/g)].map((m) => norm(m[1]));
-    const expected = [project.site, project.repo, project.bot, ...(project.links || []).map((l) => l.url)]
+    // Мобильный снимок хранится рядом с хабом под тем же именем, что и десктопный.
+    const image = body.match(/<img src="assets\/([\w.-]+\.jpg)"/)?.[1];
+    const mobile = 'assets/mobile/' + image;
+    if (!image || !existsSync(resolve(ROOT, "..", mobile))) {
+      fail(`карточка «${name}»: нет мобильного снимка ${mobile}`);
+    }
+    const expected = [mobile, project.site, project.repo, project.bot, ...(project.links || []).map((l) => l.url)]
       .filter(Boolean)
       .map(norm);
     const known = new Set([...expected, norm(`${data.bot}?start=p_${name}`)]);
