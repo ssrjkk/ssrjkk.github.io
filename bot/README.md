@@ -164,6 +164,10 @@ Bindings in [`cloudflare-worker/wrangler.toml`](cloudflare-worker/wrangler.toml)
 
 ## Deploy
 
+The Worker embeds the project cards at build time. Updating GitHub or refreshing
+the star cache alone leaves the running catalogue unchanged. Use Wrangler OAuth
+on a trusted machine. Verify the account before deploying to the existing Worker.
+
 From the repository root:
 
 ```bash
@@ -173,7 +177,12 @@ npm run build
 npm run check
 npm test
 cd cloudflare-worker
+npx wrangler login
+npx wrangler whoami
+npx wrangler deploy --dry-run
 npx wrangler deploy
+cd ..
+npm run verify:release
 ```
 
 Register the webhook on initial setup or after a bot token, URL or webhook secret change. A catalog-only update does not require webhook setup:
@@ -183,7 +192,10 @@ https://<worker-host>/setup?key=<SETUP_KEY>
 ```
 
 `/setup` calls `setWebhook` with the secret header and uploads the command list for both language scopes.
-`GET /health` returns `OK`; `GET /` returns the catalogue size as JSON.
+`GET /health` returns `OK`. `GET /` returns the catalogue size and `catalogueSha256`.
+The release check compares the exact bundled catalogue with the local JSON after
+parsing, including URLs, translations and screenshots. An older Worker without
+the digest cannot confirm a matching release. No Telegram messages are sent.
 Webhook registration preserves pending Telegram updates. The public probes do not check Telegram
 delivery. For a live incident, inspect authenticated Telegram webhook info and Cloudflare Worker
 logs: these log the Bot API method and HTTP status (or a transport failure), never the raw Telegram
@@ -259,6 +271,13 @@ Deep-ссылки: `https://t.me/ssrjkk_bot?start=p_<name>` сразу откр�
 Секреты (`BOT_TOKEN`, `OWNER_ID`, `SETUP_KEY`, `WEBHOOK_SECRET`) задаются через `wrangler secret put` и в
 репозиторий не попадают. Деплой: `cd bot && npm ci && npm run build && npm run check && npm test`, затем `npx wrangler deploy` из
 `bot/cloudflare-worker`. Правка каталога не требует перенастройки вебхука.
+
+Карточки входят в сборку. Изменение файла на GitHub не обновляет работающий бот.
+Для ручной публикации из `bot/cloudflare-worker` войдите через `npx wrangler login`,
+проверьте аккаунт командой `npx wrangler whoami` и сборку через `npx wrangler deploy --dry-run`.
+После публикации запустите `npm run verify:release` из `bot`. Проверка сравнит
+SHA-256 локального каталога с ответом воркера, даже если число карточек осталось
+прежним. Она не отправляет сообщений и не меняет настройки Telegram.
 
 Ответ бота не теряется из-за лимита Telegram: `429` и `502`/`503`/`504` повторяются до трёх раз с паузой из
 `parameters.retry_after`, суммарно не дольше трёх секунд — висящий вебхук дороже потерянного сообщения. `500`

@@ -300,7 +300,7 @@
       "name": "qualix",
       "title": "Qualix",
       "lang": "Python",
-      "stars": 1,
+      "stars": 0,
       "desc": "Автоматизация тестирования: unit, integration, API, contract, E2E и security-проверки. Развёртывание в Kubernetes.\nСтек: Python, FastAPI, pytest, Playwright, Locust",
       "desc_en": "Test automation: unit, integration, API, contract, E2E and security checks. Deploys to Kubernetes.\nStack: Python, FastAPI, pytest, Playwright, Locust",
       "repo": "https://github.com/ssrjkk/qualix",

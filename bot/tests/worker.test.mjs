@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import {
   copyFileSync,
   existsSync,
@@ -503,6 +504,7 @@ test("root endpoint reports the catalogue size", async () => {
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.name, "ssrjkk-bot");
+  assert.equal(body.catalogueSha256, createHash("sha256").update(JSON.stringify(CATALOGUE)).digest("hex"));
   // Числа берутся из каталога, а не из памяти: правка projects.json обязана
   // менять ответ воркера, иначе счётчики расходятся с витриной.
   assert.equal(body.projects, CATALOGUE.projects.length);

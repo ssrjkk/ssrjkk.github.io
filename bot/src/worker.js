@@ -1348,8 +1348,12 @@ export default {
     }
 
     if (url.pathname === "/") {
+      // A replaced card can leave all three counters unchanged.
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(data)));
+      const catalogueSha256 = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
       return new Response(
         JSON.stringify({
+          catalogueSha256,
           name: "ssrjkk-bot",
           bot: BOT_URL,
           github: `https://github.com/${GITHUB_USERNAME}`,

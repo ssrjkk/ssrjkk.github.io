@@ -301,7 +301,7 @@ var projects_default = {
       name: "qualix",
       title: "Qualix",
       lang: "Python",
-      stars: 1,
+      stars: 0,
       desc: "Автоматизация тестирования: unit, integration, API, contract, E2E и security-проверки. Развёртывание в Kubernetes.\nСтек: Python, FastAPI, pytest, Playwright, Locust",
       desc_en: "Test automation: unit, integration, API, contract, E2E and security checks. Deploys to Kubernetes.\nStack: Python, FastAPI, pytest, Playwright, Locust",
       repo: "https://github.com/ssrjkk/qualix",
@@ -1708,8 +1708,11 @@ var worker_default = {
       return new Response("OK", { status: 200 });
     }
     if (url.pathname === "/") {
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(projects_default)));
+      const catalogueSha256 = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
       return new Response(
         JSON.stringify({
+          catalogueSha256,
           name: "ssrjkk-bot",
           bot: BOT_URL,
           github: `https://github.com/${GITHUB_USERNAME}`,
