@@ -74,13 +74,17 @@ export async function probe(target, {
         redirect: "follow",
         cache: "no-store",
         signal: AbortSignal.timeout(timeoutMs),
-        headers: { "User-Agent": "ssrjkk-hub-status/2.0", "Cache-Control": "no-cache" }
+        headers: { "User-Agent": "ssrjkk-hub-status/2.0", "Cache-Control": "no-cache", "Accept-Encoding": "identity" }
       });
       code = response.status;
       const bytes = new Uint8Array(await response.arrayBuffer());
       ms = Date.now() - start;
       const declared = response.headers.get("content-length");
-      const complete = declared === null || Number(declared) === bytes.length;
+      // Fetch reads the decoded body. For compressed responses Content-Length
+      // counts wire bytes, so rely on successful stream completion instead.
+      const encoding = response.headers.get("content-encoding");
+      const compressed = encoding !== null && encoding.trim().toLowerCase() !== "identity";
+      const complete = declared === null || (/^\d+$/.test(declared) && (compressed || Number(declared) === bytes.length));
       ok = code >= 200 && code < 400 && bytes.length <= MAX_BODY_BYTES && complete;
       if (ok && target.expect) {
         // API считается живым, только когда он сам говорит, что готов: страница с 200

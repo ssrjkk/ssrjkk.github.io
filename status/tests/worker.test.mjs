@@ -63,6 +63,19 @@ test("a response shorter than its Content-Length is not up", async () => {
   assert.equal(outcome.code, 200, "усечённый ответ остаётся ответом 200 — это важно для отчёта");
 });
 
+test("compressed lengths describe the wire representation, not the decoded body", async () => {
+  for (const [encoding, expected] of [["gzip", true], ["br", true], ["identity", false]]) {
+    const result = await probe(target(), {
+      attempts: 1,
+      fetchImpl: async (_, init) => {
+        assert.equal(init.headers["Accept-Encoding"], "identity");
+        return response({ body: "decoded", declared: 33, headers: { "content-encoding": encoding } });
+      }
+    });
+    assert.equal(result.ok, expected);
+  }
+});
+
 test("maintenance keeps the http code", async () => {
   const outcome = await probe(target(), { fetchImpl: async () => response({ status: 503, body: "down" }), attempts: 1 });
   assert.deepEqual({ ok: outcome.ok, code: outcome.code }, { ok: false, code: 503 });
