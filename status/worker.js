@@ -21,6 +21,7 @@ const MAX_BODY_BYTES = 2_000_000;
 export const TARGETS = [
   { id: "hub", name: "Хаб", url: "https://ssrjkk.github.io/" },
   { id: "bothive", name: "BotHive", url: "https://ssrjkk.github.io/bothive/" },
+  { id: "corte-deli", name: "CORTE", url: "https://ssrjkk.github.io/corte-deli/" },
   { id: "fruktovy", name: "Фруктовая лавка", url: "https://ssrjkk.github.io/fruktovy/" },
   { id: "dikmans-deli", name: "Дикман’s Deli", url: "https://dikmansdeli.ru/" },
   { id: "watix-demo", name: "WATIX · Demo", url: "https://ssrjkk.github.io/watix-demo/" },

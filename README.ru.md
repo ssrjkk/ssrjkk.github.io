@@ -10,17 +10,17 @@
 ## Разделы
 
 - **Инженерные кейсы** — Raven, Noema и Volley: задача, реализация, реальные интерфейсы и ссылки на проверки.
-- **Проекты** — 22 карточки, по одной на проект каталога: bothive, fruktovy, watix-demo, dn-s-Deli, raven, twinby-swipe-bot, wake, tippy-on-base, drafter, harvest, shroud, agent-skills, qualix, qa-arsenal, mobius, noema, volley, b2w-crypto-tg-bot, tt_bot, corvid_crm, verso, ssrjkk.github.io. Каждая карточка ведёт на сайт, документацию из записи каталога, репозиторий, бота, если он есть, и deep-link `?start=p_<name>` в [@ssrjkk_bot](https://t.me/ssrjkk_bot)
+- **Проекты** — 23 карточки, по одной на проект каталога: bothive, corte-deli, fruktovy, watix-demo, dn-s-Deli, raven, twinby-swipe-bot, wake, tippy-on-base, drafter, harvest, shroud, agent-skills, qualix, qa-arsenal, mobius, noema, volley, b2w-crypto-tg-bot, tt_bot, corvid_crm, verso, ssrjkk.github.io. Каждая карточка ведёт на сайт, документацию из записи каталога, репозиторий, бота, если он есть, и deep-link `?start=p_<name>` в [@ssrjkk_bot](https://t.me/ssrjkk_bot)
   Ищите по названию и технологиям или выберите категорию. Без JavaScript открыты все карточки.
 - **Боты** — [@ssrjkk_bot](https://t.me/ssrjkk_bot), [@waketrade_bot](https://t.me/waketrade_bot), [@tippy_on_base_bot](https://t.me/tippy_on_base_bot), [@harvest_testnet_bot](https://t.me/harvest_testnet_bot)
-- **Сайты** — [боевой домен Дикман’s Deli](https://dikmansdeli.ru/) и остальные адреса каталога: всего 22 адреса, включая сам хаб; доступность требует полного HTTP-ответа, а готовность Wake API показывается отдельно
+- **Сайты** — [боевой домен Дикман’s Deli](https://dikmansdeli.ru/) и остальные адреса каталога: всего 23 адреса, включая сам хаб; доступность требует полного HTTP-ответа, а готовность Wake API показывается отдельно
 - **Услуги** — Telegram-боты, магазины с TG/MAX-ботами, Mini Apps, full-stack веб-приложения и автоматизация
 - **О себе** — об авторе, его подходе к проверкам и решениях, которые показывают кейсы.
 - **Контакты** — Telegram, GitHub, каналы, email
 
 ## Живой статус
 
-`status/worker.js` проверяет 28 адресов из хаба каждые 15 минут через Cloudflare Cron Triggers и
+`status/worker.js` проверяет 27 адресов из хаба каждые 15 минут через Cloudflare Cron Triggers и
 хранит последние 60 проверок каждого сервиса в Workers KV. Страница читает воркер напрямую, поэтому
 обновление статуса больше не требует коммита или пересборки Pages.
 

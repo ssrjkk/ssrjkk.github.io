@@ -10,10 +10,10 @@ Telegram bots and channels, the services with prices, and contacts.
 ## Sections
 
 - **Selected work** — documented cases for Raven, Noema and Volley, with real interfaces and links to evidence.
-- **Projects** — twenty-two cards, one per catalogue project: bothive, fruktovy, watix-demo, dn-s-Deli, raven, twinby-swipe-bot, wake, tippy-on-base, drafter, harvest, shroud, agent-skills, qualix, qa-arsenal, mobius, noema, volley, b2w-crypto-tg-bot, tt_bot, corvid_crm, verso, ssrjkk.github.io. Each card links the site, the documentation the catalogue record carries, the repository, the bot where one exists and the `?start=p_<name>` deep link into [@ssrjkk_bot](https://t.me/ssrjkk_bot)
+- **Projects** — twenty-three cards, one per catalogue project: bothive, corte-deli, fruktovy, watix-demo, dn-s-Deli, raven, twinby-swipe-bot, wake, tippy-on-base, drafter, harvest, shroud, agent-skills, qualix, qa-arsenal, mobius, noema, volley, b2w-crypto-tg-bot, tt_bot, corvid_crm, verso, ssrjkk.github.io. Each card links the site, the documentation the catalogue record carries, the repository, the bot where one exists and the `?start=p_<name>` deep link into [@ssrjkk_bot](https://t.me/ssrjkk_bot)
   Search by product name or technology, or narrow the list by project type. The catalogue still works with JavaScript off.
 - **Bots** — [@ssrjkk_bot](https://t.me/ssrjkk_bot), [@waketrade_bot](https://t.me/waketrade_bot), [@tippy_on_base_bot](https://t.me/tippy_on_base_bot), [@harvest_testnet_bot](https://t.me/harvest_testnet_bot)
-- **Sites** — twenty-two site addresses, including this hub and the [Dikman’s Deli production site](https://dikmansdeli.ru/); availability requires a complete HTTP response, and Wake API readiness is shown separately
+- **Sites** — twenty-three site addresses, including this hub and the [Dikman’s Deli production site](https://dikmansdeli.ru/); availability requires a complete HTTP response, and Wake API readiness is shown separately
 - **Services** — Telegram bots, stores with TG/MAX bots, Mini Apps, full-stack web apps and automation
 - **About** — the author, how the projects are tested, and which engineering decisions the case studies demonstrate.
 - **Contacts** — Telegram, GitHub, channels, email
@@ -24,7 +24,7 @@ Telegram bots and channels, the services with prices, and contacts.
 
 ## Live status
 
-`status/worker.js` polls the twenty-six services listed on the hub every 15 minutes on Cloudflare Cron
+`status/worker.js` polls the twenty-seven services listed on the hub every 15 minutes on Cloudflare Cron
 Triggers and keeps the last 60 checks per service in Workers KV. The page reads the worker directly, so
 a status update no longer needs a commit or a Pages rebuild.
 

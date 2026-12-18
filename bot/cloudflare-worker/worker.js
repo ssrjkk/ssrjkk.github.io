@@ -30,6 +30,27 @@ var projects_default = {
       ]
     },
     {
+      name: "corte-deli",
+      title: "CORTE",
+      lang: "HTML, CSS, JavaScript",
+      stars: 0,
+      desc: "Демо магазина деликатесов с 210 товарами. Выберите вес порции и доставку, проверьте отказ и повтор оплаты, соберите заказ или верните товар на склад. Все операции выполняются в браузере без реальных платежей.\nСтек: HTML, CSS, JavaScript, Node.js, GitHub Actions",
+      desc_en: "Interactive deli with 210 products, portions sold by weight, delivery rates, simulated payment failures and retries, order fulfilment and inventory. Data stays in the browser.\nStack: HTML, CSS, JavaScript, Node.js, GitHub Actions",
+      repo: "https://github.com/ssrjkk/corte-deli",
+      site: "https://ssrjkk.github.io/corte-deli/",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/e923fbfa8219cf2d3cc6a4ba5f22faaa2839b6a7/assets/shots/corte-deli.jpg",
+      links: [
+        {
+          name: "Документация / Docs",
+          url: "https://github.com/ssrjkk/corte-deli/blob/main/README.md"
+        },
+        {
+          name: "Заказы и склад / Orders",
+          url: "https://ssrjkk.github.io/corte-deli/#/orders"
+        }
+      ]
+    },
+    {
       name: "fruktovy",
       title: "Фруктовая лавка",
       lang: "HTML, CSS, JavaScript",
