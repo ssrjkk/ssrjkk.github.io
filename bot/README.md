@@ -1,5 +1,7 @@
 # ssrjkk bot
 
+[Desktop and mobile gallery](https://github.com/ssrjkk/ssrjkk/blob/main/PREVIEWS.md) · 23 sites reviewed on 21 December 2026. Images in the catalogue use a pinned profile commit.
+
 Telegram catalogue of my projects, sites and bots: [@ssrjkk_bot](https://t.me/ssrjkk_bot).
 
 The bot lives in this repository under `bot/`, next to the [projects hub](https://ssrjkk.github.io/)

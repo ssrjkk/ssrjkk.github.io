@@ -2,6 +2,8 @@
 
 [Desktop and mobile previews of all 23 sites](https://github.com/ssrjkk/ssrjkk/blob/main/PREVIEWS.md)
 
+Reviewed on 21 December 2026 in Chrome at 1440 × 900 and 390 × 844. Wake screenshots updated. Telegram links were checked for HTTP availability only.
+
 Projects and services hub: [ssrjkk.github.io](https://ssrjkk.github.io/).
 
 One static page, no build step. It lists public project pages with screenshots, documentation,
