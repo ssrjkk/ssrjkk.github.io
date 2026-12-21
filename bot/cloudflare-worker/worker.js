@@ -13,7 +13,7 @@ var projects_default = {
       desc_en: "Self-hosted bot orchestration for eight platforms: BullMQ and dead-letter queues, sandboxed scripts, signed webhooks and Prometheus metrics. The site includes an interactive dashboard demo.\nStack: TypeScript, Fastify, React, Redis, PostgreSQL",
       repo: "https://github.com/ssrjkk/bothive",
       site: "https://ssrjkk.github.io/bothive/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/bothive.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/bothive.jpg",
       links: [
         {
           name: "API",
@@ -38,7 +38,7 @@ var projects_default = {
       desc_en: "Interactive deli with 210 products, portions sold by weight, delivery rates, simulated payment failures and retries, order fulfilment and inventory. Data stays in the browser.\nStack: HTML, CSS, JavaScript, Node.js, GitHub Actions",
       repo: "https://github.com/ssrjkk/corte-deli",
       site: "https://ssrjkk.github.io/corte-deli/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/corte-deli.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/corte-deli.jpg",
       links: [
         {
           name: "Документация / Docs",
@@ -59,7 +59,7 @@ var projects_default = {
       desc_en: "Fruit shop storefront in Saint Petersburg: 25 items, search, a cart with reorder, a 3D crate builder and a seasonal calendar. The site prepares a draft; buyers send it in Telegram themselves. No on-site payment.\nStack: HTML, CSS, JavaScript, Node (quality gate), GitHub Actions (Pages)",
       repo: "https://github.com/ssrjkk/fruktovy",
       site: "https://ssrjkk.github.io/fruktovy/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/fruktovy.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/fruktovy.jpg",
       links: [
         {
           name: "Документация / Docs",
@@ -80,7 +80,7 @@ var projects_default = {
       desc: "Демо магазина часов и навигации: каталог, поиск, карточки товаров и корзина. Цены тестовые, заказы и оплата отключены.\nСтек: HTML, CSS, JavaScript",
       desc_en: "Demo storefront for watches and navigation gear: catalogue, search, product pages and cart. Sample prices only; ordering and payment are disabled.\nStack: HTML, CSS, JavaScript",
       site: "https://ssrjkk.github.io/watix-demo/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/watix-demo.jpg"
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/watix-demo.jpg"
     },
     {
       name: "dn-s-Deli",
@@ -91,7 +91,7 @@ var projects_default = {
       desc_en: "Website for Dikman’s Deli at Sytny Market: menu, pre-orders, office lunches and HoReCa. The HoReCa form drafts an email; the visitor sends it themselves.\nStack: HTML, CSS, JavaScript; production hosting: REG.RU",
       repo: "https://github.com/ssrjkk/dn-s-Deli",
       site: "https://dikmansdeli.ru/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/dn-s-Deli.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/dn-s-Deli.jpg",
       links: [
         {
           name: "Menu PDF",
@@ -108,11 +108,11 @@ var projects_default = {
       title: "Raven",
       lang: "Python, TS, Go, Rust",
       stars: 3,
-      desc: "Self-hosted MCP-сервер: 66 инструментов по stdio и HTTP, изоляция воркспейса, авторизация по ключам, MIT.\nСтек: Python, FastAPI, MCP, Rust/Go",
-      desc_en: "Self-hosted MCP server: 66 tools over stdio and HTTP, workspace confinement, keyed auth, MIT licensed.\nStack: Python, FastAPI, MCP, Rust/Go",
+      desc: "ИИ-ассистент на своём сервере. Шлюз для 15 каналов связи, веб-панель и агент RavenCode с 66 инструментами. MCP работает через stdio и HTTP.\nСтек: Python, FastAPI, MCP, Rust/Go",
+      desc_en: "Self-hosted AI assistant with a gateway for 15 messaging channels, a web dashboard and RavenCode, a coding agent with 66 tools. MCP supports stdio and HTTP.\nStack: Python, FastAPI, MCP, Rust/Go",
       repo: "https://github.com/ssrjkk/raven",
       site: "https://ssrjkk.github.io/raven/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/raven.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/raven.jpg",
       links: [
         {
           name: "Docs",
@@ -133,12 +133,12 @@ var projects_default = {
       title: "Wake",
       lang: "Python, TS",
       stars: 0,
-      desc: "Интерактивный демотерминал Wake. Восемь учебных рынков, свечной график, стакан и виртуальные сделки без кошелька и реальных денег.\nСтек демо: JavaScript, Canvas, GitHub Pages",
-      desc_en: "Interactive Wake demo with eight simulated markets, candlesticks, an order book and paper trading. No wallet or real funds.\nDemo stack: JavaScript, Canvas, GitHub Pages",
+      desc: "Терминал для Lighter на React и FastAPI. Бот показывает рыночные данные. В демо восемь учебных рынков, свечной график и виртуальные сделки без кошелька.\nСтек демо: JavaScript, Canvas, GitHub Pages",
+      desc_en: "React and FastAPI terminal for Lighter with a read-only Telegram bot. The demo offers eight simulated markets, candlesticks and paper trading without a wallet.\nDemo stack: JavaScript, Canvas, GitHub Pages",
       repo: "https://github.com/ssrjkk/wake",
       site: "https://ssrjkk.github.io/wake/",
       bot: "https://t.me/waketrade_bot",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/wake.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/wake.jpg",
       links: [
         {
           name: "Whitepaper",
@@ -164,7 +164,7 @@ var projects_default = {
       repo: "https://github.com/ssrjkk/tippy-on-base",
       site: "https://ssrjkk.github.io/tippy/",
       bot: "https://t.me/tippy_on_base_bot",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/tippy-on-base.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/tippy-on-base.jpg",
       links: [
         {
           name: "Cloudflare · Demo",
@@ -193,7 +193,7 @@ var projects_default = {
       desc_en: "Browser-based AI QA assistant for test plans, cases, automation and bug reports. Eight providers with your own key; compare requirements locally without a key.\nStack: TypeScript, React, LLM providers",
       repo: "https://github.com/ssrjkk/drafter",
       site: "https://ssrjkk.github.io/drafter/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/drafter.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/drafter.jpg",
       links: [
         {
           name: "Changelog",
@@ -219,7 +219,7 @@ var projects_default = {
       repo: "https://github.com/ssrjkk/harvest",
       site: "https://ssrjkk.github.io/harvest/",
       bot: "https://t.me/harvest_testnet_bot",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/harvest.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/harvest.jpg",
       links: [
         {
           name: "Docs",
@@ -244,7 +244,7 @@ var projects_default = {
       desc_en: "Research prototype: ML training over encrypted data and fhEVM contracts. The devnet verifier is simulated; no external audit.\nStack: Solidity, TypeScript, Rust, fhEVM",
       repo: "https://github.com/ssrjkk/shroud",
       site: "https://ssrjkk.github.io/shroud/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/shroud.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/shroud.jpg",
       links: [
         {
           name: "Protocol",
@@ -269,8 +269,8 @@ var projects_default = {
       title: "Agent Skills",
       lang: "Python",
       stars: 2,
-      desc: "121 навык на русском и английском, 20 учебных проектов с 87 этапами и 24 гайда. Есть учебная библиотека, публичный реестр и Python CLI/SDK.\nСтек: Python, Agent Skills, SDK/CLI",
-      desc_en: "121 bilingual skills, 20 hands-on projects with 87 checkpoints and 24 guides. Includes an Academy library, public registry, and Python CLI/SDK.\nStack: Python, Agent Skills, SDK/CLI",
+      desc: "153 навыка на русском и английском, 20 учебных проектов с 87 этапами и 24 гайда. Есть учебная библиотека, публичный реестр и Python CLI/SDK.\nСтек: Python, Agent Skills, SDK/CLI",
+      desc_en: "153 bilingual skills, 20 hands-on projects with 87 checkpoints and 24 guides. Includes an Academy library, public registry, and Python CLI/SDK.\nStack: Python, Agent Skills, SDK/CLI",
       repo: "https://github.com/ssrjkk/agent-skills",
       site: "https://ssrjkk.github.io/agent-skills/",
       links: [
@@ -295,7 +295,7 @@ var projects_default = {
           url: "https://github.com/ssrjkk/agent-skills/blob/main/docs/ARCHITECTURE.md"
         }
       ],
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/agent-skills.jpg"
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/agent-skills.jpg"
     },
     {
       name: "qualix",
@@ -306,7 +306,7 @@ var projects_default = {
       desc_en: "Test automation: unit, integration, API, contract, E2E and security checks. Deploys to Kubernetes.\nStack: Python, FastAPI, pytest, Playwright, Locust",
       repo: "https://github.com/ssrjkk/qualix",
       site: "https://ssrjkk.github.io/qualix/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/qualix.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/qualix.jpg",
       links: [
         {
           name: "ADR",
@@ -327,7 +327,7 @@ var projects_default = {
       desc_en: "A monorepo for API, UI, load, database and Kafka tests. CI runs isolated checks; external integration tests run separately.\nStack: Python, pytest, Playwright, Go, Kafka",
       repo: "https://github.com/ssrjkk/qa-arsenal",
       site: "https://ssrjkk.github.io/qa-arsenal/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/qa-arsenal.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/qa-arsenal.jpg",
       links: [
         {
           name: "Quick Start",
@@ -344,7 +344,7 @@ var projects_default = {
       desc_en: "Mobile automation for Android and iOS: Appium 2.x, screen objects, device pooling and parallel runs.\nStack: Python, Appium 2.x, pytest",
       repo: "https://github.com/ssrjkk/mobius",
       site: "https://ssrjkk.github.io/mobius/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/mobius.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/mobius.jpg",
       links: [
         {
           name: "Usage",
@@ -375,7 +375,7 @@ var projects_default = {
           url: "https://github.com/ssrjkk/noema/blob/main/docs/WHITEPAPER.md"
         }
       ],
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/noema.jpg"
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/noema.jpg"
     },
     {
       name: "volley",
@@ -386,7 +386,7 @@ var projects_default = {
       desc_en: "HTTP load testing: C++20 async core, YAML scenarios, OAuth2/mTLS/Vault, OTLP, Prometheus and a Python SDK. The browser planner does not send load.\nStack: C++20, Boost.Beast, gRPC",
       repo: "https://github.com/ssrjkk/volley",
       site: "https://ssrjkk.github.io/volley/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/volley.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/volley.jpg",
       links: [
         {
           name: "Планировщик / Scenario planner",
@@ -407,7 +407,7 @@ var projects_default = {
       desc_en: "Public quotes, charts, a manual portfolio and local price alerts. Telegram notifications are private-pilot only. The public site has no signup or trading.\nStack: JavaScript, Python, FastAPI, aiogram, SQLite",
       repo: "https://github.com/ssrjkk/b2w-crypto-tg-bot",
       site: "https://ssrjkk.github.io/b2w-crypto-tg-bot/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/b2w-crypto-tg-bot.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/b2w-crypto-tg-bot.jpg",
       links: [
         {
           name: "Architecture",
@@ -428,7 +428,7 @@ var projects_default = {
       desc_en: "Service monitoring from Telegram: HTTP/HTTPS, SSL and TCP probes, a dependency tree that suppresses symptom alerts, SLA with P50/P95, SQLite history.\nStack: Python, aiogram 3, aiosqlite",
       repo: "https://github.com/ssrjkk/tt_bot",
       site: "https://ssrjkk.github.io/tt_bot/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/tt_bot.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/tt_bot.jpg",
       links: [
         {
           name: "Architecture",
@@ -445,7 +445,7 @@ var projects_default = {
       desc_en: "Dating agent with UI Vision, Web Vision and an experimental API mode. The registry contains specs for 28 platforms, not verified compatibility; controls run in a local FastAPI panel.\nStack: Python, Appium, uiautomator2, FastAPI",
       repo: "https://github.com/ssrjkk/twinby-swipe-bot",
       site: "https://ssrjkk.github.io/twinby-swipe-bot/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/twinby-swipe-bot.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/twinby-swipe-bot.jpg",
       links: [
         {
           name: "Integration guide",
@@ -466,7 +466,7 @@ var projects_default = {
       desc_en: "Self-hosted freelance CRM for deals, invoices, clients, tasks and analytics. Supports lead intake from Verso through a signed webhook. The site is a showcase, not a hosted workspace.\nStack: TypeScript, Next.js 16, Tailwind v4",
       repo: "https://github.com/ssrjkk/corvid_crm",
       site: "https://ssrjkk.github.io/corvid_crm/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/corvid_crm.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/corvid_crm.jpg",
       links: [
         {
           name: "Русская документация",
@@ -483,7 +483,7 @@ var projects_default = {
       desc_en: "Editorial headless CMS with collections, records, revisions, a kanban board and a block editor. Forms can send leads to Corvid CRM. The site includes an interactive kanban demo.\nStack: TypeScript, Next.js 16, tRPC, Prisma",
       repo: "https://github.com/ssrjkk/verso",
       site: "https://ssrjkk.github.io/verso/",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/verso.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/verso.jpg",
       links: [
         {
           name: "Decisions",
@@ -505,7 +505,7 @@ var projects_default = {
       repo: "https://github.com/ssrjkk/ssrjkk.github.io",
       site: "https://ssrjkk.github.io/",
       bot: "https://t.me/ssrjkk_bot",
-      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/217aa685d893681fc4ecb8f664a71382b046f286/assets/shots/ssrjkk.github.io.jpg",
+      shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/ssrjkk.github.io.jpg",
       links: [
         {
           name: "Bot docs",

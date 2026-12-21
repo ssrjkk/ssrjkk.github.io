@@ -853,7 +853,7 @@ test("inline query returns photos for projects with screenshots", async () => {
   assert.equal(articles.length, expected.filter((project) => !project.shot).length);
   assert.ok(photos.every((result) => result.photo_url.startsWith("https://raw.githubusercontent.com/")));
   const skillPhoto = photos.find((result) => result.title === "Agent Skills");
-  assert.match(skillPhoto.caption, /121 навык/);
+  assert.match(skillPhoto.caption, /153 навыка/);
   assert.match(skillPhoto.caption, /87 этапами/);
   assert.deepEqual(skillPhoto.reply_markup.inline_keyboard[1].map((button) => button.url), [
     "https://ssrjkk.github.io/agent-skills/academy/library.ru.html",
