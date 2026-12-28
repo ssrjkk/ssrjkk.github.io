@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SSRJKK — Сергей Ситников, инженерное портфолио</title>
-<meta name="description" content="Сергей Ситников (ssrjkk) — разработка AI-инструментов, веб-сервисов и Telegram-ботов. Кейсы с кодом, демо, условия сотрудничества и контакты.">
+<meta name="description" content="Сергей Ситников (ssrjkk) — AI и fullstack-инженер: Python/FastAPI, TypeScript/React, LLM/MCP, веб-сервисы и интеграции. Избранные кейсы, исходный код и демо.">
 <link rel="canonical" href="https://ssrjkk.github.io/">
 <meta name="theme-color" content="#F5F4EF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Сергей Ситников">
 <meta property="og:title" content="SSRJKK — Сергей Ситников, инженерное портфолио">
-<meta property="og:description" content="Сергей Ситников (ssrjkk) — разработка AI-инструментов, веб-сервисов и Telegram-ботов. Кейсы с кодом, демо, условия сотрудничества и контакты.">
+<meta property="og:description" content="Сергей Ситников (ssrjkk) — AI и fullstack-инженер: Python/FastAPI, TypeScript/React, LLM/MCP, веб-сервисы и интеграции. Избранные кейсы, исходный код и демо.">
 <meta property="og:url" content="https://ssrjkk.github.io/">
 <meta property="og:image" content="https://ssrjkk.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SSRJKK — Сергей Ситников, инженерное портфолио">
-<meta name="twitter:description" content="Сергей Ситников (ssrjkk) — разработка AI-инструментов, веб-сервисов и Telegram-ботов. Кейсы с кодом, демо, условия сотрудничества и контакты.">
+<meta name="twitter:description" content="Сергей Ситников (ssrjkk) — AI и fullstack-инженер: Python/FastAPI, TypeScript/React, LLM/MCP, веб-сервисы и интеграции. Избранные кейсы, исходный код и демо.">
 <meta name="twitter:image" content="https://ssrjkk.github.io/assets/og.png">
 <link rel="icon" href="/assets/ssrjkk-mark.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -381,6 +381,7 @@ img[src="assets/noema.jpg"]{object-fit:contain;object-position:center;background
 .about-note dd{margin:4px 0 0;color:#4B505D;font-size:14px}
 .case-noema .case-visual{background:#101420}
 .case-volley .case-visual{background:#F1F1EB;border-color:#67717F}
+ @media(min-width:701px){.case-volley{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.case-volley .case-visual{grid-row:1/6}}
 @media(max-width: 900px){section[id]{scroll-margin-top:116px}}
 @media(max-width: 760px){.about-section .about{grid-template-columns:minmax(0,1fr)}}
 @media(max-width: 460px){.mobile-nav a[href="#bots"]{display:none}}
@@ -487,11 +488,11 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
         <div class="studio-copy">
           <p class="studio-index"><span class="studio-mark" aria-hidden="true"></span> Портфолио разработчика</p>
           <h1 id="studio-title">Сергей Ситников</h1>
-          <p class="studio-person">Independent Product Engineer & Builder</p>
-          <p class="studio-lede">Разрабатываю AI-инструменты, веб-сервисы и Telegram-приложения. Веду проект от первого прототипа до тестов и запуска.</p>
+          <p class="studio-person">AI &amp; Fullstack Engineer · Python / TypeScript</p>
+          <p class="studio-lede">Прикладной AI, backend-интеграции и веб-продукты на Python/FastAPI и TypeScript/React. В избранных самостоятельных кейсах показываю код, тесты, архитектуру и честно обозначенные демо.</p>
           <div class="studio-actions">
             <a class="btn primary" href="#selected-work">Смотреть кейсы <span aria-hidden="true">↓</span></a>
-            <a class="btn" href="#services">Обсудить проект</a>
+            <a class="btn" href="#contact">Обсудить вакансию или проект</a>
           </div>
         </div>
         <figure class="studio-specimen">
@@ -511,7 +512,7 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
     <div class="wrap">
       <div class="case-section-head">
         <div>
-          <span class="case-index">Избранные проекты / 01–03</span>
+          <span class="case-index">Избранные проекты / 01–06</span>
           <h2 id="selected-work-title">Инженерные кейсы</h2>
         </div>
         <p>Что я сделал, как это устроено и где посмотреть код.</p>
@@ -519,10 +520,10 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
       <div class="case-grid">
         <article class="case-entry case-raven">
           <div class="case-raven-copy">
-            <div class="case-mark"><span>01 / Raven</span><span>MCP · Python</span></div>
+            <div class="case-mark"><span>01 / Raven</span><span>MCP · RAG · Python</span></div>
             <h3>Один MCP-сервер, два транспорта</h3>
-            <p>Один набор инструментов для локальных и удалённых клиентов. Доступ к файлам ограничен рабочей папкой.</p>
-            <div class="case-evidence"><span>Как проверено</span><p>Демо воспроизводит JSON-RPC-ответы, записанные с запущенного Raven.</p></div>
+            <p>Один набор MCP-инструментов для локальных и удалённых клиентов, гибридный RAG (embeddings + BM25), 15 каналов и 66 инструментов RavenCode. Доступ к файлам ограничен рабочей папкой.</p>
+            <div class="case-evidence"><span>Как проверено</span><p>Демо воспроизводит JSON-RPC-ответы, записанные с запущенного Raven; это не публичный сервер персонального агента.</p></div>
           </div>
           <div class="raven-transports" aria-label="Транспорты Raven">
             <div><span>Локально</span><b>stdio</b><p>Один процесс рядом с редактором.</p></div>
@@ -536,15 +537,45 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
           </a>
           <div class="case-mark"><span>02 / Noema</span><span>AI · Z3</span></div>
           <h3>Генерация кода с проверкой контрактов</h3>
-          <p>Модель предлагает решение. В режиме формальной проверки Z3 сверяет его с заданным контрактом, а при отклонении система показывает контрпример или противоречие.</p>
+          <p>Исследовательский прототип: модель предлагает решение. В режиме формальной проверки Z3 сверяет его с заданным контрактом, а при отклонении система показывает контрпример или противоречие.</p>
           <div class="case-evidence"><span>Как проверено</span><p>В CI есть отдельные тесты формальной проверки и Docker-песочницы. Они не доказывают корректность произвольного кода.</p></div>
           <div class="case-links"><a href="/cases/noema/">Читать кейс Noema</a><a href="/noema/">Открыть витрину</a><a href="https://github.com/ssrjkk/noema/blob/main/.github/workflows/ci.yml">Что проверяет CI</a></div>
+        </article>
+        <article class="case-entry case-corvid_crm">
+          <a class="case-visual" href="/corvid_crm/" aria-label="Открыть витрину Corvid CRM">
+            <picture><source type="image/webp" sizes="(max-width: 700px) calc(100vw - 32px), 360px" srcset="assets/corvid_crm-480.webp 480w, assets/corvid_crm-720.webp 720w"><img src="assets/corvid_crm.jpg" alt="Corvid CRM: воронка сделок с демонстрационными данными" loading="lazy" width="1440" height="900" decoding="async"></picture>
+          </a>
+          <div class="case-mark"><span>03 / Corvid + Verso</span><span>Fullstack · Integrations</span></div>
+          <h3>Форма CMS → лид CRM → Telegram</h3>
+          <p>Verso формирует событие формы и отправляет подписанный вебхук с повторами. Corvid проверяет HMAC, создаёт лид идемпотентно и отправляет уведомление в Telegram.</p>
+          <div class="case-evidence"><span>Как проверено</span><p>В репозиториях описаны транзакционный outbox, проверка подписи и идемпотентный приём лида. Витрины используют демоданные; это не облачные production-аккаунты.</p></div>
+          <div class="case-links"><a href="/corvid_crm/">Витрина CRM</a><a href="/verso/">Витрина CMS</a><a href="https://github.com/ssrjkk/corvid_crm">Код Corvid</a><a href="https://github.com/ssrjkk/verso">Код Verso</a></div>
+        </article>
+        <article class="case-entry case-drafter">
+          <a class="case-visual" href="/drafter/" aria-label="Открыть витрину Drafter">
+            <picture><source type="image/webp" sizes="(max-width: 700px) calc(100vw - 32px), 360px" srcset="assets/drafter-480.webp 480w, assets/drafter-720.webp 720w"><img src="assets/drafter.jpg" alt="Drafter: локальное сравнение учебных требований" loading="lazy" width="1440" height="900" decoding="async"></picture>
+          </a>
+          <div class="case-mark"><span>04 / Drafter</span><span>LLM · React</span></div>
+          <h3>AI-инструмент с локальным сценарием</h3>
+          <p>Браузерный ассистент для анализа кода, тест-планов и структурированных QA-артефактов. Восемь AI-провайдеров, агентный цикл и локальное хранение.</p>
+          <div class="case-evidence"><span>Как проверено</span><p>Сравнение требований воспроизводимо без API-ключа; для AI-генерации нужен ключ выбранного провайдера.</p></div>
+          <div class="case-links"><a href="/drafter/">Открыть демо</a><a href="https://github.com/ssrjkk/drafter">Код и документация</a></div>
+        </article>
+        <article class="case-entry case-bothive">
+          <a class="case-visual" href="/bothive/" aria-label="Открыть витрину BotHive">
+            <picture><source type="image/webp" sizes="(max-width: 700px) calc(100vw - 32px), 360px" srcset="assets/bothive-480.webp 480w, assets/bothive-720.webp 720w"><img src="assets/bothive.jpg" alt="BotHive: панель состояния платформы" loading="lazy" width="1440" height="900" decoding="async"></picture>
+          </a>
+          <div class="case-mark"><span>05 / BotHive</span><span>Backend · Queues</span></div>
+          <h3>Оркестрация и очередь задач</h3>
+          <p>Self-hosted управление ботами и платформенными адаптерами. BullMQ и Redis обрабатывают команды, вебхуки подписываются, метрики доступны в Prometheus.</p>
+          <div class="case-evidence"><span>Как проверено</span><p>Реализация, API и архитектурные решения находятся в репозитории. Публичная страница — витрина; собственный экземпляр разворачивается отдельно.</p></div>
+          <div class="case-links"><a href="/bothive/">Открыть витрину</a><a href="https://github.com/ssrjkk/bothive/blob/main/docs/api.md">API</a><a href="https://github.com/ssrjkk/bothive">Код</a></div>
         </article>
         <article class="case-entry case-volley">
           <a class="case-visual" href="/volley/" aria-label="Открыть витрину Volley">
             <picture><source type="image/webp" sizes="(max-width: 700px) calc(100vw - 32px), 360px" srcset="assets/volley-480.webp 480w, assets/volley-720.webp 720w"><img src="assets/volley.jpg" alt="Витрина инструмента нагрузочного тестирования Volley" loading="lazy" width="1440" height="900" decoding="async"></picture>
           </a>
-          <div class="case-mark"><span>03 / Volley</span><span>C++20 · QA</span></div>
+          <div class="case-mark"><span>06 / Volley</span><span>C++20 · QA</span></div>
           <h3>Нагрузку можно повторить</h3>
           <p>Сценарий в YAML задаёт профиль нагрузки. Асинхронное ядро C++20 выполняет запросы, OpenTelemetry и Prometheus фиксируют результаты.</p>
           <div class="case-evidence"><span>Как проверено</span><p>CI запускает <code>ctest</code>, AddressSanitizer и целевые тесты ThreadSanitizer.</p></div>
@@ -560,8 +591,8 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
       <div class="about-intro">
         <span class="section-num">Автор / ssrjkk</span>
         <h2 id="about-title">О себе</h2>
-        <p>Я Сергей Ситников, фулстек-разработчик. Делаю инструменты для разработчиков, AI-проекты и веб-продукты. Мне интересен весь путь: от первой идеи и прототипа до тестов, выпуска и поддержки.</p>
-        <p>В Raven показываю ответы запущенного сервера, в Noema объясняю, что именно проверяет формальный контракт, а в Volley описываю нагрузку так, чтобы прогон можно было повторить. Поэтому в кейсах рядом с интерфейсом есть код и проверки.</p>
+        <p>Я Сергей Ситников, AI и fullstack-инженер. Разрабатываю прикладные LLM-системы, backend/API, интеграции и веб-интерфейсы. Интересуют задачи продуктовой разработки, где можно отвечать за путь от архитектуры до тестов и выпуска.</p>
+        <p>В Raven показываю записанный MCP-обмен; в Noema — границы формальной проверки. Corvid и Verso демонстрируют сквозную интеграцию, а BotHive — очереди и управление ботами. В кейсах рядом с интерфейсом есть код, проверки и ограничения демонстрации.</p>
         <div class="about-links">
           <a href="#selected-work">Посмотреть кейсы</a>
           <a href="https://github.com/ssrjkk" target="_blank" rel="noopener">Мой GitHub</a>
@@ -804,12 +835,12 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
           </a>
           <div class="card-body">
             <div class="card-top"><h3>tippy</h3><span class="mono">payments</span></div>
-            <p>Tippy: чаевые в USDC, донат-страницы, рынки предсказаний и Mini App на Base. Основной лендинг и копия на GitHub Pages доступны как демо. Сервер временно недоступен. Mini App и платежи приостановлены.</p>
+            <p>Tippy: прототип чаевых в USDC, донат-страниц, рынков предсказаний и Mini App на Base. Review-демо Cloudflare и статическая витрина доступны в режиме симуляции, без реальных платежей.</p>
             <ul class="tags"><li>Python</li><li>aiogram</li><li>Base / USDC</li><li>Mini App</li></ul>
             <div class="project-links">
             <a class="card-link" href="https://t.me/tippy_on_base_bot" target="_blank" rel="noopener">Открыть бота <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://ssrjkk.github.io/tippy/" target="_blank" rel="noopener">Открыть демо <span aria-hidden="true">↗</span></a>
-            <a class="card-link" href="https://tippy-egi.pages.dev/">Cloudflare · Demo <span aria-hidden="true">↗</span></a>
+            <a class="card-link" href="https://tippy-on-base.pages.dev/review/">Cloudflare · Review-демо <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://github.com/ssrjkk/tippy-on-base/blob/main/docs/WHITEPAPER.md" target="_blank" rel="noopener">Whitepaper <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://github.com/ssrjkk/tippy-on-base/blob/main/docs/USER_GUIDE.md" target="_blank" rel="noopener">User guide <span aria-hidden="true">↗</span></a>
             <a class="card-link" href="https://github.com/ssrjkk/tippy-on-base/blob/main/SECURITY.md" target="_blank" rel="noopener">Security <span aria-hidden="true">↗</span></a>
@@ -1361,8 +1392,8 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
     <div class="wrap">
       <div class="contact-box">
         <span class="section-num">06 — Контакты</span>
-        <h2>Обсудим ваш проект?</h2>
-        <p>Расскажите, для кого вы делаете продукт, что уже работает и какой результат нужен. Если есть срок или бюджет, укажите их. Я предложу первый шаг и уточню детали для оценки.</p>
+        <h2>Обсудим вакансию или проект?</h2>
+        <p>Буду рад обсудить инженерные задачи, формат работы и продукт. Для самостоятельного проекта расскажите, что уже работает и какой результат нужен.</p>
         <div class="contact-actions">
           <a class="btn primary" href="https://t.me/ssrjkk" target="_blank" rel="noopener">Telegram @ssrjkk</a>
           <a class="btn" href="mailto:ray013lefe@gmail.com">ray013lefe@gmail.com</a>
@@ -1380,7 +1411,7 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
 </main>
 
 <footer class="footer wrap">
-  <span>Сделано без конструкторов. HTML, CSS и живые проекты.</span>
+  <span>Сделано без конструкторов. HTML, CSS, проекты и воспроизводимые демо.</span>
   <div class="footer-links">
     <a href="https://github.com/ssrjkk" target="_blank" rel="noopener">GitHub</a>
     <a href="https://t.me/ssrjkk" target="_blank" rel="noopener">Telegram</a>
@@ -1511,7 +1542,7 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
   "@type": "Person",
   "name": "Сергей Ситников",
   "url": "https://ssrjkk.github.io/",
-  "jobTitle": "Independent Product Engineer & Builder",
+  "jobTitle": "AI & Fullstack Engineer · Python / TypeScript",
   "sameAs": ["https://github.com/ssrjkk", "https://t.me/ssrjkk", "https://t.me/ssrjkk_bot"],
   "knowsAbout": ["Python", "TypeScript", "Telegram bots", "FastAPI", "React", "PostgreSQL", "Docker"]
 }

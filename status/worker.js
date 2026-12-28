@@ -39,7 +39,7 @@ export const TARGETS = [
     url: "https://ssrjkk.github.io/wake/markets.json",
     expect: "markets"
   },
-  { id: "tippy", name: "Tippy on Base", url: "https://tippy-egi.pages.dev/" },
+  { id: "tippy", name: "Tippy · Review demo", url: "https://tippy-on-base.pages.dev/review/" },
   { id: "corvid", name: "Corvid CRM", url: "https://ssrjkk.github.io/corvid_crm/" },
   { id: "verso", name: "Verso", url: "https://ssrjkk.github.io/verso/" },
   { id: "volley", name: "Volley", url: "https://ssrjkk.github.io/volley/" },

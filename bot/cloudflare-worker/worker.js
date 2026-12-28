@@ -159,16 +159,16 @@ var projects_default = {
       title: "Tippy",
       lang: "Python",
       stars: 0,
-      desc: "Tippy: чаевые в USDC, донат-страницы, рынки предсказаний и Mini App на Base. Интерактивное превью. Сервер недоступен, платежи и Mini App приостановлены.\nСтек: Python, aiogram, Base/USDC, Mini App",
-      desc_en: "Tippy: USDC tips, donation pages, prediction markets and a Mini App on Base. Interactive preview. The server is offline. Payments and the Mini App are paused.\nStack: Python, aiogram, Base/USDC, Mini App",
+      desc: "Tippy: чаевые в USDC, донат-страницы, рынки предсказаний и Mini App на Base. Интерактивное review-демо в режиме симуляции, без реальных платежей.\nСтек: Python, aiogram, Base/USDC, Mini App",
+      desc_en: "Tippy: USDC tips, donation pages, prediction markets and a Mini App on Base. Interactive review demo in simulation mode, with no real payments.\nStack: Python, aiogram, Base/USDC, Mini App",
       repo: "https://github.com/ssrjkk/tippy-on-base",
       site: "https://ssrjkk.github.io/tippy/",
       bot: "https://t.me/tippy_on_base_bot",
       shot: "https://raw.githubusercontent.com/ssrjkk/ssrjkk/7c54b8f7d9d63aa4c6b9813b07adc84c985a3736/assets/shots/tippy-on-base.jpg",
       links: [
         {
-          name: "Cloudflare · Demo",
-          url: "https://tippy-egi.pages.dev/"
+          name: "Cloudflare · Review demo",
+          url: "https://tippy-on-base.pages.dev/review/"
         },
         {
           name: "Whitepaper",

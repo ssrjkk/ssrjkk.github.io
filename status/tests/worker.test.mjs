@@ -187,7 +187,7 @@ test("runProbe writes the payload and keeps the history window", async () => {
   const payload = await runProbe(env, {
     now: new Date("2026-11-11T12:00:00.500Z"),
     fetchImpl: async (url) =>
-      String(url) === "https://tippy-egi.pages.dev/" ? response({ status: 503, body: "x" }) : okFetch(url)
+      String(url) === "https://tippy-on-base.pages.dev/review/" ? response({ status: 503, body: "x" }) : okFetch(url)
   });
   assert.equal(payload.probe_method, PROBE_METHOD);
   assert.equal(payload.generated_at, "2026-11-11T12:00:00Z", "без дробей и с суффиксом Z");

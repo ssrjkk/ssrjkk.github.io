@@ -13,7 +13,7 @@ Telegram bots and channels, the services with prices, and contacts.
 
 ## Sections
 
-- **Selected work** — documented cases for Raven, Noema and Volley, with real interfaces and links to evidence.
+- **Selected work** — documented cases for Raven, Noema, the Verso–Corvid integration, Drafter, BotHive and Volley, with labeled demos and links to evidence.
 - **Projects** — twenty-three cards, one per catalogue project: bothive, corte-deli, fruktovy, watix-demo, dn-s-Deli, raven, twinby-swipe-bot, wake, tippy-on-base, drafter, harvest, shroud, agent-skills, qualix, qa-arsenal, mobius, noema, volley, b2w-crypto-tg-bot, tt_bot, corvid_crm, verso, ssrjkk.github.io. Each card links the site, the documentation the catalogue record carries, the repository, the bot where one exists and the `?start=p_<name>` deep link into [@ssrjkk_bot](https://t.me/ssrjkk_bot)
   Search by product name or technology, or narrow the list by project type. The catalogue still works with JavaScript off.
 - **Bots** — [@ssrjkk_bot](https://t.me/ssrjkk_bot), [@waketrade_bot](https://t.me/waketrade_bot), [@tippy_on_base_bot](https://t.me/tippy_on_base_bot), [@harvest_testnet_bot](https://t.me/harvest_testnet_bot)
