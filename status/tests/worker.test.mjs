@@ -526,7 +526,7 @@ test("no workflow still drives the retired status generator", () => {
 });
 
 // Execute the actual inline script in a minimal DOM, with a synthetic response only.
-async function simulatedHubStatus({ stamp = Date.now(), rows } = {}) {
+async function simulatedHubStatus({ stamp = Date.now(), rows, legacy = false, request, timeoutImmediately = false } = {}) {
   const base = "https://ssrjkk.github.io/";
   const makeCard = (...hrefs) => {
     const badge = { title: "" };
@@ -566,8 +566,10 @@ async function simulatedHubStatus({ stamp = Date.now(), rows } = {}) {
     .map(match => match[1]).find(content => content.includes('var STATUS_URL'));
   assert.ok(script, "the real live-status script is present");
   runInNewContext(script, {
-    document, URL, Date, AbortSignal,
-    fetch: async () => ({ ok: true, json: async () => ({ targets, generated_at: new Date(stamp).toISOString() }) })
+    document, URL, Date, AbortSignal: legacy ? {} : AbortSignal,
+    setTimeout: timeoutImmediately ? fn => queueMicrotask(fn) : setTimeout,
+    clearTimeout: timeoutImmediately ? () => {} : clearTimeout,
+    fetch: request ?? (async () => ({ ok: true, json: async () => ({ targets, generated_at: new Date(stamp).toISOString() }) }))
   });
   await new Promise(resolve => setImmediate(resolve));
   return { cards, updated };
@@ -598,4 +600,25 @@ test("hub tolerates a small client clock skew", async () => {
   assert.equal(updated.stale, false);
   assert.match(updated.textContent, /только что/);
   assert.equal(cards[2].badge.title, "Страница отвечает");
+});
+
+test("hub renders status without AbortSignal.timeout support", async () => {
+  const { cards, updated } = await simulatedHubStatus({ legacy: true });
+  assert.equal(updated.stale, false);
+  assert.match(cards[0].badge.title, /не ответила/);
+  assert.match(updated.textContent, /обновлено/);
+});
+
+test("hub renders unavailable state on a synchronous request failure", async () => {
+  const { updated } = await simulatedHubStatus({ request: () => { throw Error("synthetic request failure"); } });
+  assert.equal(updated.stale, true);
+  assert.match(updated.textContent, /временно недоступен/);
+});
+
+test("hub fallback timeout settles a nonresponding mocked request", async () => {
+  const { updated } = await simulatedHubStatus({
+    legacy: true, timeoutImmediately: true, request: () => new Promise(() => {})
+  });
+  assert.equal(updated.stale, true);
+  assert.match(updated.textContent, /временно недоступен/);
 });
