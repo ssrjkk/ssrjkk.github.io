@@ -280,6 +280,7 @@ h2{font-size:clamp(30px,4.3vw,46px);line-height:1.04;letter-spacing:-.045em;font
 @keyframes pulse{50%{opacity:.45}}
 @media (prefers-reduced-motion:reduce){.sb-label .pulse{animation:none}}
 .chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:500 12.5px/1 var(--sans);background:var(--bg)}
+.chip .chip-state{color:inherit}
 .chip .cdot{width:7px;height:7px;border-radius:50%;background:#B9B7AC;flex:none}
 .chip.up .cdot{background:#178A4C;box-shadow:0 0 0 3px rgba(23,138,76,.13)}
 .chip.down{border-color:#E0B4B4;background:#FBF1F1}
@@ -1469,6 +1470,10 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
     dot.className = "cdot";
     chip.appendChild(dot);
     chip.appendChild(document.createTextNode(t.name));
+    var state = document.createElement("span");
+    state.className = "cms chip-state";
+    state.textContent = t.ok ? "доступен" : "не отвечает";
+    chip.appendChild(state);
     if (t.ok && t.ms !== null) {
       var ms = document.createElement("span");
       ms.className = "cms";
@@ -1491,6 +1496,16 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
     view.targets.forEach(function (t) { frag.appendChild(chipFor(t)); });
     box.querySelectorAll(".chip").forEach(function (n) { n.remove(); });
     box.appendChild(frag);
+    updateFreshness(view);
+    // A background tab may remain open well beyond the probe freshness window.
+    // Recalculate the age of this snapshot without launching another request.
+    setInterval(function () { updateFreshness(view); }, 30000);
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) updateFreshness(view);
+    });
+  }
+
+  function updateFreshness(view) {
 
     /* Промежуток больше двух расписаний — врёт уже не витрина, а сам опрос.
        Порог вынесен в отдельное if: им сверяет страницу с воркером тест status/tests. */

@@ -552,12 +552,14 @@ async function simulatedHubStatus({ stamp = Date.now(), rows, legacy = false, re
     stale: false,
     classList: { toggle: (_name, value) => { updated.stale = value; }, add: () => { updated.stale = true; } }
   };
-  const box = { appendChild: () => {}, querySelectorAll: () => [] };
-  const node = () => ({ appendChild: () => {} });
+  const node = () => ({ children: [], appendChild(child) { this.children.push(child); } });
+  const box = { ...node(), querySelectorAll: () => [] };
+  let now = Date.now(), tick = () => {};
+  class ClockDate extends Date { static now() { return now; } }
   const document = {
     getElementById: id => id === "live-status" ? box : updated,
     querySelectorAll: selector => selector === ".card" ? cards : cards.flatMap(card => card.links),
-    createDocumentFragment: node, createElement: node, createTextNode: text => text
+    createDocumentFragment: node, createElement: node, createTextNode: text => text, addEventListener: () => {}
   };
   const targets = (rows ?? [
     [base, true], [base + "raven/", false], [base + "raven/docs/", true], [base + "bothive/", false]
@@ -566,13 +568,14 @@ async function simulatedHubStatus({ stamp = Date.now(), rows, legacy = false, re
     .map(match => match[1]).find(content => content.includes('var STATUS_URL'));
   assert.ok(script, "the real live-status script is present");
   runInNewContext(script, {
-    document, URL, Date, AbortSignal: legacy ? {} : AbortSignal,
+    document, URL, Date: ClockDate, AbortSignal: legacy ? {} : AbortSignal,
+    setInterval: fn => { tick = fn; return 1; },
     setTimeout: timeoutImmediately ? fn => queueMicrotask(fn) : setTimeout,
     clearTimeout: timeoutImmediately ? () => {} : clearTimeout,
     fetch: request ?? (async () => ({ ok: true, json: async () => ({ targets, generated_at: new Date(stamp).toISOString() }) }))
   });
   await new Promise(resolve => setImmediate(resolve));
-  return { cards, updated };
+  return { cards, updated, chips: box.children[0]?.children ?? [], advance(ms) { now += ms; tick(); } };
 }
 
 test("hub card badge uses only its primary project URL, not the hub or docs", async () => {
@@ -621,4 +624,16 @@ test("hub fallback timeout settles a nonresponding mocked request", async () => 
   });
   assert.equal(updated.stale, true);
   assert.match(updated.textContent, /временно недоступен/);
+});
+
+test("hub open tab ages its snapshot and explicitly labels each endpoint", async () => {
+  const { cards, updated, chips, advance } = await simulatedHubStatus();
+  assert.equal(updated.stale, false);
+  assert.equal(chips[0].children.find(n => n.className === "cms chip-state").textContent,
+    "доступен");
+  assert.equal(chips[1].children.find(n => n.className === "cms chip-state").textContent,
+    "не отвечает");
+  advance(STALE_AFTER_MS + 1000);
+  assert.equal(updated.stale, true);
+  assert.match(cards[0].badge.title, /устарел/);
 });
