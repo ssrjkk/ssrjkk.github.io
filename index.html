@@ -1453,8 +1453,8 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
     if (typeof data.generated_at === "string" && isFinite(Date.parse(data.generated_at))) {
       stamp = Date.parse(data.generated_at);
     }
-    var s = data.summary;
-    var sum = (s && num(s.up) && num(s.total) && s.total > 0 && s.up >= 0 && s.up <= s.total) ? s : null;
+    // Derive the displayed aggregate from the same validated rows as the chips.
+    var sum = { up: targets.filter(function (target) { return target.ok; }).length, total: targets.length };
     return { targets: targets, byUrl: byUrl, stamp: stamp, sum: sum };
   }
 

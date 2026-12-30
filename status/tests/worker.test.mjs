@@ -526,7 +526,7 @@ test("no workflow still drives the retired status generator", () => {
 });
 
 // Execute the actual inline script in a minimal DOM, with a synthetic response only.
-async function simulatedHubStatus({ stamp = Date.now(), rows, legacy = false, request, timeoutImmediately = false } = {}) {
+async function simulatedHubStatus({ stamp = Date.now(), rows, summary, legacy = false, request, timeoutImmediately = false } = {}) {
   const base = "https://ssrjkk.github.io/";
   const makeCard = (...hrefs) => {
     const badge = { title: "" };
@@ -572,7 +572,7 @@ async function simulatedHubStatus({ stamp = Date.now(), rows, legacy = false, re
     setInterval: fn => { tick = fn; return 1; },
     setTimeout: timeoutImmediately ? fn => queueMicrotask(fn) : setTimeout,
     clearTimeout: timeoutImmediately ? () => {} : clearTimeout,
-    fetch: request ?? (async () => ({ ok: true, json: async () => ({ targets, generated_at: new Date(stamp).toISOString() }) }))
+    fetch: request ?? (async () => ({ ok: true, json: async () => ({ targets, summary, generated_at: new Date(stamp).toISOString() }) }))
   });
   await new Promise(resolve => setImmediate(resolve));
   return { cards, updated, chips: box.children[0]?.children ?? [], advance(ms) { now += ms; tick(); } };
@@ -636,4 +636,10 @@ test("hub open tab ages its snapshot and explicitly labels each endpoint", async
   advance(STALE_AFTER_MS + 1000);
   assert.equal(updated.stale, true);
   assert.match(cards[0].badge.title, /устарел/);
+});
+
+test("hub summary agrees with the endpoint rows even when an aggregate is inconsistent", async () => {
+  const { updated } = await simulatedHubStatus({ summary: { up: 4, total: 4 } });
+  assert.match(updated.textContent, /2\/4/);
+  assert.doesNotMatch(updated.textContent, /4\/4/);
 });
