@@ -1479,10 +1479,11 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
   }
 
   /* Метка времени и сводка — отдельные поля: отсутствие одного не отменяет остальное. */
-  function stampText(view) {
-    if (view.stamp === null) return null;
-    var mins = Math.max(0, Math.round((Date.now() - view.stamp) / 60000));
-    return mins === 0 ? "обновлено только что" : "обновлено " + mins + " мин назад";
+  function stampText(mins) {
+    if (mins === null) return null;
+    if (mins < -1) return "некорректная отметка времени";
+    var rounded = Math.max(0, Math.round(mins));
+    return rounded === 0 ? "обновлено только что" : "обновлено " + rounded + " мин назад";
   }
 
   function commit(view) {
@@ -1493,10 +1494,12 @@ h2{font-size:clamp(28px,3.45vw,44px);line-height:1.13}
 
     /* Промежуток больше двух расписаний — врёт уже не витрина, а сам опрос.
        Порог вынесен в отдельное if: им сверяет страницу с воркером тест status/tests. */
-    var mins = view.stamp === null ? null : Math.max(0, (Date.now() - view.stamp) / 60000);
-    var stale = mins === null;
+    var mins = view.stamp === null ? null : (Date.now() - view.stamp) / 60000;
+    // A clock difference up to a minute is expected; an implausibly future
+    // stamp must not label cached results as live for hours or days.
+    var stale = mins === null || mins < -1;
     if (mins > 30) stale = true;
-    var parts = [stampText(view) || "без отметки времени"];
+    var parts = [stampText(mins) || "без отметки времени"];
     if (view.sum) parts.push(view.sum.up + "/" + view.sum.total + " в строю");
     if (stale) parts.push("данные устарели");
     if (updated) {

@@ -9,6 +9,7 @@ import worker, {
   HISTORY_LIMIT,
   KV_KEY,
   STALE_AFTER_MS,
+  CLOCK_SKEW_MS,
   probe,
   runProbe,
   isFresh
@@ -237,6 +238,14 @@ test("isFresh accepts a run inside the schedule window and rejects older ones", 
   assert.equal(isFresh({}, now), false, "без метки времени данные не свежие");
   assert.equal(isFresh(null, now), false, "пустой кэш — не свежие");
   assert.equal(isFresh({ generated_at: "вчера" }, now), false, "метку, которую нельзя распарсить, нельзя назвать свежей");
+});
+
+test("future cached timestamps cannot look fresh indefinitely", () => {
+  const now = Date.parse("2026-11-11T12:00:00Z");
+  const future = offset => ({ generated_at: new Date(now + offset).toISOString() });
+  assert.equal(isFresh(future(CLOCK_SKEW_MS), now), true, "small clock skew is tolerated");
+  assert.equal(isFresh(future(CLOCK_SKEW_MS + 1), now), false, "clock skew boundary is strict");
+  assert.equal(isFresh(future(3_600_000), now), false, "a timestamp an hour ahead is not fresh");
 });
 
 test("GET / serves the stored payload with CORS and no cache", async () => {
@@ -502,6 +511,9 @@ test("the hub calls data stale exactly where the worker does", () => {
   const bound = hubHtml.match(/if \(mins > (\d+)\)/);
   assert.ok(bound, "на странице должен быть явный порог устаревания статуса");
   assert.equal(Number(bound[1]) * 60 * 1000, STALE_AFTER_MS, "страница и /health должны называть устаревшим одно и то же");
+  const futureBound = hubHtml.match(/var stale = mins === null \|\| mins < -(\d+)/);
+  assert.ok(futureBound, "витрина учитывает рассинхронизацию часов");
+  assert.equal(Number(futureBound[1]) * 60 * 1000, CLOCK_SKEW_MS);
   assert.match(hubHtml, /\.sb-updated\.stale\{/, "класс устаревания живёт в стилях, а не только в скрипте");
 });
 
@@ -572,4 +584,18 @@ test("hub status becomes stale at the exact worker boundary", async () => {
   const { cards, updated } = await simulatedHubStatus({ stamp: Date.now() - STALE_AFTER_MS - 1000 });
   assert.equal(updated.stale, true);
   assert.match(cards[0].badge.title, /устарел/);
+});
+
+test("hub marks implausible future status timestamps stale", async () => {
+  const { cards, updated } = await simulatedHubStatus({ stamp: Date.now() + 3_600_000 });
+  assert.equal(updated.stale, true);
+  assert.match(updated.textContent, /некорректная отметка времени/i);
+  assert.match(cards[0].badge.title, /устарел/);
+});
+
+test("hub tolerates a small client clock skew", async () => {
+  const { cards, updated } = await simulatedHubStatus({ stamp: Date.now() + 30_000 });
+  assert.equal(updated.stale, false);
+  assert.match(updated.textContent, /только что/);
+  assert.equal(cards[2].badge.title, "Страница отвечает");
 });
