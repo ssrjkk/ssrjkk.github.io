@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 
 import worker, {
   TARGETS,
@@ -510,4 +511,65 @@ test("no workflow still drives the retired status generator", () => {
     const text = readFileSync(new URL(file, dir), "utf8");
     assert.ok(!/generate_status|status\.json/.test(text), `${file} всё ещё зовёт удалённый продюсер статуса`);
   }
+});
+
+// Execute the actual inline script in a minimal DOM, with a synthetic response only.
+async function simulatedHubStatus({ stamp = Date.now(), rows } = {}) {
+  const base = "https://ssrjkk.github.io/";
+  const makeCard = (...hrefs) => {
+    const badge = { title: "" };
+    const links = hrefs.map(href => ({
+      getAttribute: () => href,
+      href: new URL(href, base).href,
+      closest: () => card
+    }));
+    const card = {
+      badge,
+      links,
+      querySelector: selector => selector === ".badge" ? badge : links[0]
+    };
+    return card;
+  };
+  const cards = [
+    makeCard(base + "raven/", base + "raven/docs/"),
+    makeCard("/bothive/", base + "bothive/"),
+    makeCard(base),
+  ];
+  const updated = {
+    textContent: "",
+    stale: false,
+    classList: { toggle: (_name, value) => { updated.stale = value; }, add: () => { updated.stale = true; } }
+  };
+  const box = { appendChild: () => {}, querySelectorAll: () => [] };
+  const node = () => ({ appendChild: () => {} });
+  const document = {
+    getElementById: id => id === "live-status" ? box : updated,
+    querySelectorAll: selector => selector === ".card" ? cards : cards.flatMap(card => card.links),
+    createDocumentFragment: node, createElement: node, createTextNode: text => text
+  };
+  const targets = (rows ?? [
+    [base, true], [base + "raven/", false], [base + "raven/docs/", true], [base + "bothive/", false]
+  ]).map(([url, ok]) => ({ name: url, url, ok, code: ok ? 200 : 503, ms: 10, uptime: 99 }));
+  const script = [...hubHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map(match => match[1]).find(content => content.includes('var STATUS_URL'));
+  assert.ok(script, "the real live-status script is present");
+  runInNewContext(script, {
+    document, URL, Date, AbortSignal,
+    fetch: async () => ({ ok: true, json: async () => ({ targets, generated_at: new Date(stamp).toISOString() }) })
+  });
+  await new Promise(resolve => setImmediate(resolve));
+  return { cards, updated };
+}
+
+test("hub card badge uses only its primary project URL, not the hub or docs", async () => {
+  const { cards } = await simulatedHubStatus();
+  assert.match(cards[0].badge.title, /не ответила/);
+  assert.match(cards[1].badge.title, /не ответила/);
+  assert.equal(cards[2].badge.title, "Страница отвечает");
+});
+
+test("hub status becomes stale at the exact worker boundary", async () => {
+  const { cards, updated } = await simulatedHubStatus({ stamp: Date.now() - STALE_AFTER_MS - 1000 });
+  assert.equal(updated.stale, true);
+  assert.match(cards[0].badge.title, /устарел/);
 });
