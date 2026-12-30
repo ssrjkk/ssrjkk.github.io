@@ -550,7 +550,7 @@ async function simulatedHubStatus({ stamp = Date.now(), rows } = {}) {
   const targets = (rows ?? [
     [base, true], [base + "raven/", false], [base + "raven/docs/", true], [base + "bothive/", false]
   ]).map(([url, ok]) => ({ name: url, url, ok, code: ok ? 200 : 503, ms: 10, uptime: 99 }));
-  const script = [...hubHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+  const script = [...hubHtml.matchAll(/<script(?=[\t\n\f\r />])[^>]*>([\s\S]*?)<\/script[\t\n\f\r ]*>/gi)]
     .map(match => match[1]).find(content => content.includes('var STATUS_URL'));
   assert.ok(script, "the real live-status script is present");
   runInNewContext(script, {
