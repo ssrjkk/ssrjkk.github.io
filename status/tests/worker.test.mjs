@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 
 import worker, {
   TARGETS,
@@ -8,6 +9,7 @@ import worker, {
   HISTORY_LIMIT,
   KV_KEY,
   STALE_AFTER_MS,
+  CLOCK_SKEW_MS,
   probe,
   runProbe,
   isFresh
@@ -236,6 +238,14 @@ test("isFresh accepts a run inside the schedule window and rejects older ones", 
   assert.equal(isFresh({}, now), false, "без метки времени данные не свежие");
   assert.equal(isFresh(null, now), false, "пустой кэш — не свежие");
   assert.equal(isFresh({ generated_at: "вчера" }, now), false, "метку, которую нельзя распарсить, нельзя назвать свежей");
+});
+
+test("future cached timestamps cannot look fresh indefinitely", () => {
+  const now = Date.parse("2026-11-11T12:00:00Z");
+  const future = offset => ({ generated_at: new Date(now + offset).toISOString() });
+  assert.equal(isFresh(future(CLOCK_SKEW_MS), now), true, "small clock skew is tolerated");
+  assert.equal(isFresh(future(CLOCK_SKEW_MS + 1), now), false, "clock skew boundary is strict");
+  assert.equal(isFresh(future(3_600_000), now), false, "a timestamp an hour ahead is not fresh");
 });
 
 test("GET / serves the stored payload with CORS and no cache", async () => {
@@ -501,6 +511,9 @@ test("the hub calls data stale exactly where the worker does", () => {
   const bound = hubHtml.match(/if \(mins > (\d+)\)/);
   assert.ok(bound, "на странице должен быть явный порог устаревания статуса");
   assert.equal(Number(bound[1]) * 60 * 1000, STALE_AFTER_MS, "страница и /health должны называть устаревшим одно и то же");
+  const futureBound = hubHtml.match(/var stale = mins === null \|\| mins < -(\d+)/);
+  assert.ok(futureBound, "витрина учитывает рассинхронизацию часов");
+  assert.equal(Number(futureBound[1]) * 60 * 1000, CLOCK_SKEW_MS);
   assert.match(hubHtml, /\.sb-updated\.stale\{/, "класс устаревания живёт в стилях, а не только в скрипте");
 });
 
@@ -510,4 +523,123 @@ test("no workflow still drives the retired status generator", () => {
     const text = readFileSync(new URL(file, dir), "utf8");
     assert.ok(!/generate_status|status\.json/.test(text), `${file} всё ещё зовёт удалённый продюсер статуса`);
   }
+});
+
+// Execute the actual inline script in a minimal DOM, with a synthetic response only.
+async function simulatedHubStatus({ stamp = Date.now(), rows, summary, legacy = false, request, timeoutImmediately = false } = {}) {
+  const base = "https://ssrjkk.github.io/";
+  const makeCard = (...hrefs) => {
+    const badge = { title: "" };
+    const links = hrefs.map(href => ({
+      getAttribute: () => href,
+      href: new URL(href, base).href,
+      closest: () => card
+    }));
+    const card = {
+      badge,
+      links,
+      querySelector: selector => selector === ".badge" ? badge : links[0]
+    };
+    return card;
+  };
+  const cards = [
+    makeCard(base + "raven/", base + "raven/docs/"),
+    makeCard("/bothive/", base + "bothive/"),
+    makeCard(base),
+  ];
+  const updated = {
+    textContent: "",
+    stale: false,
+    classList: { toggle: (_name, value) => { updated.stale = value; }, add: () => { updated.stale = true; } }
+  };
+  const node = () => ({ children: [], appendChild(child) { this.children.push(child); } });
+  const box = { ...node(), querySelectorAll: () => [] };
+  let now = Date.now(), tick = () => {};
+  class ClockDate extends Date { static now() { return now; } }
+  const document = {
+    getElementById: id => id === "live-status" ? box : updated,
+    querySelectorAll: selector => selector === ".card" ? cards : cards.flatMap(card => card.links),
+    createDocumentFragment: node, createElement: node, createTextNode: text => text, addEventListener: () => {}
+  };
+  const targets = (rows ?? [
+    [base, true], [base + "raven/", false], [base + "raven/docs/", true], [base + "bothive/", false]
+  ]).map(([url, ok]) => ({ name: url, url, ok, code: ok ? 200 : 503, ms: 10, uptime: 99 }));
+  const script = [...hubHtml.matchAll(/<script(?=[\t\n\f\r />])[^>]*>([\s\S]*?)<\/script[\t\n\f\r ]*>/gi)]
+    .map(match => match[1]).find(content => content.includes('var STATUS_URL'));
+  assert.ok(script, "the real live-status script is present");
+  runInNewContext(script, {
+    document, URL, Date: ClockDate, AbortSignal: legacy ? {} : AbortSignal,
+    setInterval: fn => { tick = fn; return 1; },
+    setTimeout: timeoutImmediately ? fn => queueMicrotask(fn) : setTimeout,
+    clearTimeout: timeoutImmediately ? () => {} : clearTimeout,
+    fetch: request ?? (async () => ({ ok: true, json: async () => ({ targets, summary, generated_at: new Date(stamp).toISOString() }) }))
+  });
+  await new Promise(resolve => setImmediate(resolve));
+  return { cards, updated, chips: box.children[0]?.children ?? [], advance(ms) { now += ms; tick(); } };
+}
+
+test("hub card badge uses only its primary project URL, not the hub or docs", async () => {
+  const { cards } = await simulatedHubStatus();
+  assert.match(cards[0].badge.title, /не ответила/);
+  assert.match(cards[1].badge.title, /не ответила/);
+  assert.equal(cards[2].badge.title, "Страница отвечает");
+});
+
+test("hub status becomes stale at the exact worker boundary", async () => {
+  const { cards, updated } = await simulatedHubStatus({ stamp: Date.now() - STALE_AFTER_MS - 1000 });
+  assert.equal(updated.stale, true);
+  assert.match(cards[0].badge.title, /устарел/);
+});
+
+test("hub marks implausible future status timestamps stale", async () => {
+  const { cards, updated } = await simulatedHubStatus({ stamp: Date.now() + 3_600_000 });
+  assert.equal(updated.stale, true);
+  assert.match(updated.textContent, /некорректная отметка времени/i);
+  assert.match(cards[0].badge.title, /устарел/);
+});
+
+test("hub tolerates a small client clock skew", async () => {
+  const { cards, updated } = await simulatedHubStatus({ stamp: Date.now() + 30_000 });
+  assert.equal(updated.stale, false);
+  assert.match(updated.textContent, /только что/);
+  assert.equal(cards[2].badge.title, "Страница отвечает");
+});
+
+test("hub renders status without AbortSignal.timeout support", async () => {
+  const { cards, updated } = await simulatedHubStatus({ legacy: true });
+  assert.equal(updated.stale, false);
+  assert.match(cards[0].badge.title, /не ответила/);
+  assert.match(updated.textContent, /обновлено/);
+});
+
+test("hub renders unavailable state on a synchronous request failure", async () => {
+  const { updated } = await simulatedHubStatus({ request: () => { throw Error("synthetic request failure"); } });
+  assert.equal(updated.stale, true);
+  assert.match(updated.textContent, /временно недоступен/);
+});
+
+test("hub fallback timeout settles a nonresponding mocked request", async () => {
+  const { updated } = await simulatedHubStatus({
+    legacy: true, timeoutImmediately: true, request: () => new Promise(() => {})
+  });
+  assert.equal(updated.stale, true);
+  assert.match(updated.textContent, /временно недоступен/);
+});
+
+test("hub open tab ages its snapshot and explicitly labels each endpoint", async () => {
+  const { cards, updated, chips, advance } = await simulatedHubStatus();
+  assert.equal(updated.stale, false);
+  assert.equal(chips[0].children.find(n => n.className === "cms chip-state").textContent,
+    "доступен");
+  assert.equal(chips[1].children.find(n => n.className === "cms chip-state").textContent,
+    "не отвечает");
+  advance(STALE_AFTER_MS + 1000);
+  assert.equal(updated.stale, true);
+  assert.match(cards[0].badge.title, /устарел/);
+});
+
+test("hub summary agrees with the endpoint rows even when an aggregate is inconsistent", async () => {
+  const { updated } = await simulatedHubStatus({ summary: { up: 4, total: 4 } });
+  assert.match(updated.textContent, /2\/4/);
+  assert.doesNotMatch(updated.textContent, /4\/4/);
 });

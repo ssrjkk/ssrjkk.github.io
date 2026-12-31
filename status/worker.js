@@ -12,6 +12,7 @@ export const PROBE_METHOD = "complete-response-readiness-v1";
 export const HISTORY_LIMIT = 60;
 export const KV_KEY = "status:latest";
 export const STALE_AFTER_MS = 30 * 60 * 1000;
+export const CLOCK_SKEW_MS = 60 * 1000;
 const PROBE_TIMEOUT_MS = 9000;
 const PROBE_ATTEMPTS = 2;
 const RETRY_DELAY_MS = 2000;
@@ -174,7 +175,8 @@ export async function runProbe(env, { fetchImpl = fetch, now = new Date() } = {}
 export function isFresh(payload, now = Date.now()) {
   if (!payload?.generated_at) return false;
   const stamp = Date.parse(payload.generated_at);
-  return Number.isFinite(stamp) && now - stamp <= STALE_AFTER_MS;
+  const age = now - stamp;
+  return Number.isFinite(stamp) && age >= -CLOCK_SKEW_MS && age <= STALE_AFTER_MS;
 }
 
 function json(body, status = 200) {
